@@ -1,0 +1,13 @@
+{
+  "validated": true,
+  "quotient_states": 954,
+  "exact_stochasticity_and_symmetry": true,
+  "all_directed_path_loads_recomputed_by_explicit_path_walks": true,
+  "ordered_pairs": 909162,
+  "diameter": 5,
+  "total_path_length": 2494586,
+  "total_squared_path_length": 7500518,
+  "congestion": "576224/159",
+  "spectral_gap_lower_bound": "159/576224",
+  "numerical_eigenvalues_used": false
+}

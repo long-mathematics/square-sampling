@@ -1,0 +1,8 @@
+n=1: all 2 degrees verified; N=[1, 1]
+n=2: all 3 degrees verified; N=[1, 2, 1]
+n=3: all 4 degrees verified; N=[1, 6, 6, 1]
+n=4: all 5 degrees verified; N=[1, 24, 90, 24, 1]
+n=5: all 6 degrees verified; N=[1, 120, 2040, 2040, 120, 1]
+n=6: all 7 degrees verified; N=[1, 720, 67950, 297200, 67950, 720, 1]
+regular_array_counts.tsv: 15 rows; both exact integer columns agree
+PASS: 30 TSV integer comparisons and 120 independent identity/endpoint checks

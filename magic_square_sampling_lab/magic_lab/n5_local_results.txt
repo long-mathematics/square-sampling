@@ -1,0 +1,6 @@
+initial_square 17 24 1 8 15 23 5 7 14 16 4 6 13 20 22 10 12 19 21 3 11 18 25 2 9
+support_size 4 possible_supports 100 tested_permutations 900 magic_neighbours 0
+support_size 6 possible_supports 800 tested_permutations 116000 magic_neighbours 0
+support_size 7 possible_supports 1800 tested_permutations 378000 magic_neighbours 0
+support_size 8 possible_supports 8650 tested_permutations 908250 magic_neighbours 10
+cayley_distance 4 magic_neighbours 10

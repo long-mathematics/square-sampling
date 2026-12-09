@@ -1,0 +1,914 @@
+{
+  "source": "semimagic_enlarged_sampler.py",
+  "source_sha256": "73897973cc4e2c88bb3d8a3d60ac89d900ddebb066aa773a916017d1979ce4ad",
+  "affine_three_row_checks": [
+    {
+      "order": 5,
+      "rows": [
+        0,
+        1,
+        2
+      ],
+      "fiber_count": 90,
+      "expected_independent_forward_DP_count": 90,
+      "sample_support_checks": 20
+    },
+    {
+      "order": 7,
+      "rows": [
+        0,
+        1,
+        2
+      ],
+      "fiber_count": 1878,
+      "expected_independent_forward_DP_count": 1878,
+      "sample_support_checks": 20
+    }
+  ],
+  "n4_strip_check_count": 80,
+  "n4_representative_orbit_indices": [
+    0,
+    311,
+    312,
+    371,
+    373,
+    385,
+    387,
+    893,
+    894,
+    953
+  ],
+  "n4_strip_count_reference": "Six times the number of orthogonal row partitions retaining the unchanged block; computed independently from all 392 balanced partitions.",
+  "n4_strip_checks": [
+    {
+      "state": 0,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 48
+    },
+    {
+      "state": 0,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 42
+    },
+    {
+      "state": 0,
+      "orientation": "rows",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 42
+    },
+    {
+      "state": 0,
+      "orientation": "rows",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 48
+    },
+    {
+      "state": 0,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 18
+    },
+    {
+      "state": 0,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 18
+    },
+    {
+      "state": 0,
+      "orientation": "columns",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 18
+    },
+    {
+      "state": 0,
+      "orientation": "columns",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 18
+    },
+    {
+      "state": 311,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 6
+    },
+    {
+      "state": 311,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 311,
+      "orientation": "rows",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 311,
+      "orientation": "rows",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 311,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 12
+    },
+    {
+      "state": 311,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 311,
+      "orientation": "columns",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 12
+    },
+    {
+      "state": 311,
+      "orientation": "columns",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 312,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 6
+    },
+    {
+      "state": 312,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 312,
+      "orientation": "rows",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 312,
+      "orientation": "rows",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 312,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 12
+    },
+    {
+      "state": 312,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 312,
+      "orientation": "columns",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 12
+    },
+    {
+      "state": 312,
+      "orientation": "columns",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 371,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 12
+    },
+    {
+      "state": 371,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 371,
+      "orientation": "rows",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 12
+    },
+    {
+      "state": 371,
+      "orientation": "rows",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 371,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 6
+    },
+    {
+      "state": 371,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 371,
+      "orientation": "columns",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 371,
+      "orientation": "columns",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 373,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 12
+    },
+    {
+      "state": 373,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 373,
+      "orientation": "rows",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 12
+    },
+    {
+      "state": 373,
+      "orientation": "rows",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 373,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 6
+    },
+    {
+      "state": 373,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 373,
+      "orientation": "columns",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 373,
+      "orientation": "columns",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 385,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 12
+    },
+    {
+      "state": 385,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 385,
+      "orientation": "rows",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 12
+    },
+    {
+      "state": 385,
+      "orientation": "rows",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 385,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 6
+    },
+    {
+      "state": 385,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 385,
+      "orientation": "columns",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 385,
+      "orientation": "columns",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 387,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 12
+    },
+    {
+      "state": 387,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 387,
+      "orientation": "rows",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 12
+    },
+    {
+      "state": 387,
+      "orientation": "rows",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 387,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 6
+    },
+    {
+      "state": 387,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 387,
+      "orientation": "columns",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 387,
+      "orientation": "columns",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 893,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 6
+    },
+    {
+      "state": 893,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 893,
+      "orientation": "rows",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 893,
+      "orientation": "rows",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 893,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 12
+    },
+    {
+      "state": 893,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 893,
+      "orientation": "columns",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 12
+    },
+    {
+      "state": 893,
+      "orientation": "columns",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 894,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 6
+    },
+    {
+      "state": 894,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 894,
+      "orientation": "rows",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 894,
+      "orientation": "rows",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 894,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 12
+    },
+    {
+      "state": 894,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 894,
+      "orientation": "columns",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 12
+    },
+    {
+      "state": 894,
+      "orientation": "columns",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 953,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 6
+    },
+    {
+      "state": 953,
+      "orientation": "rows",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 953,
+      "orientation": "rows",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 953,
+      "orientation": "rows",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 953,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "count": 6
+    },
+    {
+      "state": 953,
+      "orientation": "columns",
+      "selected": [
+        0,
+        1,
+        3
+      ],
+      "count": 6
+    },
+    {
+      "state": 953,
+      "orientation": "columns",
+      "selected": [
+        0,
+        2,
+        3
+      ],
+      "count": 12
+    },
+    {
+      "state": 953,
+      "orientation": "columns",
+      "selected": [
+        1,
+        2,
+        3
+      ],
+      "count": 12
+    }
+  ],
+  "n4_rectangle_check_count": 160,
+  "n4_rectangle_count_histogram": {
+    "1": 6,
+    "2": 21,
+    "3": 23,
+    "4": 13,
+    "5": 60,
+    "6": 15,
+    "7": 1,
+    "8": 4,
+    "9": 1,
+    "11": 6,
+    "12": 6,
+    "13": 2,
+    "15": 2
+  },
+  "rectangle_reference": "Independent implementation enumerating two full legal rows and then forcing the bottom row; compared entire fibers, not only counts.",
+  "n4_small_component_escape_witness_checks": [
+    {
+      "component": 0,
+      "from_state": 311,
+      "to_state": 325,
+      "fiber_count": 5
+    },
+    {
+      "component": 1,
+      "from_state": 371,
+      "to_state": 332,
+      "fiber_count": 5
+    },
+    {
+      "component": 2,
+      "from_state": 373,
+      "to_state": 335,
+      "fiber_count": 5
+    },
+    {
+      "component": 3,
+      "from_state": 893,
+      "to_state": 895,
+      "fiber_count": 5
+    }
+  ],
+  "chain_checks": [
+    {
+      "order": 4,
+      "steps": 64,
+      "seed": 20261123,
+      "kernel_counts": {
+        "three_by_three": 34,
+        "three_rows": 15,
+        "three_columns": 15
+      },
+      "seeded_reproducibility": true,
+      "all_intermediate_states_validated": true
+    },
+    {
+      "order": 5,
+      "steps": 16,
+      "seed": 20261124,
+      "kernel_counts": {
+        "three_columns": 4,
+        "three_rows": 6,
+        "three_by_three": 6
+      },
+      "seeded_reproducibility": true,
+      "all_intermediate_states_validated": true
+    }
+  ],
+  "scope": "Exact finite support/count checks and reproducibility only. Uniformity of individual heat-bath draws follows from integer suffix counts and weighted backtracking; no empirical finite-run uniformity or general-order mixing claim."
+}

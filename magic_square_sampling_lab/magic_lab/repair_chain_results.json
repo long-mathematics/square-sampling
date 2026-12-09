@@ -1,0 +1,158 @@
+{
+  "order3_magic_count": 8,
+  "order3_ball_size": 583,
+  "order3_distinct_intermediates": 4544,
+  "order3_intermediate_fiber_sizes": {
+    "1": 4424,
+    "2": 120
+  },
+  "order3_transition_rows_sum_exactly_one": true,
+  "order3_transition_matrix_exactly_symmetric": true,
+  "order3_kernel_connected": true,
+  "order3_nonlazy_transition_matrix": [
+    [
+      "568/583",
+      "3/583",
+      "3/583",
+      "0",
+      "0",
+      "3/583",
+      "3/583",
+      "3/583"
+    ],
+    [
+      "3/583",
+      "568/583",
+      "0",
+      "3/583",
+      "3/583",
+      "0",
+      "3/583",
+      "3/583"
+    ],
+    [
+      "3/583",
+      "0",
+      "568/583",
+      "3/583",
+      "3/583",
+      "3/583",
+      "0",
+      "3/583"
+    ],
+    [
+      "0",
+      "3/583",
+      "3/583",
+      "568/583",
+      "3/583",
+      "3/583",
+      "3/583",
+      "0"
+    ],
+    [
+      "0",
+      "3/583",
+      "3/583",
+      "3/583",
+      "568/583",
+      "3/583",
+      "3/583",
+      "0"
+    ],
+    [
+      "3/583",
+      "0",
+      "3/583",
+      "3/583",
+      "3/583",
+      "568/583",
+      "0",
+      "3/583"
+    ],
+    [
+      "3/583",
+      "3/583",
+      "0",
+      "3/583",
+      "3/583",
+      "0",
+      "568/583",
+      "3/583"
+    ],
+    [
+      "3/583",
+      "3/583",
+      "3/583",
+      "0",
+      "0",
+      "3/583",
+      "3/583",
+      "568/583"
+    ]
+  ],
+  "order4_ball_size": 6701,
+  "order4_demonstration_steps": 20,
+  "order4_demonstration_distinct_states": 1,
+  "order4_demonstration_all_states_magic": true,
+  "order4_nontrivial_transition_witness": {
+    "start": [
+      1,
+      2,
+      15,
+      16,
+      12,
+      14,
+      3,
+      5,
+      13,
+      7,
+      10,
+      4,
+      8,
+      11,
+      6,
+      9
+    ],
+    "intermediate": [
+      1,
+      6,
+      11,
+      16,
+      12,
+      14,
+      3,
+      5,
+      13,
+      7,
+      10,
+      4,
+      8,
+      15,
+      2,
+      9
+    ],
+    "end": [
+      1,
+      6,
+      11,
+      16,
+      12,
+      10,
+      7,
+      5,
+      13,
+      3,
+      14,
+      4,
+      8,
+      15,
+      2,
+      9
+    ],
+    "repair_fiber_size": 3,
+    "both_endpoints_in_repair_fiber": true,
+    "this_intermediate_lazy_transition_contribution": "1/40206"
+  },
+  "general_polynomial_mixing_proved": false
+}

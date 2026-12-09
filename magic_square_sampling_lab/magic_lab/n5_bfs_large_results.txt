@@ -1,0 +1,61 @@
+raw_templates 1403150 viable_templates 240502
+siamese progress processed 1000 discovered 6522
+siamese progress processed 2000 discovered 11003
+siamese progress processed 3000 discovered 15887
+siamese progress processed 4000 discovered 20056
+siamese progress processed 5000 discovered 24658
+siamese progress processed 6000 discovered 28129
+siamese progress processed 7000 discovered 31745
+siamese progress processed 8000 discovered 34976
+siamese progress processed 9000 discovered 38537
+siamese progress processed 10000 discovered 41799
+siamese progress processed 11000 discovered 45638
+siamese progress processed 12000 discovered 50445
+siamese progress processed 13000 discovered 55918
+siamese progress processed 14000 discovered 60315
+siamese progress processed 15000 discovered 63525
+siamese progress processed 16000 discovered 66788
+siamese progress processed 17000 discovered 70376
+siamese progress processed 18000 discovered 73949
+siamese progress processed 19000 discovered 78637
+siamese progress processed 20000 discovered 82452
+siamese progress processed 21000 discovered 86201
+siamese progress processed 22000 discovered 90305
+siamese progress processed 23000 discovered 94178
+siamese progress processed 24000 discovered 98153
+siamese result closed 0 processed 24541 discovered 100002 max_depth 6 elapsed_seconds 20.2009 degree_histogram 1:66 2:173 3:336 4:507 5:665 6:733 7:728 8:734 9:621 10:691 11:572 12:684 13:629 14:687 15:746 16:588 17:492 18:327 19:318 20:269 21:311 22:181 23:220 24:199 25:350 26:386 27:413 28:595 29:881 30:1258 31:1676 32:1311 33:1499 34:1099 35:892 36:723 37:524 38:460 39:350 40:255 41:103 42:61 43:76 44:42 45:41 46:14 47:26 48:2 49:12 50:15
+siamese parity_even 49294 parity_odd 50708 directed_processed_edge_distances 2:101965 3:123181 4:334045
+affine progress processed 1000 discovered 3681
+affine progress processed 2000 discovered 6795
+affine progress processed 3000 discovered 10002
+affine progress processed 4000 discovered 12701
+affine progress processed 5000 discovered 15170
+affine progress processed 6000 discovered 18237
+affine progress processed 7000 discovered 21457
+affine progress processed 8000 discovered 24225
+affine progress processed 9000 discovered 26694
+affine progress processed 10000 discovered 30017
+affine progress processed 11000 discovered 32239
+affine progress processed 12000 discovered 35927
+affine progress processed 13000 discovered 39186
+affine progress processed 14000 discovered 41307
+affine progress processed 15000 discovered 43767
+affine progress processed 16000 discovered 46677
+affine progress processed 17000 discovered 51029
+affine progress processed 18000 discovered 55065
+affine progress processed 19000 discovered 59798
+affine progress processed 20000 discovered 64129
+affine progress processed 21000 discovered 66408
+affine progress processed 22000 discovered 68785
+affine progress processed 23000 discovered 71549
+affine progress processed 24000 discovered 74454
+affine progress processed 25000 discovered 77221
+affine progress processed 26000 discovered 80324
+affine progress processed 27000 discovered 83082
+affine progress processed 28000 discovered 87544
+affine progress processed 29000 discovered 92234
+affine progress processed 30000 discovered 96182
+affine progress processed 31000 discovered 98282
+affine result closed 0 processed 31052 discovered 98359 max_depth 9 elapsed_seconds 25.0001 degree_histogram 1:344 2:1130 3:1836 4:2332 5:2473 6:2284 7:2040 8:2010 9:1808 10:1493 11:1214 12:1103 13:950 14:738 15:743 16:594 17:489 18:523 19:456 20:271 21:249 22:122 23:135 24:80 25:98 26:203 27:342 28:217 29:209 30:546 31:559 32:608 33:473 34:424 35:420 36:393 37:349 38:392 39:163 40:91 41:65 42:39 43:8 44:15 45:8 46:5 48:2 49:2 52:2 53:2
+affine parity_even 48805 parity_odd 49554 directed_processed_edge_distances 2:73012 3:98963 4:233010
+discovered_set_intersection 64

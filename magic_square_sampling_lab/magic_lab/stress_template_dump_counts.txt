@@ -1,0 +1,1 @@
+Unpruned abstract templates: 26894; after one-on-one line pruning: 18110

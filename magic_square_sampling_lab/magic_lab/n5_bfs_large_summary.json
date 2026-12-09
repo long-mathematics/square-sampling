@@ -1,0 +1,52 @@
+{
+  "algorithm": "Exact Cayley-distance-at-most-four BFS with cached complete move templates",
+  "limits_per_seed": {
+    "discovered_state_cap": 100000,
+    "seconds_cap": 25
+  },
+  "siamese": {
+    "processed_vertices": 24541,
+    "discovered_vertices": 100002,
+    "maximum_discovered_depth": 6,
+    "closed_component": false,
+    "stop_reason": "discovered_state_cap",
+    "minimum_processed_degree": 1,
+    "maximum_processed_degree": 50,
+    "even_discovered": 49294,
+    "odd_discovered": 50708,
+    "directed_edges_from_processed_vertices_by_cayley_distance": {
+      "2": 101965,
+      "3": 123181,
+      "4": 334045
+    }
+  },
+  "affine": {
+    "formula": "5*((i+2*j)%5)+((i+3*j)%5)+1, i,j=0,...,4",
+    "processed_vertices": 31052,
+    "discovered_vertices": 98359,
+    "maximum_discovered_depth": 9,
+    "closed_component": false,
+    "stop_reason": "seconds_cap",
+    "minimum_processed_degree": 1,
+    "maximum_processed_degree": 53,
+    "even_discovered": 48805,
+    "odd_discovered": 49554,
+    "directed_edges_from_processed_vertices_by_cayley_distance": {
+      "2": 73012,
+      "3": 98963,
+      "4": 233010
+    }
+  },
+  "discovered_intersection": 64,
+  "discovered_union": 198297,
+  "rigorous_conclusions": [
+    "The two seeds lie in the same Cayley-distance-at-most-four component.",
+    "That component contains at least 198297 vertices.",
+    "It contains both permutation parities and transitions of Cayley distance three."
+  ],
+  "limitations": [
+    "Neither exploration exhausted its component.",
+    "No claim of connectivity of the full order-five graph or rapid mixing.",
+    "The time-limited affine exploration count depends on execution speed; the saved summary records the actual run."
+  ]
+}

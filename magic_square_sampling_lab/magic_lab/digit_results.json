@@ -1,0 +1,43 @@
+{
+  "n3": {
+    "counts": {
+      "total": 8,
+      "quotient_latin": 8,
+      "remainder_latin": 8,
+      "both_latin": 8,
+      "both_latin_diagonals_digit_balanced": 8,
+      "both_diagonal_latin": 0
+    },
+    "examples": {}
+  },
+  "n4": {
+    "counts": {
+      "total": 7040,
+      "quotient_latin": 2432,
+      "remainder_latin": 2048,
+      "both_latin": 1536,
+      "both_latin_diagonals_digit_balanced": 1536,
+      "both_diagonal_latin": 1152
+    },
+    "examples": {
+      "outside_orthogonal_latin_encoding": [
+        1,
+        2,
+        15,
+        16,
+        12,
+        14,
+        3,
+        5,
+        13,
+        7,
+        10,
+        4,
+        8,
+        11,
+        6,
+        9
+      ]
+    }
+  }
+}

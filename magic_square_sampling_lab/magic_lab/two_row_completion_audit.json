@@ -1,0 +1,220 @@
+{
+  "catalog_squares": 7040,
+  "seed": 20261119,
+  "row_pairs": [
+    {
+      "row_indices": [
+        0,
+        1
+      ],
+      "all_prefix_groups": 6040,
+      "supported_prefix_groups": 1464,
+      "supported_squares_with_multiplicity": 2160,
+      "verified_samples": 4392,
+      "target_and_completion_distribution": [
+        {
+          "distinct_targets": 1,
+          "completions": 2,
+          "prefixes": 192
+        },
+        {
+          "distinct_targets": 2,
+          "completions": 1,
+          "prefixes": 768
+        },
+        {
+          "distinct_targets": 2,
+          "completions": 2,
+          "prefixes": 504
+        }
+      ],
+      "sensitive_case_distribution": {
+        "1": 768,
+        "2": 696
+      }
+    },
+    {
+      "row_indices": [
+        0,
+        2
+      ],
+      "all_prefix_groups": 6040,
+      "supported_prefix_groups": 1464,
+      "supported_squares_with_multiplicity": 2160,
+      "verified_samples": 4392,
+      "target_and_completion_distribution": [
+        {
+          "distinct_targets": 1,
+          "completions": 2,
+          "prefixes": 192
+        },
+        {
+          "distinct_targets": 2,
+          "completions": 1,
+          "prefixes": 768
+        },
+        {
+          "distinct_targets": 2,
+          "completions": 2,
+          "prefixes": 504
+        }
+      ],
+      "sensitive_case_distribution": {
+        "1": 768,
+        "2": 696
+      }
+    },
+    {
+      "row_indices": [
+        0,
+        3
+      ],
+      "all_prefix_groups": 3928,
+      "supported_prefix_groups": 1848,
+      "supported_squares_with_multiplicity": 3712,
+      "verified_samples": 5544,
+      "target_and_completion_distribution": [
+        {
+          "distinct_targets": 1,
+          "completions": 4,
+          "prefixes": 256
+        },
+        {
+          "distinct_targets": 1,
+          "completions": 8,
+          "prefixes": 24
+        },
+        {
+          "distinct_targets": 2,
+          "completions": 1,
+          "prefixes": 704
+        },
+        {
+          "distinct_targets": 2,
+          "completions": 2,
+          "prefixes": 832
+        },
+        {
+          "distinct_targets": 2,
+          "completions": 4,
+          "prefixes": 32
+        }
+      ],
+      "sensitive_case_distribution": {
+        "1": 896,
+        "2": 896,
+        "3": 32,
+        "4": 24
+      }
+    },
+    {
+      "row_indices": [
+        1,
+        2
+      ],
+      "all_prefix_groups": 3928,
+      "supported_prefix_groups": 1848,
+      "supported_squares_with_multiplicity": 3712,
+      "verified_samples": 5544,
+      "target_and_completion_distribution": [
+        {
+          "distinct_targets": 1,
+          "completions": 4,
+          "prefixes": 256
+        },
+        {
+          "distinct_targets": 1,
+          "completions": 8,
+          "prefixes": 24
+        },
+        {
+          "distinct_targets": 2,
+          "completions": 1,
+          "prefixes": 704
+        },
+        {
+          "distinct_targets": 2,
+          "completions": 2,
+          "prefixes": 832
+        },
+        {
+          "distinct_targets": 2,
+          "completions": 4,
+          "prefixes": 32
+        }
+      ],
+      "sensitive_case_distribution": {
+        "1": 896,
+        "2": 896,
+        "3": 32,
+        "4": 24
+      }
+    },
+    {
+      "row_indices": [
+        1,
+        3
+      ],
+      "all_prefix_groups": 6040,
+      "supported_prefix_groups": 1464,
+      "supported_squares_with_multiplicity": 2160,
+      "verified_samples": 4392,
+      "target_and_completion_distribution": [
+        {
+          "distinct_targets": 1,
+          "completions": 2,
+          "prefixes": 192
+        },
+        {
+          "distinct_targets": 2,
+          "completions": 1,
+          "prefixes": 768
+        },
+        {
+          "distinct_targets": 2,
+          "completions": 2,
+          "prefixes": 504
+        }
+      ],
+      "sensitive_case_distribution": {
+        "1": 768,
+        "2": 696
+      }
+    },
+    {
+      "row_indices": [
+        2,
+        3
+      ],
+      "all_prefix_groups": 6040,
+      "supported_prefix_groups": 1464,
+      "supported_squares_with_multiplicity": 2160,
+      "verified_samples": 4392,
+      "target_and_completion_distribution": [
+        {
+          "distinct_targets": 1,
+          "completions": 2,
+          "prefixes": 192
+        },
+        {
+          "distinct_targets": 2,
+          "completions": 1,
+          "prefixes": 768
+        },
+        {
+          "distinct_targets": 2,
+          "completions": 2,
+          "prefixes": 504
+        }
+      ],
+      "sensitive_case_distribution": {
+        "1": 768,
+        "2": 696
+      }
+    }
+  ],
+  "total_supported_prefixes": 9552,
+  "total_verified_samples": 28656,
+  "all_counts_match": true,
+  "all_samples_in_catalog_completions": true
+}

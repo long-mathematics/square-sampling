@@ -1,0 +1,45 @@
+\begin{proposition}[Rare large radii do not repair the mixing bound]
+Let $K_p$ be a Markov kernel on all normal magic squares of prime order
+$p\ge5$, with uniform stationary distribution.  Suppose its update from
+the affine square $A^{(p)}$ draws a nonnegative integer radius $R$ and
+outputs a square $Z$ satisfying $d_T(A^{(p)},Z)\le2R$.  Assume fixed
+constants $C>0$, $a\ge0$, and $c>0$ give the conditional tail bound
+\[
+ \Pr\{R\ge r\mid X=A^{(p)}\}\le C p^{a-cr}
+ \qquad\text{for every integer }r\ge0.
+\]
+Then the one-step escape probability $\varepsilon_p=1-K_p(A^{(p)},A^{(p)})$
+satisfies
+\[
+ \varepsilon_p\le
+ C p^{a-(c/2)\log_4p}
+ =\exp\bigl(-\Omega((\log p)^2)\bigr).
+\]
+If $K_p$ is reversible, its spectral gap is at most
+$(8/7)\varepsilon_p$.  With or without reversibility, its worst-case
+mixing time to total variation distance $1/4$ is superpolynomial in $p$.
+\end{proposition}
+\begin{proof}
+Every nontrivial trade from $A^{(p)}$ has distance at least $\log_4p$.
+An escape therefore requires
+$R\ge\lceil\tfrac12\log_4p\rceil$, giving the displayed bound.
+Let $m$ be the number of magic squares.  Distinct dihedral images give
+$m\ge8$.  For a reversible chain, the indicator of $\{A^{(p)}\}$ in
+the Dirichlet variational formula gives
+\[
+ \gap(K_p)\le\frac{\varepsilon_p}{1-1/m}
+ \le\frac87\varepsilon_p.
+\]
+For any such chain, starting at $A^{(p)}$ and taking
+$t\le1/(4\varepsilon_p)$ steps leaves probability at least
+$(1-\varepsilon_p)^t\ge1-t\varepsilon_p\ge3/4$ of never leaving that
+state.  Its total variation distance from uniform is therefore at least
+$3/4-1/m\ge5/8$.  This proves the mixing lower bound.  If
+$\varepsilon_p=0$, the chain is already disconnected and the conclusion
+holds with infinite worst-case mixing time.
+\end{proof}
+
+This proposition concerns chains whose states remain magic squares and
+whose large-distance updates have the stated rare-radius tail.  It does
+not apply to algorithms that keep nonmagic defect states, or to general
+direct or component-wise exact sampling procedures.

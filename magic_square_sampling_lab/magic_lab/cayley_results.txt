@@ -1,0 +1,18 @@
+cayley4_degree_histogram 5:128 7:1792 10:384 12:128 15:384 16:448 18:128 19:192 20:1536 22:1152 24:448 26:128 27:192
+cayley_distance 2 pairs 3328
+cayley_distance 4 pairs 53056
+cayley_distance 6 pairs 229056
+cayley_distance 8 pairs 1008640
+cayley_distance 10 pairs 3888640
+cayley_distance 12 pairs 10404608
+cayley_distance 14 pairs 9189952
+cayley_threshold_1 1:7040
+cayley_threshold_2 1:2816 2:896 4:608
+cayley_threshold_3 1:2816 2:896 4:608
+cayley_threshold_4 7040:1
+cayley_threshold_5 7040:1
+cayley_threshold_6 7040:1
+cayley_threshold_7 7040:1
+cayley_threshold_8 7040:1
+two_row_or_column_rectangle 16:40 128:12 896:2 1536:2
+rectangle_plus_D4_and_complement 32:12 128:2 512:3 1792:1 3072:1

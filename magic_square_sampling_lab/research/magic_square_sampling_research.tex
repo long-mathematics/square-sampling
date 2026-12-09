@@ -1,0 +1,959 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,enumitem,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Local-Trade Obstructions to Uniform Sampling of Normal Magic Squares},
+pdfauthor={Research note prepared for Christopher D. Long},
+pdfsubject={An infinite family with logarithmically growing minimum trade distance},
+pdfkeywords={normal magic squares, exact sampling, Markov chains, enumeration}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{question}[theorem]{Research target}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\M}{\mathcal M}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathcal R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\gap}{\operatorname{gap}}
+\title{Local-Trade Obstructions to Uniform Sampling\protect\\of Normal Magic Squares}
+\author{Research note prepared for Christopher D. Long}
+\date{November 19, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove connectivity of the proposed distance-four magic-square trade
+graph. Two explicit order-seven squares are isolated, as confirmed by
+independent complete enumerations. More generally, an affine normal magic
+square of prime order $p$ has transposition distance at least
+$\lceil\log_4 p\rceil$ from every other array with the same entries and row
+and column sums. The proof combines a real energy identity, a determinant
+bound, reduction modulo $p$, and successive freezing of the two base-$p$
+digits. Consequently no fixed transposition radius or fixed support bound
+can give an irreducible trade chain at every order. We retain the
+polynomial-cost transition implementations, finite-order experiments,
+conditional exactification argument, and exact two-row completion theorem
+from the initial investigation. \textbf{The fixed-radius connectivity
+route is refuted; the existence of a polynomial-time uniform sampler by
+another construction remains unresolved here.}
+\end{abstract}
+
+\section{Problem and scope}
+Put $N=n^2$ and $s_n=n(N+1)/2$. Let $\M_n$ consist of the arrays containing
+each of $1,\ldots,N$ exactly once, with every row, every column, and both
+principal diagonals summing to $s_n$. Write $m_n=|\M_n|$.
+The target is the uniform distribution on these \emph{labelled} arrays;
+rotations and reflections are counted separately. For $n\ge3$ every
+dihedral orbit has eight elements, so canonicalizing a uniform labelled
+sample also gives a uniform sample of dihedral classes. Order one is
+trivial and order two has no normal magic square.
+
+The desired complexity is polynomial in $n$, hence also in the output
+length $\Theta(n^2\log n)$. Exact random choices are implemented with fair
+bits, allowing polynomial \emph{expected} running time. A polynomial-cost
+transition rule, an invariant uniform law, and a polynomial-time exact
+sampler are separate statements.
+
+The distinction between normal squares and nonnegative integer contingency
+tables is essential. Results called ``magic-square sampling'' for the latter
+do not impose the all-different condition. The primary normal-square work
+inspected here includes multicanonical Monte Carlo \cite{KK},
+Expand and Contract \cite{Zhao}, and recent
+Metropolis search \cite{Hjort}; these supply practical methods, but no
+applicable polynomial mixing proof was located. This describes the search,
+not a proof that no such algorithm exists.
+
+\section{An infinite family with no bounded trades}
+
+Use representatives $0,\ldots,p-1$ for residues modulo a prime $p$.  Define
+\begin{equation}\label{eq:affine_obstruction_construction}
+ A^{(p)}_{ij}
+ =p\bigl((i+2j)\bmod p\bigr)+((i+3j)\bmod p)+1,
+ \qquad 0\le i,j<p.
+\end{equation}
+The transposition distance between two arrays with the same distinct
+entries is the minimum number of arbitrary entry transpositions taking
+one to the other.
+
+\begin{theorem}\label{thm:affine_fixed_radius}
+Let $k\ge1$ be an integer and let $p$ be a prime satisfying
+\[
+ p>\max\{3,4^k\}.
+\]
+Then $A^{(p)}$ is a normal magic square of order $p$.  There is no distinct
+array using the same entries, having the same row and column sums, and
+lying within $k$ transpositions of $A^{(p)}$.
+In particular, $A^{(p)}$ is an isolated vertex of the normal-magic-square
+graph whose edges join squares at transposition distance at most $k$.
+\end{theorem}
+
+For $k=4$, the displayed sufficient bound is $p>256$.  It is not claimed
+to be sharp.  The theorem uses only row and column constraints in its
+rigidity conclusion; diagonal constraints are unnecessary there.
+
+\subsection{An energy and rank lemma}
+
+Let $S$ be a set of changed cells in a square array, meeting $a$ rows and
+$b$ columns.  Let $s=|S|$ and let
+\[
+ B\in\{0,1\}^{(a+b)\times s}
+\]
+be the unsigned row--column incidence matrix: a column corresponding to
+cell $(i,j)$ has a one at its row vertex and a one at its column vertex.
+Every column therefore has exactly two ones.
+
+Let $\Pi$ be a permutation matrix on $S$.  Its convention is that the
+new vector of entries is $\Pi x$ when the old vector is $x$.  Put
+\[
+ C=(I-\Pi)B^{\mathsf T},\qquad L=BC=B(I-\Pi)B^{\mathsf T}.
+\]
+The matrices $L$ and $C$ need not be symmetric.
+
+\begin{lemma}[Energy identity and characteristic-zero kernels]\label{lem:affine_energy}
+Over $\mathbb R$, $\ker L=\ker C$.  Consequently
+\[
+ r:=\operatorname{rank}_{\mathbb Q}L
+   =\operatorname{rank}_{\mathbb Q}C
+   \le\operatorname{rank}_{\mathbb Q}(I-\Pi).
+\]
+\end{lemma}
+\begin{proof}
+For $u\in\mathbb R^{a+b}$, write $z=B^{\mathsf T}u$.  Since $\Pi$ is
+orthogonal,
+\[
+ u^{\mathsf T}Lu
+ =z^{\mathsf T}(I-\Pi)z
+ =\tfrac12\|z-\Pi z\|_2^2.
+\]
+If $Lu=0$, the right side is zero and hence $Cu=0$.  Conversely, $Cu=0$
+implies $Lu=BCu=0$.  Rank over $\mathbb Q$ equals rank over $\mathbb R$
+for these integer matrices, proving the assertions.
+\end{proof}
+
+\begin{lemma}[A uniform minor bound]\label{lem:affine_minors}
+If the transposition distance of $\Pi$ is $d\le k$, every square minor
+of $L$ of size $1\le r\le d$ has absolute value at most
+\[
+ (4d/r)^r\le4^d\le4^k.
+\]
+\end{lemma}
+\begin{proof}
+Factor $\Pi=\tau_1\cdots\tau_d$ into $d$ transpositions.  If $\tau_j$
+swaps positions $a_j,b_j$, put $w_j=e_{a_j}-e_{b_j}$; then
+$I-\tau_j=w_jw_j^{\mathsf T}$.  With
+$T_{j-1}=\tau_1\cdots\tau_{j-1}$ and $T_0=I$, telescoping gives
+\[
+ I-\Pi=\sum_{j=1}^dT_{j-1}(I-\tau_j),\qquad
+ L=\sum_{j=1}^d u_jv_j^{\mathsf T},
+ \quad u_j=BT_{j-1}w_j,\quad v_j=Bw_j.
+\]
+Each $u_j$ and $v_j$ is the difference of two incidence columns of $B$.
+Such columns have two ones, so their differences have Euclidean norm at
+most $2$.  Write $U=(u_1,\ldots,u_d)$ and $V=(v_1,\ldots,v_d)$.
+
+Choose $r$ rows and $r$ columns of $L$, with corresponding restrictions
+$U_*$ and $V_*$.  Cauchy--Binet followed by Cauchy--Schwarz gives
+\[
+ |\det(U_*V_*^{\mathsf T})|
+ \le\sqrt{\det(U_*U_*^{\mathsf T})\det(V_*V_*^{\mathsf T})}.
+\]
+Each positive semidefinite matrix inside this square root has trace at
+most $4d$.  Applying the arithmetic--geometric mean inequality to its
+$r$ eigenvalues bounds the determinant by $(4d/r)^r$.  The displayed
+minor is therefore at most $(4d/r)^r$.  Finally
+$r\mapsto r\log(4d/r)$ is increasing for $1\le r\le d$, proving the
+bound $4^d$.
+\end{proof}
+
+\begin{lemma}[Uniform modular kernel equality]\label{lem:affine_modular}
+If the transposition distance of $\Pi$ is at most $k$ and $p>4^k$ is
+prime, then
+\[
+ \ker_{\mathbb F_p} L=\ker_{\mathbb F_p} C.
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:affine_energy}, the two ranks over $\mathbb Q$ are equal to
+some $r\le k$.
+If $r=0$, both $L$ and $C$ are identically zero as integer matrices and
+the assertion is immediate.  Otherwise choose a nonzero $r\times r$
+minor $D$ of $L$.  Lemma~\ref{lem:affine_minors} gives
+\[
+ 0<|D|\le4^k<p.
+\]
+Thus this minor remains nonzero modulo $p$, so
+$\operatorname{rank}_{\mathbb F_p}L\ge r$.  All $(r+1)\times(r+1)$
+minors of $C$ vanish over the integers, so
+$\operatorname{rank}_{\mathbb F_p}C\le r$.  As $L=BC$,
+\[
+ r\le\operatorname{rank}_{\mathbb F_p}L
+ \le\operatorname{rank}_{\mathbb F_p}C\le r.
+\]
+The inclusion $\ker C\subseteq\ker L$ and equality of their dimensions
+now prove equality of the two kernels over $\mathbb F_p$.
+\end{proof}
+
+\subsection{Successive freezing of the digits}
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine_fixed_radius}]
+Write
+\[
+ H_{ij}=(i+2j)\bmod p,\qquad R_{ij}=(i+3j)\bmod p.
+\]
+The map $(i,j)\mapsto(H_{ij},R_{ij})$ is bijective on $\mathbb F_p^2$,
+because its coefficient matrix has determinant $1$.  Thus
+$A^{(p)}=pH+R+1$ uses every integer from $1$ to $p^2$ once.
+
+In every row and column, each of $H$ and $R$ contains all residues once.
+The same is true on both principal diagonals: the corresponding slopes
+are $3,-1$ for $H$ and $4,-2$ for $R$, all nonzero when $p\ge5$.
+Consequently all required lines of $A^{(p)}$ have sum
+$p(p^2+1)/2$, proving normal magicity.
+
+Suppose a distinct row-and-column-sum-preserving array is obtained within
+$k$ transpositions.  Restrict to its actual changed support $S$, and use
+the matrices $B,\Pi,C,L$ above.  Because all entries outside $S$ remain
+unchanged,
+\[
+ B(I-\Pi)(pH+R)=0.
+\]
+The constant $1$ in the labels disappears since $\Pi\mathbf1=\mathbf1$.
+Here $H,R$ denote the restrictions of the corresponding digit arrays to
+$S$.
+
+Modulo $p$, the low digit is additively separable:
+\[
+ R\equiv B^{\mathsf T}u\pmod p,
+ \qquad u_i=i\text{ at a row vertex},\quad
+ u_j=3j\text{ at a column vertex}.
+\]
+Reducing the balance equation modulo $p$ therefore gives $Lu=0$.
+Lemma~\ref{lem:affine_modular} implies $Cu=0$, hence
+$(I-\Pi)R\equiv0\pmod p$.  Every digit lies between $0$ and $p-1$,
+so this is an exact equality of integer vectors:
+\[
+ (I-\Pi)R=0.
+\]
+The original balance equation then reduces, after dividing by $p$, to
+$B(I-\Pi)H=0$ over the integers.
+
+The high digit is likewise additively separable modulo $p$, with row
+coefficient $i$ and column coefficient $2j$.  Applying exactly the same
+argument gives $(I-\Pi)H=0$.  Thus the entry vector itself is fixed:
+\[
+ \Pi(pH+R+1)=pH+R+1.
+\]
+Since these entries are distinct, $\Pi$ must be the identity.  This
+contradicts the choice of a nontrivial changed support and proves rigidity.
+\end{proof}
+
+\begin{proposition}[Unbounded minimum trade size]\label{prop:affine_trade_growth}
+For a prime $p\ge5$, any distinct normal semimagic square $Z$ with the
+same row and column totals as $A^{(p)}$ has transposition distance
+$d=d_T(A^{(p)},Z)$ satisfying
+\[
+ 4^d\ge p,\qquad\text{and therefore}\qquad d\ge\log_4p.
+\]
+In particular the minimum trade distance grows at least logarithmically
+with the order along this family.
+\end{proposition}
+\begin{proof}
+Apply the theorem with $k=d$ contrapositively and take logarithms.
+\end{proof}
+
+\begin{proposition}[Consequences for sampling proposals]
+No fixed transposition radius, and no fixed bound on the number of changed
+cells, gives an irreducible trade chain on all normal magic squares at
+every order.  The same applies to every fixed-radius ambient-ball repair
+kernel: its transitions have transposition distance at most twice that
+radius.
+\end{proposition}
+\begin{proof}
+Choose a prime beyond the theorem's threshold for the prescribed fixed
+radius.  The affine square is isolated, while its distinct dihedral images
+show that the magic-square state space has more than one element.  A move
+changing at most $s$ cells has transposition distance at most $s-1$, and
+two radius-$r$ repair legs give total distance at most $2r$.
+\end{proof}
+
+\begin{remark}
+This disproves the proposed fixed-radius connectivity route, not the
+existence of a polynomial-time uniform sampler for normal magic squares.
+An irreducible chain approach must admit appropriately large structured
+moves, or retain nonmagic intermediate states long enough to escape these
+isolated magic states.  Direct sampling or component-wise sampling with
+correct weights are other possibilities not excluded by this argument.
+Simply assigning probabilities of order $n^{-\Theta(r)}$
+to brute-force radius-$r$ updates produces superpolynomially small escape
+probabilities at the affine squares as the necessary radius grows.
+\end{remark}
+
+
+\subsection{An independently certified order-seven counterexample}
+The affine construction at $p=7$ is
+\[
+\begin{pmatrix}
+1&18&35&45&13&23&40\\
+9&26&36&4&21&31&48\\
+17&34&44&12&22&39&7\\
+25&42&3&20&30&47&8\\
+33&43&11&28&38&6&16\\
+41&2&19&29&46&14&24\\
+49&10&27&37&5&15&32
+\end{pmatrix}.
+\]
+Its line sum is $175$. Both this square and the standard Siamese square
+of order seven have no distinct semimagic neighbour at transposition
+distance at most four. The general generator and a fresh independent
+program, \texttt{stress\_exhaustive.cpp}, agree. The latter uses no shared
+header, cached graph, or pruned template catalogue. For each order-seven
+seed it examines 32,693,094 support/permutation candidates.
+
+Completeness follows because four transpositions move at most eight
+entries; every affected row and column has at least two changed cells.
+Thus each set of affected rows and columns has size at most four. The
+independent program enumerates every such exact set, every admissible
+support, and every fixed-point-free permutation of that support with
+Cayley distance at most four. It checks the numerical line changes directly.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Input&Candidates&Semimagic neighbours&Magic neighbours\\\midrule
+Order-four test seed&152,874&160&10\\
+Order-five Siamese seed&1,403,150&204&10\\
+Order-seven affine seed&32,693,094&0&0\\
+Order-seven Siamese seed&32,693,094&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+The nonzero controls help distinguish an obstruction from a checker that
+rejects every candidate. The seed arrays and exact output records are
+included in the bundle.
+
+Dihedral symmetries and complementation preserve transposition distance.
+The affine seed has a 16-element orbit under these operations, while the
+Siamese seed has an 8-element orbit; these orbits are disjoint. Every
+member is trade-isolated. Hence adjoining these symmetry moves still
+leaves closed components of sizes 16 and 8. The complete orbit certificate
+is checked by \texttt{stress\_verify\_orbits.py}.
+
+\subsection{A finite exact refinement of the prime threshold}
+For distance at most four, enumerate the abstract local supports and
+permutations before choosing their actual row and column indices. Reject
+only supports with a singly changed row or column, and permutations whose
+line equation would require two distinct entries to be equal. This leaves
+18,110 templates. Two independent abstract-template programs produce
+byte-identical lists, with 26,894 raw templates before the one-on-one
+line pruning. For each retained template, the exact Smith normal form of
+$B(I-\Pi)B^{\mathsf T}$ is computed over the integers.
+The union of prime divisors of all nonzero invariant factors is
+\[
+ \{2,3,5,7\}.
+\]
+Consequently the modular rank argument works for every prime $p\ge11$.
+Together with the independent order-seven certificate, this gives the
+computer-assisted sharpening: \emph{the displayed affine family is
+isolated under distance-four trades for every prime $p\ge7$}.
+The analytic theorem with threshold $p>4^k$ is independent of this finite
+calculation. The files \texttt{distance4\_templates.txt},
+\texttt{template\_rank\_audit.py}, and
+\texttt{template\_rank\_records.json} reproduce the refinement.
+
+\paragraph{Related trade arguments.}
+Cavenagh, Donovan, and Demirkale \cite{CDD} use modular integer trade
+matrices and determinant bounds to obtain lower bounds on orthogonal
+Latin trades. Their result concerns trades that retain Latin and
+orthogonality constraints. The present proof permits arbitrary
+sum-preserving permutations of normal-square entries; it does not assume
+that the modified digit arrays remain Latin. The energy identity supplies
+the rank equality needed for the modular argument.
+
+
+\section{A repair kernel with polynomial local work}
+View an array as a permutation of $N$ entries. Let $d(x,y)$ be its Cayley
+distance under arbitrary entry transpositions: if the relative permutation
+has $c$ cycles, including fixed points, then $d(x,y)=N-c$.
+Define
+\[
+ \B_2(x)=\{y:d(x,y)\le2\},\qquad
+ b=b_n=1+\binom N2+2\binom N3+3\binom N4.
+\]
+This ball consists of the identity, one transposition, one three-cycle, or
+two disjoint transpositions. Its size is independent of $x$ and is
+$O(N^4)=O(n^8)$. For any intermediate array $y$, put
+\[
+ \R(y)=\B_2(y)\cap\M_n,\qquad k(y)=|\R(y)|.
+\]
+
+\paragraph{One nonlazy update.}
+Starting at $x\in\M_n$, draw $y$ uniformly from $\B_2(x)$, then draw
+$x'$ uniformly from $\R(y)$. The second set is nonempty because it contains
+$x$. For the analysis below, use the lazy kernel $P=(I+P_0)/2$.
+
+\begin{proposition}[Stationary law, positivity, and support]
+The nonlazy kernel satisfies
+\begin{equation}\label{eq:kernel}
+ P_0(x,z)=\frac1b\sum_{y\in\B_2(x)\cap\B_2(z)}\frac1{k(y)}.
+\end{equation}
+It is stochastic, symmetric, and positive semidefinite. Therefore the
+uniform distribution on $\M_n$ is stationary. For distinct $x,z$,
+\[
+ P(x,z)>0\quad\Longleftrightarrow\quad d(x,z)\le4,
+ \qquad
+ P(x,z)\ge\frac1{2b^2}\quad\hbox{when }d(x,z)\le4.
+\]
+These assertions do not assume irreducibility.
+\end{proposition}
+\begin{proof}
+The sampling rule gives \eqref{eq:kernel}, which is symmetric. Summing over
+$z$ cancels $k(y)$ and gives row sum one. If $H_{xy}$ is the incidence
+matrix of $y\in\B_2(x)$, restricted to intermediates with $k(y)>0$, then
+\[
+ P_0=\frac1b H\,\operatorname{diag}(k(y)^{-1})H^{\mathsf T},
+\]
+so $P_0$ is positive semidefinite. Intersecting two radius-two balls implies
+$d(x,z)\le4$ by the triangle inequality. Conversely, a midpoint of a
+shortest path of at most four transpositions lies in both balls. At least
+one summand then contributes $1/(2bk(y))\ge1/(2b^2)$ to $P$.
+\end{proof}
+
+\paragraph{Implementation and local complexity.}
+Choose a move type with weights $1,\binom N2,2\binom N3,3\binom N4$,
+then a uniform support and a uniform cycle or pairing on that support.
+This samples \emph{distinct permutations} uniformly; sampling two swaps
+independently would weight permutations by their numbers of representations.
+
+To enumerate repairs, first compute all $2n+2$ line defects of $y$. Each
+candidate changes at most four cells and therefore at most sixteen line
+contributions. Maintain the number of nonzero defects and update only
+these contributions. This tests each candidate with $O(1)$ arithmetic
+operations. Reservoir sampling over valid \emph{moves}, followed by one
+array reconstruction, makes the chosen repair uniform without storing all
+repairs. The update takes $O(n^8)$ arithmetic operations and $O(n^2)$
+working words. All involved labels, defects, and reservoir indices have
+$O(\log n)$ bits, so expected bit work is polynomial as well.
+The accompanying \texttt{repair\_chain.py} implements this rule. It is a
+Markov transition implementation, not a claim of a complete all-order
+uniform sampler after a prescribed number of steps.
+
+\section{An improved kernel by direct trade enumeration}
+The repair construction identifies a useful transition graph, but a
+direct enumeration of its magic neighbours gives a simpler kernel
+with the same graph.
+
+\begin{theorem}[Polynomial enumeration of bounded trades]\label{thm:trades}
+For any fixed positive integer $k$, all normal magic squares at transposition distance at
+most $k$ from a given normal magic square can be enumerated, without
+duplicates, in $O_k(n^{2k})$ arithmetic operations, if neighbours are
+represented by their changed entries. In particular the distance-four
+neighbourhood can be counted and sampled uniformly in $O(n^8)$ work.
+\end{theorem}
+\begin{proof}
+At most $2k$ cells change. An affected row cannot contain just one changed
+cell, because its sum is unchanged and the new entry differs from the old
+one. The same applies to columns. Thus at most $k$ rows and $k$ columns
+are affected. Choose these actual row and column sets, in increasing order;
+there are $O_k(n^{2k})$ choices.
+
+Inside their at-most-$k$-by-$k$ intersection, enumerate supports of size
+at most $2k$ that use every selected row and column, and fixed-point-free
+permutations of each support whose Cayley distance is at most $k$. There
+are only constantly many templates for fixed $k$. Test the row, column,
+and diagonal changes on the support. Each resulting neighbour has a unique
+changed support and a unique relative permutation because the entries
+are distinct; thus it is emitted once. Reservoir sampling stores only a
+selected move, and reconstructs its full array only at the end.
+\end{proof}
+
+For $k=4$, write $G_n$ for the resulting graph, $d(x)$ for a vertex degree,
+and $\Delta_n=\max_xd(x)$. The theorem gives $\Delta_n\le Cn^8$ with an
+absolute, explicitly computable constant. A crude bound is
+$C=9\cdot2^{16}\cdot8!$; counting the actual templates is much sharper.
+
+\paragraph{The direct Metropolis update.}
+With probability one half hold. Otherwise propose $z$ uniformly from $x$
+and its $d(x)$ neighbours, and accept with probability
+\[
+ \min\left\{1,\frac{d(x)+1}{d(z)+1}\right\}.
+\]
+Enumerate the proposed state's neighbourhood to obtain $d(z)$; current
+degrees may be cached. For distinct adjacent vertices the transition is
+\begin{equation}\label{eq:directMH}
+ Q(x,z)=\frac1{2\max\{d(x)+1,d(z)+1\}}.
+\end{equation}
+This is symmetric, so the uniform law is stationary. Each update takes
+$O(n^8)$ arithmetic operations, using constant-size move templates and
+$O(n^2)$ state storage. Unlike the repair step, this proposal chooses
+among already valid magic neighbours. Degree correction is essential:
+the uncorrected uniform-neighbour walk has degree-biased stationarity.
+
+The direct chain has the same disconnected support as the repair chain
+at the obstruction orders. Its valid graph comparison is
+\begin{equation}\label{eq:directcomparison}
+ \gap(Q)\ge\frac{\lambda_2(\mathcal L_n)}{2(\Delta_n+1)},
+\end{equation}
+where $\mathcal L_n$ is the unnormalized Laplacian of $G_n$. This follows
+directly by comparing the Dirichlet forms edge by edge.
+
+At order three $G_3$ is 5-regular. The direct lazy chain has diagonal
+$7/12$, five off-diagonal entries $1/12$ per row, and gap exactly $1/3$.
+At order four its numerical gap is approximately $0.016825356$; as with
+the unweighted Laplacian computation below, this number is not a rigorous
+spectral certificate. The complete finite transition graph is known, so
+the computation is reproducible without sampling error.
+
+The C++17 implementation in \texttt{magic\_trade\_graph.hpp} and
+\texttt{magic\_trade\_sampler.cpp} provides streamed neighbourhood
+enumeration and integer-probability Metropolis updates. Its complete
+order-four audit checks all 7,040 neighbourhoods against the independently
+computed 56,384-edge graph, including absence of duplicates and exact
+move distances. The order-five connection path is also verified by the
+general generator. Large-order mode streams row and column choices in
+constant-size buffers; the small-order cache is optional.
+
+\section{Why a polynomial gap would suffice for exact sampling}
+The following specialization of the rare-correction principle in
+\cite{GLMP} removes the need to invent a separate coupling-from-the-past
+algorithm. We include the details because exact output and expected
+complexity are central to the problem. The obstruction theorem prevents
+the hypothesis from holding for the present kernels uniformly in $n$;
+the argument remains a useful template for a future irreducible kernel.
+
+\begin{theorem}[Conditional exact sampler]\label{thm:exact}
+Suppose a known inverse-polynomial lower bound $\delta_n>0$ holds for the
+spectral gap of the lazy repair kernel $P$ on all of $\M_n$.
+Then exactly uniform normal magic squares can be sampled with polynomial
+expected bit complexity. The algorithm needs no fast counting oracle for
+$m_n$.
+\end{theorem}
+\begin{proof}
+Fix $n\ge3$ and abbreviate $m=m_n$. A deterministic classical magic-square
+construction supplies an initial state $x_0$ in polynomial time. Put
+$F=N!$ and $K=F^2$. Choose an integer $t$ satisfying
+$\delta_n t\ge3\log F$; for example
+$t=3\lceil\delta_n^{-1}\rceil\lceil\log_2F\rceil$ suffices.
+Because $P$ is symmetric and lazy, spectral contraction gives
+\[
+ \left|P^t(x_0,x)-\frac1m\right|\le(1-\delta_n)^t
+ \le F^{-3}\le\frac1{Km}.
+\]
+Writing $q(x)=P^t(x_0,x)$, it follows that
+$q(x)\le(1+1/K)/m$. Hence
+\[
+ h(x)=\frac{K+1}{m}-Kq(x)
+\]
+is nonnegative and sums to one. Output a sample from $q$ with probability
+$K/(K+1)$, and a sample from $h$ with probability $1/(K+1)$. Its output
+probability at every $x$ is exactly
+\[
+ \frac{K}{K+1}q(x)+\frac1{K+1}h(x)=\frac1m.
+\]
+
+The ordinary branch runs $t$ polynomial-cost updates. It remains to
+implement the rare branch without hiding excessive bit costs. Let
+\[
+ L=\operatorname{lcm}(1,\ldots,b),\qquad D=2bL.
+\]
+Every entry of $A=DP$ is an integer: a common intermediate contributes
+$L/k(y)$, and the lazy holding term contributes $bL$. Moreover
+$\log D=O(b\log b)$, which is polynomial in $n$.
+
+On the rare branch enumerate the $F$ permutations, retain the magic ones,
+and build a dictionary of their labels. For each retained state, enumerate
+its $b$ intermediates and each intermediate's $b$ possible repairs. This
+constructs the integer sparse transition matrix $A$; each row has at most
+$b^2$ possible destinations. Compute the integer vector
+$a=e_{x_0}^{\mathsf T}A^t$ by sparse matrix-vector multiplication. Then
+$q(x)=a_x/D^t$. The required exact sampling weights are
+\[
+ w_x=(K+1)D^t-Km a_x\ge0,\qquad \sum_xw_x=mD^t.
+\]
+Their bit lengths are polynomial in $n$ and $t$. Constructing the state
+dictionary, sparse matrix, vector, and cumulative weights costs at most
+$F\,\poly(n,t,b)$ bit operations, using polynomial-bit integer arithmetic.
+The rare branch is chosen with probability $1/(F^2+1)$, so its expected
+cost is bounded by $F^{-1}\poly(n,t,b)$ and is polynomial. Computing $F$,
+the branch coin, and uniform integer draws likewise has polynomial
+expected bit cost. This proves exactness and the claimed expectation.
+\end{proof}
+
+\begin{remark}
+The rare branch can take exponentially long when it occurs. The theorem
+asserts polynomial \emph{expected} time, not a deterministic polynomial
+bound on every random execution. It is conditional on a proved,
+computably specified gap bound. An empirical estimate of a gap cannot
+justify the correction probabilities.
+\end{remark}
+
+The same conditional construction applies to the direct kernel $Q$. On the rare
+branch, enumerate all magic states and their distance-four neighbours,
+compute $\Delta_n$, and take
+$D=2\operatorname{lcm}(1,\ldots,\Delta_n+1)$. Formula
+\eqref{eq:directMH} shows that $DQ$ is integral, including its diagonal,
+and $\log D$ is polynomial in $n$. The sparse exact state propagation and
+rare correction are otherwise unchanged. However, both present kernels
+have gap zero at the obstruction orders, so this does not supply an
+all-order sampler for them.
+
+\section{The spectral target is refuted; finite-order facts remain valid}
+Recall that $G_n$ joins distinct magic squares at Cayley distance at most
+four. Let $\mathcal L_n$ be its unnormalized Laplacian. The valid comparison
+\[
+ \gap(P)\ge\frac{\lambda_2(\mathcal L_n)}{2b_n^2}
+\]
+does not yield a positive gap at the obstruction orders. In fact
+\[
+ \lambda_2(\mathcal L_7)=0,
+ \qquad \gap(P_7)=\gap(Q_7)=0.
+\]
+The same holds for all primes $p>256$ by the analytic theorem, and for all
+primes $p\ge7$ by the exact refinement. Thus the earlier proposed bound
+$\lambda_2(\mathcal L_n)\ge n^{-c}$ for all $n$ is false, and no
+all-pairs canonical routing can exist in this graph. The computations at
+orders three, four, and five below remain correct; they cannot be
+extrapolated to all orders.
+
+\subsection{Complete finite-order tests}
+All results in this subsection except the explicitly marked spectral
+experiment are obtained by exhaustive integer computations.
+For $n=3$, there are eight labelled squares and $b_3=583$. Enumerating
+all incident intermediate arrays gives 4,544 distinct intermediates:
+4,424 have one repair and 120 have two repairs. The nonlazy transition
+matrix has diagonal $568/583$ and five off-diagonal entries $3/583$ in
+each row. Its eigenvalues are
+\[
+ 1,\quad 571/583\ (2\text{ times}),\quad
+ 565/583\ (4\text{ times}),\quad559/583.
+\]
+Consequently the lazy gap is exactly $6/583$.
+
+For $n=4$, enumeration gives 7,040 labelled squares and $b_4=6,701$.
+The graph $G_4$ is connected, with 56,384 edges and vertex degrees between
+5 and 27. Of its edges, 3,328 have Cayley distance two and 53,056 have
+distance four. The graph restricted to distance at most two, or at most
+three, instead has 4,320 components. Thus radius two is the smallest
+radius for which this repair construction is connected at these orders.
+
+A floating-point sparse eigensolver gives
+$\lambda_2(\mathcal L_4)\approx0.6730309554$, with a computed residual
+norm below $2\cdot10^{-14}$. This is exploratory numerical evidence,
+\emph{not} a certified eigenvalue bound, and says nothing by itself about
+the limit as $n$ increases.
+
+\subsection{Order-five stress test and a connection certificate}
+The complete distance-at-most-four neighbourhood of the standard Siamese
+order-five square has ten other magic squares, all at distance four and
+all changing eight cells. An exact support enumeration proves this count:
+a trade cannot have exactly one changed cell in any affected row or
+column, and four transpositions move at most eight entries.
+
+Bounded breadth-first explorations from the Siamese square and the affine
+square $A_{ij}=5((i+2j)\bmod5)+((i+3j)\bmod5)+1$ discovered, in one run,
+100,002 and 98,359 states respectively, with 64 states in common. Their
+union therefore supplies a lower bound of 198,297 states in one component.
+Both permutation parities occur, and distance-three moves occur, so the
+even distances at order four do not impose a parity barrier at order five.
+The searches stopped at discovery or time limits, not at a closed component.
+
+A separate compact certificate gives a path of thirteen edges connecting
+the two seeds. Its edge distances are
+\[
+ 4,3,4,4,4,3,4,4,3,4,4,3,4.
+\]
+The file \texttt{n5\_connection\_certificate.json} records every magic
+state, a shortest transposition factorization for each edge, and an
+intermediate array within two swaps of both endpoints. The independent
+validator checks normality, all line sums, endpoints, factorizations, and
+both repair legs. This proves the seed connection directly. It does not
+prove connectivity of all order-five magic squares or any asymptotic gap.
+
+\section{Why several simpler transfers fail}
+\subsection{The usual Latin digit construction lacks full support}
+For every normal array, its base-$n$ digit arrays are uniquely determined:
+\[
+ A=nL+R+1,\qquad L=\lfloor(A-1)/n\rfloor,\quad R=(A-1)\bmod n.
+\]
+The usual orthogonal-Latin construction only reaches arrays for which both
+$L$ and $R$ are Latin. Exhaustive order-four enumeration gives
+\begin{center}
+\begin{tabular}{lr}\toprule
+Property & Labelled order-four squares\\\midrule
+All normal magic squares&7,040\\
+Quotient digit array Latin&2,432\\
+Remainder digit array Latin&2,048\\
+Both digit arrays Latin&1,536\\\bottomrule
+\end{tabular}
+\end{center}
+Thus arbitrary orthogonal Latin pairs, followed by this numeric map and a
+magic-square filter, reach only $1536/7040=12/55$ of the desired family.
+Rejection correction cannot add missing support. Random arbitrary
+relabelling of the numeric symbols would destroy the magic sums, so it is
+not a free remedy.
+
+\subsection{Small trades and row/column heat baths disconnect}
+Joining any two order-four magic squares differing in at most four cells
+gives 2,816 isolated vertices, 896 components of size two, and 608 of size
+four. Allowing six changed cells still leaves 2,560 isolated vertices.
+Allowing eight changed cells connects the full set, but the Cayley-distance
+test above is the more relevant statement for the proposed kernel.
+
+A row-block heat bath independently permutes selected entries within each
+column; a column-block heat bath is its transpose. Even allowing all four
+rows, or all four columns, leaves 51 components at order four. Adding all
+dihedral symmetries and complementation $A\mapsto17-A$ still leaves 27:
+24 components of size 64, two of size 1,344, and one of size 2,816.
+These results were computed by grouping all squares with equal ordered
+column multisets or equal ordered row multisets. This is exactly the full
+conditional move class; it does not truncate the allowed rearrangements.
+
+There is also an arithmetic obstruction to two-row subset swaps. For a
+prime $p\ge5$, use indices in $\mathbb F_p$ and form
+\[
+ A_{ij}=p\bigl((i+2j)\bmod p\bigr)+((i+3j)\bmod p)+1.
+\]
+The two affine Latin squares are orthogonal, and their principal diagonals
+have all residues, so $A$ is normal magic. Swapping rows $r,s$ in a subset
+$J$ of columns changes a row sum modulo $p$ by $(s-r)|J|$. Therefore a
+sum-preserving swap uses either no columns or all $p$ columns. The same
+holds for column subset swaps. This obstruction persists under arbitrary
+row/column permutations. The proposed repair kernel permits changes to
+both row and column memberships simultaneously and is not restricted to
+this move class.
+
+\subsection{Semimagic diagonal completion is not uniform by orbit}
+The semimagic square
+\[
+ \begin{pmatrix}
+ 1&2&15&16\\14&11&4&5\\7&8&9&10\\12&13&6&3
+ \end{pmatrix}
+\]
+has every row and column sum 34. With zero-based indices its entries obey
+$A_{ij}\equiv i+j+1\pmod4$. Every transversal consequently sums to
+$0\pmod4$, whereas $34\equiv2\pmod4$. No row/column reordering can make
+even one principal diagonal have sum 34.
+
+The complete order-four semimagic enumeration contains 549,504 labelled
+arrays. Of these, 370,944 have no transversal summing to 34. Its 954 free
+row/column permutation orbits have the following numbers of magic arrays:
+\begin{center}
+\begin{tabular}{r|rrrrrr}\toprule
+Magic arrays in an orbit&0&16&32&48&96&192\\
+Number of orbits&764&104&48&8&24&6\\\bottomrule
+\end{tabular}
+\end{center}
+Thus an every-orbit positive diagonal-acceptance bound is false. This does
+not rule out rejection from the \emph{uniform whole semimagic ensemble};
+that approach would require a global count ratio and a semimagic sampler.
+
+\subsection{Unconditioned rejection has a rigorous factorial cost}
+The fixed-line-sum linear system has rank $2n+1$ for $n\ge3$. Fixing a
+suitable $N-2n-1$ cell skeleton determines all remaining entries. The number
+of injective assignments to that skeleton is $N!/(2n+1)!$, hence
+\[
+ m_n\le\frac{N!}{(2n+1)!},\qquad
+ \Prb\{\text{a uniform permutation is magic}\}\le\frac1{(2n+1)!}.
+\]
+This is Ward's classical skeleton bound \cite{Ward}. It proves that
+unconditioned permutation rejection has at least $(2n+1)!$ expected trials,
+without invoking any conjectural asymptotic enumeration.
+
+\section{Exact sequential correction: bias is not the only cost}
+For a residual label set $S$, let
+$C(S)=\#\{T\subseteq S:|T|=n,\sum T=s_n\}$. This can be computed by a
+bounded subset-sum counting dynamic program in polynomial time because
+$s_n=O(n^3)$ and the labels are bounded by $n^2$.
+One proposal samples a uniform valid row subset and a uniform ordering at
+each of the first $n-1$ rows. The last row is forced by the column deficits;
+reject unless it uses precisely the remaining labels and the diagonals
+are correct. Every magic square has positive proposal probability
+\[
+ q(A)=\frac1{W(A)},\qquad
+ W(A)=(n!)^{n-1}\prod_{j=0}^{n-2}C(S_j).
+\]
+If $H\ge\max_{A\in\M_n}W(A)$ is known, accepting a successful proposal
+with probability $W(A)/H$ produces exactly uniform output and has success
+probability $m_n/H$ per trial.
+
+For order four, $C(\{1,\ldots,16\})=86$. Exhaustive residual-set analysis
+gives $104,620,032\le W(A)\le313,860,096$; the upper value is also a valid
+global envelope over extendable legal row prefixes. Corrected acceptance
+per trial is exactly
+\[
+ \frac{7040}{313860096}=\frac5{222912},
+\]
+or 44,582.4 expected trials. The raw proposal's successful-output weights
+differ by only a factor three, yet valid proposals are rare. Randomizing
+row exposure order improves the finite-order weight ratio to approximately
+1.8365 but still needs approximately 37,116 corrected trials. Averaging
+over all $n!$ exposure orders is not itself a polynomial algorithm.
+These tests separate proposal bias from the much larger completion loss.
+
+\section{A polynomial exact theorem for two remaining rows}
+Suppose two row indices $r,s$ remain unfilled, with unused label set
+$S\subseteq\{1,\ldots,n^2\}$ of size $2n$. Let $t_j$ be the required sum
+of their two entries in column $j$. Include their required row totals and
+the two remaining diagonal totals in the input.
+
+\begin{theorem}[Two distinct column targets]\label{thm:tail}
+If $|\{t_j:1\le j\le n\}|\le2$, the completion count is computable and a
+completion can be sampled exactly uniformly in polynomial time. A direct
+algorithm takes $O(n^8)$ arithmetic operations on polynomial-bit integers.
+\end{theorem}
+\begin{proof}
+Let the two targets be $u\ne v$; the one-target case is simpler. Build a
+graph on $S$ with an edge between distinct labels $x,y$ when
+$x+y\in\{u,v\}$. Each vertex has at
+most one neighbour of each target, so maximum degree is two. A cycle would
+alternate the two targets. Traversing two successive edges translates a
+label by $v-u$ or $u-v$ with a consistent sign around an alternating cycle.
+A cycle of length $2k$ would force $k(v-u)=0$, impossible. The graph is
+therefore a union of paths.
+
+Every even-vertex path has a unique perfect matching, forced from its
+endpoints; any odd-vertex path makes completion impossible. The pairing
+of all labels is consequently unique whenever feasible. Check that the
+number of matched pairs of each target equals the number of columns with
+that target.
+
+Among the two unfilled rows, diagonal cells occur in at most four columns:
+$r,s,n-1-r,n-1-s$ in zero-based notation. Enumerate assignments of distinct
+matched pairs to these columns, with their orientations. There are
+$O(n^4)$ cases, with a constant orientation factor. Retain only cases
+satisfying both diagonal equations.
+
+For each remaining pair $\{a_i,b_i\}$, write $a_i<b_i$. Its orientation
+chooses either $a_i$ or $b_i$ for the first remaining row. Its row equation
+becomes
+\[
+ \sum_i(b_i-a_i)\varepsilon_i=R-\sum_i a_i,
+ \qquad\varepsilon_i\in\{0,1\},
+\]
+after subtracting the entries already placed in sensitive columns.
+The total relevant weight is $O(n^3)$, so exact subset-sum counting takes
+$O(n^4)$ arithmetic operations. Pairs of a given target can then be
+assigned to the ordinary columns of that target in any order, contributing
+the factorial of the number of such pairs. The second row equation follows
+from the total sum, after checking that the requested row totals are
+consistent.
+
+Sum these exact counts over sensitive cases. Sample a case in proportion
+to its count, sample its orientations by dynamic-program backtracking, and
+sample independent uniform bijections of same-target pairs to columns.
+Every completion has exactly one representation, so the resulting law is
+uniform. Counts are bounded by $(2n)!$ and have $O(n\log n)$ bits.
+\end{proof}
+
+The theorem also allows a fixed number $k$ of exceptional columns: enumerate
+their $2k$ assigned labels first, then apply the theorem to the remaining
+two targets. This adds a factor $n^{O(k)}$.
+
+\paragraph{Verification.}
+The standard-library implementation \texttt{two\_row\_completion.py}
+agrees with the complete catalogue on all 9,552 supported prefix instances
+across all six choices of two missing order-four rows. All 28,656 sampled
+completions checked against those exact completion sets were valid. Eight
+additional tests include brute enumeration and exact rational traversal
+of the sampler's entire random-choice tree on two small instances, proving
+uniform output there rather than relying on empirical frequencies.
+
+\paragraph{Scope limitation.}
+This theorem is not a general two-row completion solver. The affine prime
+construction above has $p$ distinct targets for \emph{every} pair of rows,
+because those pair sums modulo $p$ are a nonconstant affine function of the
+column. The same holds for column pairs. Thus forcing the theorem's
+hypothesis cannot preserve all-target support. General residual pairing
+also has the structure of numerical matching with target sums, a problem
+known to be strongly NP-hard for general inputs \cite{HWW}. No reduction
+from that general problem to valid normal-square prefixes is asserted.
+
+\section{Consequences for the sampling program and reproducibility}
+The obstruction rules out every fixed-radius trade chain, and every
+fixed-radius ambient-ball repair chain, as an irreducible chain on the
+full magic-square family. Enlarging the radius from four to another fixed
+constant cannot repair the argument.
+
+It also obstructs a particular tempting mixture of larger-radius updates.
+Suppose an update at the affine square of order $p$ draws a radius $R$
+with
+\[
+ \Prb(R\ge r\mid A^{(p)})\le C p^{a-cr}
+\]
+for fixed constants $C,a,c>0$, and its endpoint has transposition distance
+at most $2R$. The minimum-distance theorem forces its escape probability
+to satisfy
+\[
+ \varepsilon_p\le C p^{a-(c/2)\log_4p}
+ =\exp\{-\Omega((\log p)^2)\}.
+\]
+For a reversible chain with uniform stationary law, the indicator of this
+singleton in the Rayleigh quotient gives
+\[
+ \gap\le\frac{\varepsilon_p}{1-1/m_p}
+ \le\frac87\varepsilon_p,
+\]
+since $m_p\ge8$. Even without reversibility, staying at the initial state
+for $t\le1/(4\varepsilon_p)$ has probability at least $3/4$, so the
+worst-case mixing time is superpolynomial. This conclusion applies to the
+stated radius-tail assumption, not to every possible large-move scheme.
+
+An irreducible chain confined to magic states must use moves whose sizes
+grow with the order, with transitions that can be generated in polynomial
+time and with sufficient probability to escape the affine states. An
+alternative is to retain nonmagic defect states as genuine states of the
+chain, rather than requiring a return to a magic square after a fixed
+number of swaps. Such a construction still needs an appropriate
+stationary law and a quantitative sampling argument. Zhao's Expand and
+Contract formulation explicitly explores such a larger state space for
+normal magic squares, but does not prove a runtime or uniformity bound
+for that example \cite{Zhao}. Sequential or other non-Markov constructions
+are also unaffected by the local isolation theorem.
+
+The exactification calculation remains available for a future suitable
+kernel. The existence of an all-order polynomial-time uniform sampler is
+not resolved by this negative result.
+
+\paragraph{Core reproduction commands.}
+Run from the accompanying \texttt{magic\_lab} directory:
+\begin{verbatim}
+g++ -O3 -std=c++17 stress_exhaustive.cpp -o stress_exhaustive
+./stress_exhaustive 7 stress_n7_affine_seed.txt
+python3 stress_verify_orbits.py
+python3 template_rank_audit.py distance4_templates.txt
+\end{verbatim}
+The README gives complete reproduction commands and explains the independent
+enumerations. The Smith audit requires SymPy; spectral experiments require
+NumPy and SciPy. Other Python algorithms use the standard library, and the
+C++ programs require C++17.
+
+\begin{thebibliography}{9}
+\bibitem{CDD} Nicholas J. Cavenagh, Diane M. Donovan, and Fatih Demirkale,
+\emph{Orthogonal trades in complete sets of MOLS}, Electronic Journal of
+Combinatorics 24(3) (2017), P3.15.
+\href{https://arxiv.org/abs/1607.04429}{arXiv:1607.04429}.
+\bibitem{Zhao} James Y. Zhao,
+\emph{Expand and Contract: Sampling graphs with given degrees and other
+combinatorial families} (2013), Section 2.5.
+\href{https://arxiv.org/abs/1308.6627}{arXiv:1308.6627}.
+
+\bibitem{Ward} James E. Ward III,
+\emph{Vector Spaces of Magic Squares}, Mathematics Magazine 53(2)
+(1980), 108--111. \href{https://doi.org/10.2307/2689960}{doi:10.2307/2689960}.
+\bibitem{KK} Akimasa Kitajima and Macoto Kikuchi,
+\emph{Numerous but Rare: An Exploration of Magic Squares},
+PLOS ONE 10(5) (2015), e0125062.
+\href{https://doi.org/10.1371/journal.pone.0125062}{doi:10.1371/journal.pone.0125062}.
+\bibitem{Hjort} Nils Lid Hjort,
+\emph{Sudoku Solving and Finding Magic Squares by Probability Models and
+Markov Chains} (2026), \href{https://arxiv.org/abs/2604.25402}{arXiv:2604.25402}.
+\bibitem{GLMP} Andreas G\"obel, Jingcheng Liu, Pasin Manurangsi, and Marcus Pappik,
+\emph{Perfect sampling from rapidly mixing Markov chains} (2024),
+\href{https://arxiv.org/abs/2410.00882}{arXiv:2410.00882v2}, especially Theorem 6.
+\bibitem{HWW} Heather Hulett, Todd G. Will, and Gerhard J. Woeginger,
+\emph{Multigraph realizations of degree sequences: Maximization is easy,
+minimization is hard}, Operations Research Letters (2008),
+\href{https://doi.org/10.1016/j.orl.2008.05.004}{doi:10.1016/j.orl.2008.05.004},
+Appendix, Corollary 8.
+\end{thebibliography}
+\end{document}

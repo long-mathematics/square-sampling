@@ -1,0 +1,7 @@
+block_size 3 directed_move_descriptions 34560
+rows_only_component_sizes 1:3136 2:640 4:336 6:32 12:16 16:24 32:16
+example_component_size 32 square 1 2 15 16 12 14 3 5 13 7 10 4 8 11 6 9
+rows_and_columns_component_sizes 1:1280 4:544 8:64 16:88 32:32 40:16
+example_component_size 32 square 1 2 15 16 12 14 3 5 13 7 10 4 8 11 6 9
+plus_D4_and_complement_component_sizes 16:80 32:32 64:44 128:10 160:4
+example_component_size 128 square 1 2 15 16 12 14 3 5 13 7 10 4 8 11 6 9

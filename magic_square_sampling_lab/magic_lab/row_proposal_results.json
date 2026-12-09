@@ -1,0 +1,546 @@
+{
+  "meaning": {
+    "W": "(4!)^3 times C(S0) C(S1) C(S2)",
+    "conditional_last_row": "Last row uniquely forced by column deficits; check it is exactly residual numbers and has both diagonals.",
+    "prefix_count": "Counts ordered pairs of first two row subsets for which a third legal row subset exists; row permutations excluded."
+  },
+  "valid_row_subset_count": 86,
+  "feasible_prefix_weight_histogram": {
+    "49932288": 22,
+    "52310016": 98,
+    "54687744": 122,
+    "57065472": 66,
+    "59443200": 100,
+    "61820928": 16,
+    "64198656": 50,
+    "66576384": 6,
+    "68954112": 18,
+    "73709568": 2,
+    "99864576": 16,
+    "104620032": 148,
+    "109375488": 164,
+    "114130944": 132,
+    "118886400": 194,
+    "123641856": 56,
+    "128397312": 112,
+    "133152768": 26,
+    "137908224": 74,
+    "147419136": 10,
+    "149796864": 4,
+    "156930048": 28,
+    "164063232": 53,
+    "171196416": 36,
+    "178329600": 100,
+    "185462784": 28,
+    "192595968": 142,
+    "199729152": 22,
+    "206862336": 84,
+    "209240064": 2,
+    "218750976": 6,
+    "221128704": 11,
+    "228261888": 6,
+    "235395072": 12,
+    "237772800": 31,
+    "247283712": 4,
+    "256794624": 74,
+    "266305536": 2,
+    "275816448": 56,
+    "294838272": 8,
+    "313860096": 9
+  },
+  "max_prefix": [
+    313860096,
+    49155,
+    12300,
+    33,
+    8
+  ],
+  "output_weight_histogram": {
+    "104620032": 48,
+    "109375488": 56,
+    "114130944": 72,
+    "118886400": 32,
+    "123641856": 40,
+    "128397312": 24,
+    "133152768": 8,
+    "137908224": 4,
+    "156930048": 252,
+    "164063232": 338,
+    "171196416": 776,
+    "178329600": 1082,
+    "185462784": 440,
+    "192595968": 778,
+    "199729152": 280,
+    "206862336": 348,
+    "209240064": 72,
+    "218750976": 158,
+    "221128704": 10,
+    "228261888": 208,
+    "235395072": 4,
+    "237772800": 534,
+    "247283712": 128,
+    "256794624": 710,
+    "266305536": 64,
+    "275816448": 504,
+    "294838272": 54,
+    "313860096": 16
+  },
+  "success_probability": {
+    "exact": "14220902099/393902088652800",
+    "decimal": 3.610263186884199e-05
+  },
+  "magic_output_min_weight": 104620032,
+  "magic_output_max_weight": 313860096,
+  "magic_proposal_ratio": {
+    "exact": "3",
+    "decimal": 3.0
+  },
+  "uniform_correction_success_probability_using_global_Wmax": {
+    "exact": "5/222912",
+    "decimal": 2.2430376112546656e-05
+  },
+  "uniform_correction_success_probability_using_output_Wmax": {
+    "exact": "5/222912",
+    "decimal": 2.2430376112546656e-05
+  },
+  "random_exposure_success_probability": {
+    "exact": "3935140171/109513437834240",
+    "decimal": 3.593294347088478e-05
+  },
+  "random_exposure_proposal_probability_histogram": {
+    "19/4964696064": 256,
+    "1649/427515494400": 128,
+    "95/22341132288": 32,
+    "1429/335116984320": 384,
+    "2863/670233968640": 32,
+    "1793/418896230400": 32,
+    "16577/3847639449600": 32,
+    "5/1155575808": 32,
+    "727/167558492160": 32,
+    "7297/1675584921600": 32,
+    "1739/398031667200": 32,
+    "49/11170566144": 32,
+    "13541/3083076255744": 32,
+    "17/3851919360": 416,
+    "1271/285470023680": 416,
+    "15269/3351169843200": 32,
+    "7/1532313600": 32,
+    "209/44682264576": 32,
+    "157/33511698432": 16,
+    "41/8727004800": 16,
+    "547/115557580800": 32,
+    "797/167558492160": 16,
+    "11/2311151616": 80,
+    "6053/1271133388800": 32,
+    "5323/1117056614400": 32,
+    "7997/1675584921600": 64,
+    "1003/209448115200": 16,
+    "14783/3083076255744": 16,
+    "4943/1027692085248": 16,
+    "17263/3582285004800": 16,
+    "7909/1638809395200": 32,
+    "5573/1117056614400": 80,
+    "4187/837792460800": 96,
+    "15427/3083076255744": 80,
+    "623/124117401600": 80,
+    "187/37092556800": 448,
+    "16637/3295702204416": 16,
+    "275/53413281792": 512,
+    "275/53156487168": 512,
+    "25/4793499648": 512,
+    "539/102717849600": 1216,
+    "1483/279264153600": 64,
+    "1369/256923021312": 64,
+    "150599/23034477772800": 128,
+    "983/148370227200": 128,
+    "17651/2657824358400": 128,
+    "10367/1559256956928": 128,
+    "27359/4112822697984": 128,
+    "53111/7909274419200": 128,
+    "235/33896890368": 32,
+    "7135/1027692085248": 32,
+    "9367/1335332044800": 64,
+    "19427/2764137332736": 64
+  },
+  "random_exposure_proposal_ratio": {
+    "exact": "563383/306774",
+    "decimal": 1.836475711761753
+  },
+  "random_exposure_uniform_correction_probability": {
+    "exact": "1045/38786688",
+    "decimal": 2.694223337656466e-05
+  },
+  "per_square_exposure_statistics_histogram": [
+    {
+      "min_weight": 104620032,
+      "max_weight": 199729152,
+      "mean_log_weight": 18.850157375177,
+      "average_probability": "53111/7909274419200",
+      "count": 128
+    },
+    {
+      "min_weight": 104620032,
+      "max_weight": 199729152,
+      "mean_log_weight": 18.858757731856,
+      "average_probability": "10367/1559256956928",
+      "count": 128
+    },
+    {
+      "min_weight": 104620032,
+      "max_weight": 199729152,
+      "mean_log_weight": 18.859962553465,
+      "average_probability": "27359/4112822697984",
+      "count": 128
+    },
+    {
+      "min_weight": 104620032,
+      "max_weight": 313860096,
+      "mean_log_weight": 18.849459542151,
+      "average_probability": "235/33896890368",
+      "count": 32
+    },
+    {
+      "min_weight": 109375488,
+      "max_weight": 192595968,
+      "mean_log_weight": 18.794406065047,
+      "average_probability": "19427/2764137332736",
+      "count": 64
+    },
+    {
+      "min_weight": 109375488,
+      "max_weight": 192595968,
+      "mean_log_weight": 18.852178404777,
+      "average_probability": "17651/2657824358400",
+      "count": 128
+    },
+    {
+      "min_weight": 109375488,
+      "max_weight": 192595968,
+      "mean_log_weight": 18.872189081695,
+      "average_probability": "150599/23034477772800",
+      "count": 128
+    },
+    {
+      "min_weight": 109375488,
+      "max_weight": 275816448,
+      "mean_log_weight": 18.839382490566,
+      "average_probability": "7135/1027692085248",
+      "count": 32
+    },
+    {
+      "min_weight": 114130944,
+      "max_weight": 185462784,
+      "mean_log_weight": 18.796011206998,
+      "average_probability": "9367/1335332044800",
+      "count": 64
+    },
+    {
+      "min_weight": 114130944,
+      "max_weight": 185462784,
+      "mean_log_weight": 18.853383226386,
+      "average_probability": "983/148370227200",
+      "count": 128
+    },
+    {
+      "min_weight": 156930048,
+      "max_weight": 266305536,
+      "mean_log_weight": 19.087785762443,
+      "average_probability": "25/4793499648",
+      "count": 512
+    },
+    {
+      "min_weight": 164063232,
+      "max_weight": 206862336,
+      "mean_log_weight": 19.053884201006,
+      "average_probability": "1369/256923021312",
+      "count": 64
+    },
+    {
+      "min_weight": 164063232,
+      "max_weight": 256794624,
+      "mean_log_weight": 19.091827821643,
+      "average_probability": "275/53156487168",
+      "count": 512
+    },
+    {
+      "min_weight": 164063232,
+      "max_weight": 256794624,
+      "mean_log_weight": 19.119695954077,
+      "average_probability": "15427/3083076255744",
+      "count": 80
+    },
+    {
+      "min_weight": 164063232,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.167642966153,
+      "average_probability": "14783/3083076255744",
+      "count": 16
+    },
+    {
+      "min_weight": 164063232,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.167642966153,
+      "average_probability": "4943/1027692085248",
+      "count": 16
+    },
+    {
+      "min_weight": 164063232,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.244296730019,
+      "average_probability": "1271/285470023680",
+      "count": 416
+    },
+    {
+      "min_weight": 164063232,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.263536990303,
+      "average_probability": "13541/3083076255744",
+      "count": 32
+    },
+    {
+      "min_weight": 164063232,
+      "max_weight": 294838272,
+      "mean_log_weight": 19.118504056706,
+      "average_probability": "16637/3295702204416",
+      "count": 16
+    },
+    {
+      "min_weight": 164063232,
+      "max_weight": 294838272,
+      "mean_log_weight": 19.165075549493,
+      "average_probability": "7909/1638809395200",
+      "count": 32
+    },
+    {
+      "min_weight": 171196416,
+      "max_weight": 237772800,
+      "mean_log_weight": 19.074627108284,
+      "average_probability": "539/102717849600",
+      "count": 1216
+    },
+    {
+      "min_weight": 171196416,
+      "max_weight": 247283712,
+      "mean_log_weight": 19.094237464861,
+      "average_probability": "275/53413281792",
+      "count": 512
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 206862336,
+      "mean_log_weight": 19.055489342957,
+      "average_probability": "1483/279264153600",
+      "count": 64
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 247283712,
+      "mean_log_weight": 19.114648462121,
+      "average_probability": "187/37092556800",
+      "count": 448
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 256794624,
+      "mean_log_weight": 19.170623627392,
+      "average_probability": "5323/1117056614400",
+      "count": 32
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 256794624,
+      "mean_log_weight": 19.170623627392,
+      "average_probability": "797/167558492160",
+      "count": 16
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 256794624,
+      "mean_log_weight": 19.248652910547,
+      "average_probability": "17/3851919360",
+      "count": 416
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.121301096028,
+      "average_probability": "623/124117401600",
+      "count": 80
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.122676615317,
+      "average_probability": "4187/837792460800",
+      "count": 96
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.122676615317,
+      "average_probability": "5573/1117056614400",
+      "count": 80
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.170623627392,
+      "average_probability": "1003/209448115200",
+      "count": 16
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.170623627392,
+      "average_probability": "7997/1675584921600",
+      "count": 64
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.188488368387,
+      "average_probability": "41/8727004800",
+      "count": 16
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.217195120179,
+      "average_probability": "7/1532313600",
+      "count": 32
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.218570639467,
+      "average_probability": "15269/3351169843200",
+      "count": 32
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.266517651542,
+      "average_probability": "727/167558492160",
+      "count": 32
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.266517651542,
+      "average_probability": "7297/1675584921600",
+      "count": 32
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.284382392538,
+      "average_probability": "1429/335116984320",
+      "count": 384
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.284382392538,
+      "average_probability": "1793/418896230400",
+      "count": 32
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.284382392538,
+      "average_probability": "2863/670233968640",
+      "count": 32
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 294838272,
+      "mean_log_weight": 19.168056210732,
+      "average_probability": "17263/3582285004800",
+      "count": 16
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 294838272,
+      "mean_log_weight": 19.263950234883,
+      "average_probability": "1739/398031667200",
+      "count": 32
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 294838272,
+      "mean_log_weight": 19.281814975879,
+      "average_probability": "16577/3847639449600",
+      "count": 32
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 313860096,
+      "mean_log_weight": 19.183686299978,
+      "average_probability": "547/115557580800",
+      "count": 32
+    },
+    {
+      "min_weight": 178329600,
+      "max_weight": 313860096,
+      "mean_log_weight": 19.183686299978,
+      "average_probability": "6053/1271133388800",
+      "count": 32
+    },
+    {
+      "min_weight": 192595968,
+      "max_weight": 256794624,
+      "mean_log_weight": 19.17199914668,
+      "average_probability": "11/2311151616",
+      "count": 80
+    },
+    {
+      "min_weight": 192595968,
+      "max_weight": 256794624,
+      "mean_log_weight": 19.267893170831,
+      "average_probability": "5/1155575808",
+      "count": 32
+    },
+    {
+      "min_weight": 192595968,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.189863887676,
+      "average_probability": "157/33511698432",
+      "count": 16
+    },
+    {
+      "min_weight": 192595968,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.189863887676,
+      "average_probability": "209/44682264576",
+      "count": 32
+    },
+    {
+      "min_weight": 192595968,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.255675640747,
+      "average_probability": "49/11170566144",
+      "count": 32
+    },
+    {
+      "min_weight": 192595968,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.285757911826,
+      "average_probability": "95/22341132288",
+      "count": 32
+    },
+    {
+      "min_weight": 237772800,
+      "max_weight": 294838272,
+      "mean_log_weight": 19.377709000029,
+      "average_probability": "1649/427515494400",
+      "count": 128
+    },
+    {
+      "min_weight": 256794624,
+      "max_weight": 275816448,
+      "mean_log_weight": 19.381651935977,
+      "average_probability": "19/4964696064",
+      "count": 256
+    }
+  ]
+}

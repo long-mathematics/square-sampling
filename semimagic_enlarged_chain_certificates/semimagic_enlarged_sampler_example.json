@@ -1,0 +1,38 @@
+{
+  "order": 4,
+  "steps": 3,
+  "seed": 20261119,
+  "kernel_counts": {
+    "three_by_three": 2,
+    "three_rows": 1
+  },
+  "square": [
+    [
+      8,
+      9,
+      11,
+      6
+    ],
+    [
+      12,
+      7,
+      5,
+      10
+    ],
+    [
+      13,
+      15,
+      4,
+      2
+    ],
+    [
+      1,
+      3,
+      14,
+      16
+    ]
+  ],
+  "kernel": "(H_three_rows+H_three_columns)/4+H_three_by_three/2, followed by independent uniform whole-row and whole-column permutations.",
+  "guarantee": "Exact transitions given ideal independent uniform integer draws; uniform stationary distribution. Finite-run uniformity and general polynomial mixing are not established.",
+  "seed_note": "A seeded PRNG is used only for reproducibility."
+}

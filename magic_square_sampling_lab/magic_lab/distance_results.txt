@@ -1,0 +1,31 @@
+minimum_hamming_distance 4
+distance 4 pairs 3328
+distance 6 pairs 640
+distance 8 pairs 54016
+distance 9 pairs 1344
+distance 10 pairs 86336
+distance 11 pairs 45696
+distance 12 pairs 873088
+distance 13 pairs 1090624
+distance 14 pairs 5177664
+distance 15 pairs 6479104
+distance 16 pairs 10965440
+threshold 0 component_sizes 1:7040
+threshold 1 component_sizes 1:7040
+threshold 2 component_sizes 1:7040
+threshold 3 component_sizes 1:7040
+threshold 4 component_sizes 1:2816 2:896 4:608
+threshold 5 component_sizes 1:2816 2:896 4:608
+threshold 6 component_sizes 1:2560 2:768 4:544 8:96
+threshold 7 component_sizes 1:2560 2:768 4:544 8:96
+threshold 8 component_sizes 7040:1
+threshold 9 component_sizes 7040:1
+threshold 10 component_sizes 7040:1
+threshold 11 component_sizes 7040:1
+threshold 12 component_sizes 7040:1
+threshold 13 component_sizes 7040:1
+threshold 14 component_sizes 7040:1
+threshold 15 component_sizes 7040:1
+threshold 16 component_sizes 7040:1
+example 1 2 15 16 12 14 3 5 13 7 10 4 8 11 6 9
+example 1 2 15 16 13 14 3 4 12 7 10 5 8 11 6 9

@@ -1,0 +1,130 @@
+{
+  "scope": "Verified finite certificates and explicit infinite-family escape; no all-order uniform-sampling theorem.",
+  "files": [
+    {
+      "name": "LICENSE",
+      "bytes": 1076,
+      "sha256": "cea7825e0c2526e25fadb8de6cdbaf2d45adc8d0ea051e9d57e29f8c506ae3cc"
+    },
+    {
+      "name": "README.md",
+      "bytes": 18820,
+      "sha256": "ce32a6c8c7b53186bea2db2d7b3c4879bbe5ca2a2ce1f6df3cba425e2e887dde"
+    },
+    {
+      "name": "affine_unit_worm.py",
+      "bytes": 10044,
+      "sha256": "2164bed39f210ff065a8c2129e08fbb20f5d8ec0034271febc9286618daaab3f"
+    },
+    {
+      "name": "affine_unit_worm_validation.json",
+      "bytes": 76555,
+      "sha256": "6013572068285d1c82516f65fe605b2ad748c914a85a91b7223e303043afbee4"
+    },
+    {
+      "name": "semimagic4_congestion_certificate.json",
+      "bytes": 3694,
+      "sha256": "8db152fdbc61a39951f6645d66b9ba9099121885a29c0014e0cf9dbd2d6ebdf8"
+    },
+    {
+      "name": "semimagic4_congestion_verification.json",
+      "bytes": 392,
+      "sha256": "0fa9e89980206d64ddc5e21910d261c1d25696af8da04e9c338834ce9f8c8a1b"
+    },
+    {
+      "name": "semimagic4_kernel_capacities.tsv",
+      "bytes": 1038308,
+      "sha256": "da99634c6846881b077d937e471bfa0c1c5128fab2f78acb6a6b7f899d2a6340"
+    },
+    {
+      "name": "semimagic4_kernel_certificate.py",
+      "bytes": 8127,
+      "sha256": "93fdbf0cea5fac885f1e420f1287a4a68b415abdac8a5d7526c3fffe7990c64b"
+    },
+    {
+      "name": "semimagic4_kernel_states.json",
+      "bytes": 28270,
+      "sha256": "55eb2b5a9684e924d4faab09310ed5f9bed5be7dcf7785bdb60d8a83ce08f1c1"
+    },
+    {
+      "name": "semimagic4_verify_congestion.py",
+      "bytes": 3017,
+      "sha256": "1882f3ac0096e587991c924050463d59dc2e23dfc0f016af76caab087121cddd"
+    },
+    {
+      "name": "semimagic_3x3_bridge_certificates.json",
+      "bytes": 3343,
+      "sha256": "5a14696876434b0fbf940e7f260bf3410c82229d6f0fb2002c68905a060336aa"
+    },
+    {
+      "name": "semimagic_defect3.cpp",
+      "bytes": 2530,
+      "sha256": "32737ed2dcedc1869d8e580b8e556744a69eeb95c2771ddc9faf6000c2d55a5b"
+    },
+    {
+      "name": "semimagic_defect3.json",
+      "bytes": 634,
+      "sha256": "a2552226195c6784ea7142751b597715f697bec008ea35c090bc4162b222aa0a"
+    },
+    {
+      "name": "semimagic_enlarged_sampler.py",
+      "bytes": 12568,
+      "sha256": "73897973cc4e2c88bb3d8a3d60ac89d900ddebb066aa773a916017d1979ce4ad"
+    },
+    {
+      "name": "semimagic_enlarged_sampler_example.json",
+      "bytes": 735,
+      "sha256": "e70cc3687d81fa1d54697da7414f1c40caeb6736a29954923e84c8eb67472e3d"
+    },
+    {
+      "name": "semimagic_enlarged_sampler_validation.json",
+      "bytes": 13956,
+      "sha256": "24b60ff9ceb38d6ff6272756302350566c1d44936f53e7ec6ce5326ed363aba1"
+    },
+    {
+      "name": "semimagic_enlargement4.json",
+      "bytes": 11935,
+      "sha256": "4887585179f41ea037b436dedc5cfaea900d8b75261db4762466e30c043c788f"
+    },
+    {
+      "name": "semimagic_enlargement4.py",
+      "bytes": 6376,
+      "sha256": "486da1aea892cf209446b976755d90c7e523e8e2eae7d3f1427717921cf1ffe0"
+    },
+    {
+      "name": "semimagic_enlargement_bridges.json",
+      "bytes": 8963,
+      "sha256": "bcc9dc243d1df9e0885fdbc5f0d82ac67de9b2c1f2b430d29176c1e9b8c3fa64"
+    },
+    {
+      "name": "semimagic_enlargement_bridges.py",
+      "bytes": 4073,
+      "sha256": "2a981651300d3dfcf21b3351bf14140189e22b5db6530f966873f3ab2094de05"
+    },
+    {
+      "name": "semimagic_three_row_fibers.cpp",
+      "bytes": 3459,
+      "sha256": "c979d4a0599ba8a71f7ada00e2801d9cdc5c7c1c9ec97217f9da8b42b0f0b31a"
+    },
+    {
+      "name": "semimagic_three_row_fibers.json",
+      "bytes": 6406,
+      "sha256": "d9bb75c4577ec79ea7b9c10e51d7d90d112cc3931fbe0407eb2f0593a2dd6d7f"
+    },
+    {
+      "name": "semimagic_unit_defect3.cpp",
+      "bytes": 2477,
+      "sha256": "8eb5d0cf59569fcf2c236c2ac5c48a8e14b67d7dec5a4651994c5457adbf7b55"
+    },
+    {
+      "name": "semimagic_unit_defect3.json",
+      "bytes": 421,
+      "sha256": "5ceb9a7b7229d63371c5702ef66b35c06d840f2e6065e94b0a5429e7f8ce2b31"
+    },
+    {
+      "name": "validate_semimagic_enlarged_sampler.py",
+      "bytes": 6208,
+      "sha256": "92208ac6acc04725364ecf07a560aaf203f11d1336c37fbb7a94f7406f96c604"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "validated": true,
+  "n5_seed_degree": 10,
+  "n5_neighbors_exactly_match_independent_support_enumeration": true,
+  "chain_executed_steps": 200,
+  "chain_nonself_proposals": 93,
+  "chain_accepted": 86,
+  "chain_final_square_verified": true,
+  "statistical_uniformity_test": false
+}

@@ -1,0 +1,116 @@
+{
+  "validated": true,
+  "reference_file": "distance4_templates.txt",
+  "independent_file": "stress_distance4_templates_independent.txt",
+  "reference_count": 18110,
+  "independent_count": 18110,
+  "reference_duplicates": 0,
+  "independent_duplicates": 0,
+  "missing_from_independent": 0,
+  "extra_in_independent": 0,
+  "reference_file_sha256": "dc5ec54772509b0c926f419f23c52f80de40ac5a9b744273831fbb53ea0d7b18",
+  "independent_file_sha256": "dc5ec54772509b0c926f419f23c52f80de40ac5a9b744273831fbb53ea0d7b18",
+  "reference_canonical_sha256": "e36d46ccf08a33622d9af19fc60b8e35ccc7d0e319eb7b25754ddcbee8ab54e1",
+  "independent_canonical_sha256": "e36d46ccf08a33622d9af19fc60b8e35ccc7d0e319eb7b25754ddcbee8ab54e1",
+  "case_counts": [
+    {
+      "rows": 2,
+      "columns": 2,
+      "support_size": 4,
+      "cayley_distance": 2,
+      "count": 3
+    },
+    {
+      "rows": 2,
+      "columns": 3,
+      "support_size": 6,
+      "cayley_distance": 3,
+      "count": 6
+    },
+    {
+      "rows": 2,
+      "columns": 3,
+      "support_size": 6,
+      "cayley_distance": 4,
+      "count": 34
+    },
+    {
+      "rows": 2,
+      "columns": 4,
+      "support_size": 8,
+      "cayley_distance": 4,
+      "count": 105
+    },
+    {
+      "rows": 3,
+      "columns": 2,
+      "support_size": 6,
+      "cayley_distance": 3,
+      "count": 6
+    },
+    {
+      "rows": 3,
+      "columns": 2,
+      "support_size": 6,
+      "cayley_distance": 4,
+      "count": 34
+    },
+    {
+      "rows": 3,
+      "columns": 3,
+      "support_size": 6,
+      "cayley_distance": 3,
+      "count": 90
+    },
+    {
+      "rows": 3,
+      "columns": 3,
+      "support_size": 6,
+      "cayley_distance": 4,
+      "count": 60
+    },
+    {
+      "rows": 3,
+      "columns": 3,
+      "support_size": 7,
+      "cayley_distance": 4,
+      "count": 1296
+    },
+    {
+      "rows": 3,
+      "columns": 3,
+      "support_size": 8,
+      "cayley_distance": 4,
+      "count": 117
+    },
+    {
+      "rows": 3,
+      "columns": 4,
+      "support_size": 8,
+      "cayley_distance": 4,
+      "count": 3402
+    },
+    {
+      "rows": 4,
+      "columns": 2,
+      "support_size": 8,
+      "cayley_distance": 4,
+      "count": 105
+    },
+    {
+      "rows": 4,
+      "columns": 3,
+      "support_size": 8,
+      "cayley_distance": 4,
+      "count": 3402
+    },
+    {
+      "rows": 4,
+      "columns": 4,
+      "support_size": 8,
+      "cayley_distance": 4,
+      "count": 9450
+    }
+  ],
+  "independence": "Standalone C++ enumerator uses direct subsets, permutations, cycle counting, and std::set_difference; it does not include magic_trade_graph.hpp or reuse its catalogue."
+}

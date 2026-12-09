@@ -1,0 +1,225 @@
+\section{The construction and conclusion}
+
+Use representatives $0,\ldots,p-1$ for residues modulo a prime $p$.  Define
+\begin{equation}\label{eq:affine_obstruction_construction}
+ A^{(p)}_{ij}
+ =p\bigl((i+2j)\bmod p\bigr)+((i+3j)\bmod p)+1,
+ \qquad 0\le i,j<p.
+\end{equation}
+The transposition distance between two arrays with the same distinct
+entries is the minimum number of arbitrary entry transpositions taking
+one to the other.
+
+\begin{theorem}\label{thm:affine_fixed_radius}
+Let $k\ge1$ be an integer and let $p$ be a prime satisfying
+\[
+ p>\max\{3,4^k\}.
+\]
+Then $A^{(p)}$ is a normal magic square of order $p$.  There is no distinct
+array using the same entries, having the same row and column sums, and
+lying within $k$ transpositions of $A^{(p)}$.
+In particular, $A^{(p)}$ is an isolated vertex of the normal-magic-square
+graph whose edges join squares at transposition distance at most $k$.
+\end{theorem}
+
+For $k=4$, the displayed sufficient bound is $p>256$.  It is not claimed
+to be sharp.  The theorem uses only row and column constraints in its
+rigidity conclusion; diagonal constraints are unnecessary there.
+
+\section{An energy and rank lemma}
+
+Let $S$ be a set of changed cells in a square array, meeting $a$ rows and
+$b$ columns.  Let $s=|S|$ and let
+\[
+ B\in\{0,1\}^{(a+b)\times s}
+\]
+be the unsigned row--column incidence matrix: a column corresponding to
+cell $(i,j)$ has a one at its row vertex and a one at its column vertex.
+Every column therefore has exactly two ones.
+
+Let $\Pi$ be a permutation matrix on $S$.  Its convention is that the
+new vector of entries is $\Pi x$ when the old vector is $x$.  Put
+\[
+ C=(I-\Pi)B^{\mathsf T},\qquad L=BC=B(I-\Pi)B^{\mathsf T}.
+\]
+The matrices $L$ and $C$ need not be symmetric.
+
+\begin{lemma}[Energy identity and characteristic-zero kernels]\label{lem:affine_energy}
+Over $\mathbb R$, $\ker L=\ker C$.  Consequently
+\[
+ r:=\operatorname{rank}_{\mathbb Q}L
+   =\operatorname{rank}_{\mathbb Q}C
+   \le\operatorname{rank}_{\mathbb Q}(I-\Pi).
+\]
+\end{lemma}
+\begin{proof}
+For $u\in\mathbb R^{a+b}$, write $z=B^{\mathsf T}u$.  Since $\Pi$ is
+orthogonal,
+\[
+ u^{\mathsf T}Lu
+ =z^{\mathsf T}(I-\Pi)z
+ =\tfrac12\|z-\Pi z\|_2^2.
+\]
+If $Lu=0$, the right side is zero and hence $Cu=0$.  Conversely, $Cu=0$
+implies $Lu=BCu=0$.  Rank over $\mathbb Q$ equals rank over $\mathbb R$
+for these integer matrices, proving the assertions.
+\end{proof}
+
+\begin{lemma}[A uniform minor bound]\label{lem:affine_minors}
+If the transposition distance of $\Pi$ is $d\le k$, every square minor
+of $L$ of size $1\le r\le d$ has absolute value at most
+\[
+ (4d/r)^r\le4^d\le4^k.
+\]
+\end{lemma}
+\begin{proof}
+Factor $\Pi=\tau_1\cdots\tau_d$ into $d$ transpositions.  If $\tau_j$
+swaps positions $a_j,b_j$, put $w_j=e_{a_j}-e_{b_j}$; then
+$I-\tau_j=w_jw_j^{\mathsf T}$.  With
+$T_{j-1}=\tau_1\cdots\tau_{j-1}$ and $T_0=I$, telescoping gives
+\[
+ I-\Pi=\sum_{j=1}^dT_{j-1}(I-\tau_j),\qquad
+ L=\sum_{j=1}^d u_jv_j^{\mathsf T},
+ \quad u_j=BT_{j-1}w_j,\quad v_j=Bw_j.
+\]
+Each $u_j$ and $v_j$ is the difference of two incidence columns of $B$.
+Such columns have two ones, so their differences have Euclidean norm at
+most $2$.  Write $U=(u_1,\ldots,u_d)$ and $V=(v_1,\ldots,v_d)$.
+
+Choose $r$ rows and $r$ columns of $L$, with corresponding restrictions
+$U_*$ and $V_*$.  Cauchy--Binet followed by Cauchy--Schwarz gives
+\[
+ |\det(U_*V_*^{\mathsf T})|
+ \le\sqrt{\det(U_*U_*^{\mathsf T})\det(V_*V_*^{\mathsf T})}.
+\]
+Each positive semidefinite matrix inside this square root has trace at
+most $4d$.  Applying the arithmetic--geometric mean inequality to its
+$r$ eigenvalues bounds the determinant by $(4d/r)^r$.  The displayed
+minor is therefore at most $(4d/r)^r$.  Finally
+$r\mapsto r\log(4d/r)$ is increasing for $1\le r\le d$, proving the
+bound $4^d$.
+\end{proof}
+
+\begin{lemma}[Uniform modular kernel equality]\label{lem:affine_modular}
+If the transposition distance of $\Pi$ is at most $k$ and $p>4^k$ is
+prime, then
+\[
+ \ker_{\mathbb F_p} L=\ker_{\mathbb F_p} C.
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:affine_energy}, the two ranks over $\mathbb Q$ are equal to
+some $r\le k$.
+If $r=0$, both $L$ and $C$ are identically zero as integer matrices and
+the assertion is immediate.  Otherwise choose a nonzero $r\times r$
+minor $D$ of $L$.  Lemma~\ref{lem:affine_minors} gives
+\[
+ 0<|D|\le4^k<p.
+\]
+Thus this minor remains nonzero modulo $p$, so
+$\operatorname{rank}_{\mathbb F_p}L\ge r$.  All $(r+1)\times(r+1)$
+minors of $C$ vanish over the integers, so
+$\operatorname{rank}_{\mathbb F_p}C\le r$.  As $L=BC$,
+\[
+ r\le\operatorname{rank}_{\mathbb F_p}L
+ \le\operatorname{rank}_{\mathbb F_p}C\le r.
+\]
+The inclusion $\ker C\subseteq\ker L$ and equality of their dimensions
+now prove equality of the two kernels over $\mathbb F_p$.
+\end{proof}
+
+\section{Successive freezing of the digits}
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine_fixed_radius}]
+Write
+\[
+ H_{ij}=(i+2j)\bmod p,\qquad R_{ij}=(i+3j)\bmod p.
+\]
+The map $(i,j)\mapsto(H_{ij},R_{ij})$ is bijective on $\mathbb F_p^2$,
+because its coefficient matrix has determinant $1$.  Thus
+$A^{(p)}=pH+R+1$ uses every integer from $1$ to $p^2$ once.
+
+In every row and column, each of $H$ and $R$ contains all residues once.
+The same is true on both principal diagonals: the corresponding slopes
+are $3,-1$ for $H$ and $4,-2$ for $R$, all nonzero when $p\ge5$.
+Consequently all required lines of $A^{(p)}$ have sum
+$p(p^2+1)/2$, proving normal magicity.
+
+Suppose a distinct row-and-column-sum-preserving array is obtained within
+$k$ transpositions.  Restrict to its actual changed support $S$, and use
+the matrices $B,\Pi,C,L$ above.  Because all entries outside $S$ remain
+unchanged,
+\[
+ B(I-\Pi)(pH+R)=0.
+\]
+The constant $1$ in the labels disappears since $\Pi\mathbf1=\mathbf1$.
+Here $H,R$ denote the restrictions of the corresponding digit arrays to
+$S$.
+
+Modulo $p$, the low digit is additively separable:
+\[
+ R\equiv B^{\mathsf T}u\pmod p,
+ \qquad u_i=i\text{ at a row vertex},\quad
+ u_j=3j\text{ at a column vertex}.
+\]
+Reducing the balance equation modulo $p$ therefore gives $Lu=0$.
+Lemma~\ref{lem:affine_modular} implies $Cu=0$, hence
+$(I-\Pi)R\equiv0\pmod p$.  Every digit lies between $0$ and $p-1$,
+so this is an exact equality of integer vectors:
+\[
+ (I-\Pi)R=0.
+\]
+The original balance equation then reduces, after dividing by $p$, to
+$B(I-\Pi)H=0$ over the integers.
+
+The high digit is likewise additively separable modulo $p$, with row
+coefficient $i$ and column coefficient $2j$.  Applying exactly the same
+argument gives $(I-\Pi)H=0$.  Thus the entry vector itself is fixed:
+\[
+ \Pi(pH+R+1)=pH+R+1.
+\]
+Since these entries are distinct, $\Pi$ must be the identity.  This
+contradicts the choice of a nontrivial changed support and proves rigidity.
+\end{proof}
+
+\begin{proposition}[Unbounded minimum trade size]\label{prop:affine_trade_growth}
+For a prime $p\ge5$, any distinct normal semimagic square $Z$ with the
+same row and column totals as $A^{(p)}$ has transposition distance
+$d=d_T(A^{(p)},Z)$ satisfying
+\[
+ 4^d\ge p,\qquad\text{and therefore}\qquad d\ge\log_4p.
+\]
+In particular the minimum trade distance grows at least logarithmically
+with the order along this family.
+\end{proposition}
+\begin{proof}
+Apply the theorem with $k=d$ contrapositively and take logarithms.
+\end{proof}
+
+\begin{proposition}[Consequences for sampling proposals]
+No fixed transposition radius, and no fixed bound on the number of changed
+cells, gives an irreducible trade chain on all normal magic squares at
+every order.  The same applies to every fixed-radius ambient-ball repair
+kernel: its transitions have transposition distance at most twice that
+radius.
+\end{proposition}
+\begin{proof}
+Choose a prime beyond the theorem's threshold for the prescribed fixed
+radius.  The affine square is isolated, while its distinct dihedral images
+show that the magic-square state space has more than one element.  A move
+changing at most $s$ cells has transposition distance at most $s-1$, and
+two radius-$r$ repair legs give total distance at most $2r$.
+\end{proof}
+
+\begin{remark}
+This disproves the proposed fixed-radius connectivity route, not the
+existence of a polynomial-time uniform sampler for normal magic squares.
+An irreducible chain approach must admit appropriately large structured
+moves, or retain nonmagic intermediate states long enough to escape these
+isolated magic states.  Direct sampling or component-wise sampling with
+correct weights are other possibilities not excluded by this argument.
+Simply assigning probabilities of order $n^{-\Theta(r)}$
+to brute-force radius-$r$ updates produces superpolynomially small escape
+probabilities at the affine squares as the necessary radius grows.
+\end{remark}
+

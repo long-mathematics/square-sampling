@@ -1,0 +1,13 @@
+normalized_semimagic 22896 all_semimagic 549504 without_magic_transversal 370944
+magic_transversals 0 normalized_squares 15456
+magic_transversals 1 normalized_squares 2496
+magic_transversals 2 normalized_squares 2688
+magic_transversals 4 normalized_squares 1920
+magic_transversals 6 normalized_squares 192
+magic_transversals 8 normalized_squares 144
+magic_squares_per_row_column_orbit 0 orbit_count 764 normalized_squares 18336
+magic_squares_per_row_column_orbit 16 orbit_count 104 normalized_squares 2496
+magic_squares_per_row_column_orbit 32 orbit_count 48 normalized_squares 1152
+magic_squares_per_row_column_orbit 48 orbit_count 8 normalized_squares 192
+magic_squares_per_row_column_orbit 96 orbit_count 24 normalized_squares 576
+magic_squares_per_row_column_orbit 192 orbit_count 6 normalized_squares 144
