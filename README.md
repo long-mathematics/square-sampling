@@ -6,3 +6,5 @@
 * [Euler-pair research draft](euler-pairs/research-draft.md) gives an exact subexponential expected-work sampler for labelled, ordered orthogonal pairs. Polynomial expected time remains open in the draft. Its four embedded computational appendices are also provided as executable Python files.
 
 Run the finite checks from their respective directories with `python3 semimagic4_verify_congestion.py`, `python3 verify_small_cases.py`, or `python3 small_forward_audit.py`. The Euler draft specifies which perfect-matching and Bernoulli-factory primitives are mathematical inputs.
+
+[October 2026 research sources and verification code](research/2026-10/README.md).
