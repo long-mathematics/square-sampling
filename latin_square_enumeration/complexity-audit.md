@@ -54,15 +54,15 @@ $$
 
 The output contribution at level $j<J$ is
 
-$$
-\frac{u}{H}(1-r_j)\prod_{i<j}r_i,
-$$
+```math
+\frac{u}{H}(1-r_j)\prod_{i\lt j}r_i,
+```
 
 and at the final level it is
 
-$$
-\frac{u}{H}\prod_{i<J}r_i.
-$$
+```math
+\frac{u}{H}\prod_{i\lt J}r_i.
+```
 
 Summing gives exactly $u/H$, independently of $S$. Thus the algebra establishing uniformity is valid, provided the stipulated forward and reverse distributions and exact Bernoulli factories are correctly implemented.
 
