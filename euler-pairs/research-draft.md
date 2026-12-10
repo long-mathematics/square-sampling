@@ -91,7 +91,7 @@ For a fixed full target S and row order π, reconstruct the availability boards 
 ```math
 T(S,\pi)=C_2(S,\pi)
 \prod_{d=3}^{n}
-\operatorname{per}(A_d)\operatorname{per}(F_{d,\sigma_d}).
+\mathop{\mathrm{per}}\nolimits(A_d)\mathop{\mathrm{per}}\nolimits(F_{d,\sigma_d}).
 ```
 
 The forward atom and normalized reverse atom are
@@ -140,8 +140,8 @@ AM–GM bounds log(k!) by k log((k+1)/2), and (k+1) log(1+1/(k+1)) ≤ 1. The di
 Brégman's permanent bound and Jensen's inequality give
 
 ```math
-\log\operatorname{per}(A_d)\le n f(d),\qquad
-\mathbb E_\pi\log\operatorname{per}(F_{d,\sigma_d})
+\log\mathop{\mathrm{per}}\nolimits(A_d)\le n f(d),\qquad
+\mathbb E_\pi\log\mathop{\mathrm{per}}\nolimits(F_{d,\sigma_d})
 \le\sum_c\mathbb E_\pi f(\deg_F(c))
 \le n\bar f(\mu_d).
 ```
@@ -357,8 +357,8 @@ For a fixed target, reconstruct residual boards from a subset R of its rows. Wri
 
 ```math
 Z(R)=\frac1{C_2(R)}\quad(|R|=2),\qquad
-Z(R)=\frac{1}{|R|\operatorname{per}(A_R)}
-\sum_{r\in R}\frac{Z(R\setminus\{r\})}{\operatorname{per}(F_{R,r})}
+Z(R)=\frac{1}{|R|\mathop{\mathrm{per}}\nolimits(A_R)}
+\sum_{r\in R}\frac{Z(R\setminus\{r\})}{\mathop{\mathrm{per}}\nolimits(F_{R,r})}
 \quad(|R|\ge3).
 ```
 
@@ -463,7 +463,7 @@ For the uniform row-order reverse law, Tᵥ can be smaller than one, but Qᵥ≤
 
 ```math
 \mathbb E[\mathrm{work}]
-\le\operatorname{poly}(n,m,J,\log H_v)\frac{H_v}{E_n}.
+\le\mathop{\mathrm{poly}}\nolimits(n,m,J,\log H_v)\frac{H_v}{E_n}.
 ```
 
 If, in addition, the conditional-history envelope satisfies H₀s/Eₙ≤B for a known polynomial B, then Hᵥ/Eₙ≤2KCB and the exact sampler is polynomial. This remaining condition separates pointwise as
@@ -501,7 +501,7 @@ Resolving the shadow into three triangle factors is exactly edge-three-colouring
 For a connected G′, once copy 0 is coloured, copy 1 must differ at every edge. At each cubic vertex the relative permutation is one of the two cyclic shifts of three colours; agreement along edges forces the same choice everywhere. Copy 2 is then forced. For a graph with κ connected components the exact completion multiplicity is
 
 ```math
-\boxed{C_3=2^{\kappa}\cdot4^{|E(G)|}\operatorname{EC}_3(G).}
+\boxed{C_3=2^{\kappa}\cdot4^{|E(G)|}\mathop{\mathrm{EC}}\nolimits_3(G).}
 ```
 
 The verifier checks the pair-shadow construction on K₄, K₃,₃, and the Petersen graph, giving part sizes 60, 90, and 150. It verifies degree three, unique candidate triangles, and lifted colourings when a base colouring exists. The NP-completeness conclusion uses the reduction, not those examples.
@@ -525,7 +525,7 @@ For d missing rows, give each column a variable describing assignments of its d 
 Given a tree decomposition of width w, integer dynamic programming counts completions and samples one exactly uniformly in
 
 ```math
-\operatorname{poly}(n,d)\,(d!)^{2(w+1)}
+\mathop{\mathrm{poly}}\nolimits(n,d)\,(d!)^{2(w+1)}
 ```
 
 arithmetic work, with O(nd log(d+1))-bit counts. Fixed d and supplied width O(log n) give polynomial time. Components with O(log n) columns also suffice by direct enumeration. Bounded degree alone does not imply either condition.
