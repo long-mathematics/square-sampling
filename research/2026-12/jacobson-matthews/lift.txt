@@ -1,0 +1,3 @@
+signed states 7488 temporary tables 9792 support targets 666
+shortest cube distances [(0, 16704), (1, 55296), (2, 40320), (3, 3456)]
+All checks passed.

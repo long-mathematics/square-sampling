@@ -1,0 +1,7 @@
+greedy 2 components, ordered completions 768
+entropy 2 components, ordered completions 192
+greedy 3 components, ordered completions 12288
+entropy 3 components, ordered completions 1536
+cut and deletion inequalities on 56 reduced Latin squares of order 5
+star products, cuts and conditional biases passed
+All checks passed.

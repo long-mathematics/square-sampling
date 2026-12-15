@@ -2,6 +2,15 @@
 
 15 December 2026 • Working register • No submission or priority claim
 
+## New Jacobson–Matthews results
+
+Start with the [two-row draft](jacobson-matthews/jm-pivots.pdf) and its [audit register](jacobson-matthews/jm-pivots-audit.md). Two arguments merit separate review.
+
+1. **Frozen degree-four counterexample.** Verify the strip transfer matrix, cap choices and symmetric test function. For side $n=18+24m$ with $m$ a positive multiple of 16, the conditional gap is at most $648(263/297)^{2m}$. This rules out the uniform degree-four hypothesis in the [earlier three-row criterion](jacobson-matthews/jm-three-rows.pdf), even at full update speed. In the global chain other rows can change the residual graph.
+2. **Cubic matching comparison.** Verify the marked pairing in the weighted defect inequality, the reverse cycle order and the signed lift. The proposed comparison now uses ordinary single-row resampling on rectangles with two rows missing. Its global gap remains open.
+
+Also retain the [residual cut note](jacobson-matthews/latin-residual-cuts.md) and the earlier draft’s tight-cut factorization for independent review. The new joint update leaves two questions in Section 10, the gap of full two-row resampling and a comparison of cycle-count tails under the uniform and labeled laws.
+
 ## First review
 
 | Candidate | What the draft establishes or proposes | Review priority |

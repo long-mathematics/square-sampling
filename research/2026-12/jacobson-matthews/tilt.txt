@@ -1,0 +1,10 @@
+n=4 d=4 W=216 lambda=0.33333333 projection=0.66666667
+  disjoint pairs=216 min speed=0.15789474 b=0.05263158
+n=5 d=4 W=552 lambda=0.30769231 projection=0.67823864
+  disjoint pairs=552 min speed=0.09523810 b=0.03248985
+n=5 d=5 W=66240 lambda=0.13043478 projection=0.42028986
+n=6 d=4 W=1462 lambda=0.28771072 projection=0.69347620
+  disjoint pairs=1462 min speed=0.06938776 b=0.02240691
+n=6 d=5 W=393120 lambda=0.17358909 projection=0.44905939
+n=6 d=6 W=283046400 lambda=0.05718356 projection=0.30000000
+All checks passed.

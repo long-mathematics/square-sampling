@@ -1,0 +1,323 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{sea}{HTML}{096660}\definecolor{ink}{HTML}{173151}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Two-row dynamics and a degree-four obstruction}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} COMBINATORICS \enspace / \enspace PROBABILITY}
+\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace 15 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Latin squares and mixing}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hh}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\smallskip\noindent}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\newcommand{\En}{\mathcal E}
+\newcommand{\poly}{n^{O(1)}}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\one}{\mathbf1}
+\raggedbottom\setlength{\emergencystretch}{2em}
+{\raggedright\color{ink}\sffamily\bfseries\LARGE Two-row dynamics and a degree-four obstruction in Latin square sampling\par}
+\medskip
+\noindent\textbf{Draft for independent audit.} A choice of starting point removes a near-perfect matching cost in a comparison with the Jacobson--Matthews walk. This gives a reduction to ordinary single-row resampling of uniform Latin rectangles with two rows missing. We disprove a proposed uniform spectral estimate for the last four rows, even with a bounded-cycle witness. We also give a joint update with polynomial comparison cost. Rapid mixing on unrestricted Latin squares remains open.
+
+\hh{1\quad Results}
+A Latin square of order $n$ is an ordered decomposition of $K_{n,n}$ into perfect matchings between columns and symbols. All objects are labeled. Let $P$ denote the half-lazy signed Jacobson--Matthews walk [1]. Let $R$ on $(n-2)\times n$ Latin rectangles choose one uniform row and replace it by a uniform legal row given the others. Its residual graph is cubic. Write $\gap$ for one minus the top eigenvalue on the mean-zero space.
+
+\begin{theorem}\label{red}
+For $n\ge4$, $\gap(P)^{-1}\le \poly(1+\gap(R)^{-1})$. The same inequality holds with $R$ replaced by the augmented walk in Section 9.
+\end{theorem}
+In particular there is no extra holding probability in $R$. The proof allows graphs with exponentially many near-perfect matchings per perfect matching. This is a comparison theorem. It does not assert an efficient implementation of an individual exact conditional draw.
+
+\begin{theorem}\label{negative}
+There are simple connected four-regular bipartite graphs $G$ of arbitrarily large side $n$, with an ordered factorization in which every pair has at most $36$ alternating cycles, such that the following walk has gap $\exp(-\Omega(n))$ or smaller. From a uniform ordered pair of disjoint perfect matchings, keep a uniform one and redraw the other uniformly subject to disjointness. The upper bound holds even on functions invariant under exchanging the two labels.
+\end{theorem}
+Every such graph is a legal residual support by factorization of its complement. Thus a worst-case bound on this conditional gap, even restricted to graphs admitting a low-cycle factorization, cannot finish an induction. This concerns a frozen conditional problem. Other row updates in $R$ change the residual graph. We prove Theorem~\ref{negative} first. Theorem~\ref{red} starts in Section 5.
+
+\newpage
+\hh{2\quad Two central choices}
+Use two left vertices $l_0,l_1$ and two right vertices $r_0,r_1$. For each $i$ join $l_i$ to $r_i$ by two short branches, labeled $+$ and $-$, and to $r_{1-i}$ by two long branches. A branch has equally many vertices on each shore, one input edge from its left hub to a right vertex, and one output edge from a left vertex to its right hub. All internal vertex sets are disjoint.
+
+A matching uses both end edges of a branch or neither, by balance. It therefore uses either one short branch at each left hub or one long branch at each. Denote the two possibilities by $S,L$. For ordered disjoint pairs a branch can be unused or used by just one specified matching. Let $s_0,s_1$ count the internal assignments in the two cases for a short branch, and $l_0',l_1'$ the corresponding long counts. In a short branch take $K_{4,4}$ minus edge $(0,0)$, attaching the two ends at the freed incidences. Then $s_0=108,s_1=54$. Indeed $K_{4,4}$ has $24\cdot9$ ordered disjoint pairs, with probability $1/4$ for each label to use a specified edge. Write $q=l_1'/l_0'$.
+
+The counts in classes $SS,SL,LS,LL$ are proportional to
+\[
+ 1,\qquad 16q^2,\qquad 16q^2,\qquad 16q^4 .
+\]
+For example $SS$ has $4s_1^4(l_0')^4$ configurations and $SL$ has $16s_1^2s_0^2(l_1')^2(l_0')^2$. Conditional on $SS$, the signs chosen by the first matching at the two hubs are independent fair signs. The second matching takes the opposite signs.
+
+For a matching $M$, define $a(M)$ to be the first sign and $b(M)$ the product of both signs, setting both to zero on $L$. Both are centered. For a uniform pair $(M,N)$ and $\gamma=(1+16q^2)^{-1}$,
+\[
+ \E[a(M)a(N)]=-\gamma\E[a(M)^2],\qquad
+ \E[b(M)b(N)]= \gamma\E[b(M)^2].
+\]
+Consequently the operator of choosing a uniform disjoint partner, reversible for the marginal law of $M$, has a nonconstant eigenvalue at least $\gamma$ and one at most $-\gamma$. For the two-coordinate heat bath the symmetric test $b(M)+b(N)$ has variance $2(1+\gamma)\E[b(M)^2]$. Its energy is $\E\Var(b(N)\mid M)\le(1-\gamma^2)\E[b(M)^2]$ by projecting on $b(M)$. Its Rayleigh quotient is at most $(1-\gamma)/2\le8q^2$. Adding label exchanges cannot improve this test. It suffices to make $q$ exponentially small.
+
+\newpage
+\hh{3\quad A strip with bounded cycle counts}
+A long branch consists of $m$ layers of six vertices on each shore, numbered $0$ through $5$ within each layer. The following rows give a permutation $p$ of the right shore and a displacement vector $s$. From left vertex $x$ in layer $t$ use right vertex $p(x)$ in layer $t+s(x)$.
+\[
+\begin{array}{c|c|c}
+ &p&s\\\hline
+ A&(2,0,5,1,3,4)&(0,0,0,0,0,1)\\
+ B&(1,2,0,4,5,3)&(0,1,0,0,-1,0)\\
+ C&(4,3,1,5,0,2)&(0,0,0,1,-1,0)\\
+ D&(0,1,2,3,4,5)&(0,0,0,0,0,0)
+\end{array}
+\]
+For $A$, attach the input at right 4 of the first layer and the output at left 5 of the last. For each of $B,C$ close the dangling ends locally on each boundary. This adds edges $(4,2),(4,5)$ in the first layer and $(1,5),(3,0)$ in the last. These edges are distinct from the 19 zero-displacement edges, which connect each layer. The five between-layer edges are distinct. This gives a simple connected four-regular host of side $n=18+24m$.
+
+\textbf{Witness.} Give the two short branches at each left hub global colors 0 and 1 and the two long branches colors 2 and 3. Give $A$ in each long branch its global color, permuting the other three names arbitrarily. In the short branches use a cyclic factorization with the deleted edge's color equal to the branch color. The hub incidences also have one edge of every color.
+
+For each pair of local colors $(i,j)$ consider a cycle $U$ of $p_j^{-1}p_i$. Its displacement on the infinite strip is $\sum_{x\in U}(s_i(x)-s_j(x))$. Substitution gives the lists
+\[
+\begin{array}{c|rrrrrr}
+(i,j)&BA&CA&CB&DA&DB&DC\\ \hline
+\text{displacements}&-1&-1,-1,1&1,-1&-1&-1,1&1,-1
+\end{array}
+\]
+No such cycle can close on the infinite strip. Hence every finite alternating cycle either touches a hub, touches a short branch, or uses one of the four closing edges of a long branch. These account for at most $4+16+16=36$ cycles for each pair, using disjointness of the cycles and counting just the left vertices of short branches. The bound is independent of $m$.
+
+\newpage
+\hh{4\quad Exact integer certificate}
+At a cut between consecutive layers order the five edges by their data (left index, right index, displacement)
+\[
+ (5,4,+),\ (1,2,+),\ (4,5,-),\ (3,5,+),\ (4,0,-).
+\]
+A state $x\in\{0,1,2\}^5$ assigns each edge to neither matching, the first, or the second. The signed sum of displacements of edges of a given matching is constant along the strip by balance. For occupancy $f=0,1$ by the first matching, keep states with sums $(f,0)$. There are 31 formal states in each case. Incompatible incidences are allowed as indices with zero contributions.
+
+Define $T_f(x,y)$ by imposing $x$ on the previous interface and $y$ on the next. For each label separately, a positive edge in $x$ uses its right endpoint in the layer, a negative edge in $x$ its left endpoint. For $y$ reverse those rules. Repeated use of a vertex by the same label gives zero. Count the ordered edge-disjoint matchings of the 19 internal edges covering precisely the remaining vertices for each label. This defines all entries by integer sums on at most six vertices per side.
+
+At either end a cap has the form $(f,i,i,j,j)$, with $i,j\in\{0,1,2\}$. Pairing the two slots of each closing edge records the same choice on both its ends. Thus if $v_f$ is their indicator, $l_f'=v_f^\top T_f^m v_f$. The accompanying \texttt{check\_strip.py} verifies by four squarings
+\[
+\begin{aligned}
+ (T_0^{16})_{0,0}&=3\,772\,798\,853\,971\,772\,219\,682\,270\,083\,461\,556\,397\,144
+ \ \ge 297^{16},\\
+ \|T_1^{16}\|_\infty&=518\,869\,520\,005\,669\,116\,461\,940\,704\,558\,406\,550\,318
+ \ \le 263^{16},
+\end{aligned}
+\]
+where $0$ denotes the all-zero state and the norm is the maximum row sum. The first entry can be concatenated at that state. For positive multiples $m$ of 16, $l_0'\ge297^m$ and $l_1'\le9\cdot263^m$. Therefore
+\[
+ \boxed{\gap\le648(263/297)^{2m}.}
+\]
+This proves Theorem~\ref{negative}. Any additional slowing of either coordinate conditional on the frozen matching can only decrease the energy. The heat bath is irreducible by degree-three generation [3], also explained in Section 9. The slow mode can be observed without distinguishing the two row labels.
+
+\newpage
+\hh{5\quad Choosing the pivot from defect counts}
+Let $G$ be any bipartite graph with equally many vertices on both shores, with nonnegative edge weights. A word chooses one neighbor at every left vertex. Its weight is the product of the chosen edge weights. Let $p>0$ be the total weight of permutations. For distinct right vertices $a,b$ write $H_{ab}$ for the total weight of words missing $a$, using $b$ twice and all other symbols once.
+
+\begin{lemma}\label{defect}
+For distinct $a,b,c$ one has
+\[
+ H_{ab}H_{bc}\le p H_{ac},\qquad 2H_{ab}H_{ba}\le p^2 .
+\]
+There is a total order of the symbols for which $H_{ab}\le p$ whenever $a$ precedes $b$.
+\end{lemma}
+\begin{proof}
+Overlay a red word of type $ab$ and a blue word of type $bc$. At each left vertex pair its two incidences. At ordinary right vertices pair opposite colors, except at $b$ where the two red ends are left unpaired. At $a$ there is one blue end. At $c$ pair the single red incidence with one of the two blue ones, in two ways, leaving a blue end. These pairings form alternating trails and cycles. A trail with ends on the right has even length and opposite colors at its ends. Thus the trail from $a$ must end at $b$.
+
+Interchange red and blue on that trail. The red word becomes perfect and the blue word has type $ac$. Retain the pairing at $c$, which still joins opposite colors. To invert, start along the red incidence at $a$, follow the pairings and stop on first reaching $b$. The two choices at $c$ on the input and output sides cancel. Common edges cause no ambiguity if incidences are identified by their columns and current colors. At $c$ a common edge can be paired to itself as a two-edge cycle. If it lies on the switched trail, both copies are traversed, and the marked pairing on the output is the one obtained by transporting the incidences along the switch. The inverse transports them back. Products of weights are unchanged.
+
+For types $ab,ba$ there are two blue ends at $a$ and two red ends at $b$. Either trail can be switched. The result is two permutations and the switched trail is uniquely recovered from the red incidence at $a$ up to the first hit of $b$. This gives the second inequality.
+
+Direct an edge from $a$ to $b$ when $H_{ab}>p$. This is a transitive relation with no opposite pair. Repeatedly list and delete a sink to obtain the claimed order.
+\end{proof}
+The lemma only needs a count comparison for the proof. The sampler need not compute the order. Keeping the pairing at the degree-three vertex is important to this argument.
+
+\newpage
+\hh{6\quad Two flows on residual supports}
+A support is the union of the edges assigned to a group of red rows. Blue rows receive the complementary edges. We use either one or two red rows and always two blue rows. Outside rows are frozen proper. Write $\mathcal H$ for the possible red supports and $p=|\mathcal H|$ in this section. We route a unit between every ordered pair $M,N\in\mathcal H$. At an intermediate support all column degrees are correct. On the symbol side there can be a deficiency of one at $u$ and an excess of one at $v$. The elementary exchange at a column replaces its red edge to the current excess with a blue edge, moving the excess or closing the trail. The first exchange starts from a regular support.
+
+\begin{lemma}\label{flow}
+For either number of red rows there are paths of length $O(n)$ with total expected visits at any intermediate support at most $\poly p$, including endpoints.
+\end{lemma}
+\begin{proof}
+\textbf{One red row.} Here $p=\per(G)$ on the cubic graph. Process the nontrivial cycles of $N^{-1}M$ on columns by increasing least column. On one cycle choose the starting column $j$ so $u=M(j)$ is the \emph{last} of its symbols in the order of Lemma~\ref{defect}. Starting with $j$, change columns from $M$ to $N$ in reverse cyclic order. Indeed the next column $h$ after $i$ satisfies $M(h)=N(i)$, so it removes the current excess. During this cycle the current word has fixed deficiency $u$ and moving excess $v$. The complementary word obtained by using the other member of each unordered pair has type $vu$. Since $v$ precedes $u$, there are at most $p$ such words for each $v$. At regular stages the complementary word is a permutation.
+
+The two words recover the undirected cycles, the common edges and the order of cycles. Record the starting column, step index and, at a boundary, the cycle index. In an open cycle the starting column now carries $N(j)$ and therefore fixes the orientation. Earlier cycles have changed completely and later ones are untouched. This recovers both endpoints at polynomial cost.
+
+\textbf{Why the choice matters.} The total number of defective words can be exponential relative to $p$. In the cubic example of Jerrum recorded by Wanless [5], three branches between one source and one sink each consist of $t$ copies of $K_{3,3}$ minus an edge, joined in series through the two freed incidences. A perfect matching selects one branch and $p=3\cdot 2^{5t}$. Leaving both hubs free gives $4^{3t}$ near-perfect matchings. Extend at the source by a specified branch edge. The resulting words all lack the sink and duplicate the same neighbor. This single defect class has relative size at least $2^t/3$. Reversing the order criterion would lose the bound.
+
+\newpage
+\textbf{Two red rows.} Orient red edges from left to right and blue edges from right to left. A regular support is an Eulerian orientation. The following counting argument is in the spirit of Mihail and Winkler [6]. For a fixed pair of exceptional vertices a defective orientation has one source with three outgoing arcs and one sink with three incoming arcs. Pair every incoming arc to an outgoing one at the balanced vertices, in two ways each. Pair the lone minority arc at each exceptional vertex to one of its three opposite arcs. Two directed trails run from source to sink. Reverse one, making the orientation balanced, and complete the pairings by joining the two previously unpaired ends at each exception. Mark these two new pairs and the reversed trail's starting incidence at the old sink. This recovers the defective orientation by cutting the marked pairs and reversing the marked trail back. Comparing $9\cdot 2^{2n-2}$ input pairings to $O(2^{2n})$ output records proves an $O(p)$ bound at fixed defects. Thus all intermediate supports number at most $\poly p$.
+
+To route from $M$ to $N$, pair the edges of $M\setminus N$ with those of $N\setminus M$ independently and uniformly at each vertex. If each side there has size $r_z$, a specified pairing has probability $\prod_z(r_z!)^{-1}$. Order the resulting alternating circuits by their least edge in a fixed order. Start each at the column of its least edge and traverse the pair there from old red to new red. Continue through the paired edges, making the column exchanges in traversal order. Every partial traversal has the indicated defect pattern. A return to the starting symbol before the circuit ends simply closes one trail and permits another to start.
+
+At a visit with current support $H$, its complement on the difference is $H'=H\triangle(M\triangle N)$. This has opposite degree errors, so there are at most $\poly p$ choices. The difference and all $r_z$ are now known. Except at the two ends of the open trail all pairs join opposite memberships in $H$. Specify the at most two exceptional pairs with polynomial advice. The remaining pairing choices number at most $\prod_z r_z!$, canceled by the path probability. Record the circuit index, direction of the first pair there, and number of exchanges made. This identifies the toggled set and hence $M,N$. This proves the expected visit bound.
+\end{proof}
+The estimate concerns paths of supports. A path of actual signed states must allow us to recover its current support with only polynomial ambiguity. The next section establishes this without charging for the total number of two-color orientations of intermediate supports.
+
+\newpage
+\hh{7\quad Implementing a column exchange}
+A signed state has all axis lines summing to one, entries zero or one except for at most one $-1$. The moving step chooses a uniform zero at a proper square, otherwise the negative. Choose one positive neighbor independently and uniformly along each line through the corner. Add the alternating cube, with plus at the chosen corner. Use a holding probability of one half.
+
+\textbf{Two-row channels.} Freeze all but two rows proper. Their residual graph consists of even cycles. An improper state can be resolved by pairing its negative row with either row containing a positive mate at the same column and symbol. Cancel the negative and this mate. The two failures of alternating colors occur at the chord ends and lie on the same cycle by parity. Relative to one alternating orientation on this cycle, an odd arc has been reversed, with a signed chord restoring the line sums. Choosing the incident edges at the two failures toward the arc shortens it by two in one cube step until cancellation. Choosing the other direction reaches the other endpoint. Conversely a length-three reversed arc starts by a single cube. A four-edge cycle flips directly. Compare the two-row paths of [2].
+
+Fixing the other orientations defines a channel of diameter $O(n)$ with $O(n^2)$ states. A proper state belongs to $O(n^3)$ channels and an improper one to two for this axis. Interchanging axes gives the same estimates. Thus given any visited state only polynomially many starts of a bounded number of channel traversals are possible. This statement is applied to one exchange at a time.
+
+\textbf{Encoding.} Maintain a temporary table $T$ with columns proper. At an open trail a red row $c$ lacks $u$ and repeats $v$. A blue row $e$ lacks $v$ and repeats $u$. All other rows are permutations. Write $[c,p,v]$ for a unit array. At any column $p$ where $T_c(p)=v$ or $T_e(p)=u$, use the signed state
+\[
+ L_p=T-[c,p,v]+[c,p,u]+[e,p,v]-[e,p,u].
+\]
+It determines $T$ given the labels. Two choices from opposite rules differ by at most one cube, by direct substitution. Hence all encodings communicate within two moves. From a regular support exchange the selected red and blue entries in their column, creating a temporary table whose encoding at that column is the old proper square.
+
+\textbf{Selecting the red row.} Next let the outgoing red edge at column $h$ carry $v$. If its row $a$ differs from $c$, follow the alternating $a,c$ path from $u$ to its first hit of $v$. In this two-color graph the end degrees are one and three. The path has even length, ends in color $c$ and avoids the selected $a$ edge. Swapping it makes $a$ defective instead of $c$, keeping the outgoing edge in $a$.
+
+\newpage
+Use the encoding at the last column of this path before and after the swap. Redirecting its last edge to $u$ closes a cycle in the two corrected red rows. The encodings are identical for length two. Otherwise a possible negative in blue can be resolved temporarily using the row carrying $u$ at the last column outside the two red rows. That row exists in the improper case since the preceding symbol on the path differs from $u$. Flip the red cycle and undo the resolution. This changes no other rows at the end. Call the new defective red row $c$ again.
+
+\textbf{Advancing the excess.} Let the incoming blue symbol at $h$ be $w$. In the encoding at $h$, row $c$ now displays $u$. If $w=u$, the trail closes. Resolve any negative between the blue rows since the other blue row supplies the positive $u$ in the improper case. The red support is the required one.
+
+Suppose $w\ne u$. If the defective blue row had $w$ at $h$ in $T$, exchange $v,w$ directly in $T$. The encoding of the resulting table at $h$ is unchanged. If it had $u$ there, the old encoding is proper. In this proper encoding, keep the red row at $u$ and interpret it as the new encoding with $w$ in the temporary red row and $u$ in the temporary blue row formerly displaying $w$.
+
+In the remaining case the blue rows at $h$ in the encoding have
+\[
+ U(h)=a+v-u,\qquad V(h)=w
+\]
+in formal symbol notation. Transfer the negative to $V$ so its cell contains $w+b-u$ for some $b\in\{a,v\}$. This permits the new interpretation immediately, replacing $u$ by $w$ in the temporary red row and $w+b-u$ by $b$ in $V$. Its defective blue row now lacks $w$ and repeats $u$.
+
+\textbf{Transfer proof.} From the two ordinary occurrences of $u$ in $U$, read the symbol in $V$ and move to its location in $U$, stopping on $a,v,u$. By injectivity of $V$ the two paths cannot merge or revisit, and at most one stops at $u$. Take the other, ending at $b\in\{a,v\}$, with columns $p_1,\ldots,p_r$ avoiding $h$. We have $U(p_1)=u$, $V(p_i)=U(p_{i+1})$ for $i<r$, and $V(p_r)=b$.
+
+Use a cube on $U,c$ at $h,p_1$ with $u,b$, putting $b$ at $U(p_1)$ and $c(h)$ and leaving $c(p_1)$ with the addition $u-b$. If $r>1$, flip the resulting $U,V$ cycle on these columns. Temporarily resolve any improper $c$ with the other positive mate of $b$ at $p_1$, outside $U,V,c$ since $V(p_1)\ne b$, and undo the resolution after the flip. For $r=1$ no flip is needed. Now $V(p_1)=b$. A cube on $c,V$ at $h,p_1$ with $b,u$ restores $c$ and adds $b-u$ to $V(h)$ as desired. This is a bounded number of channel traversals.
+
+\newpage
+\hh{8\quad Normalization and marked cycles}
+Use $A,I$ for proper and improper states, $L=|A|$, $\rho$ uniform on $A$. Reversing the cube pairs the move choices, counting parallel copies. Thus the stationary law $\pi$ has weights $D=n^2(n-1)$ on $A$ and 8 on $I$, divided by $Z=DL+8|I|$. With $\En_P(f)=\langle f,(1-P)f\rangle_\pi$, an undirected edge copy contributes $(f(x)-f(y))^2/(2Z)$. Resolve each improper state along one channel. Each endpoint and each step has polynomially many preimages by Section 7. Hence $Z/L\le\poly$ and, writing $g=f|_A$,
+\[
+ \Var_\pi f\le \poly(\En_P(f)+\Var_\rho g).
+ \tag{1}
+\]
+Indeed center at the proper mean, telescope along the resolutions and use Cauchy--Schwarz.
+
+Write $\kappa$ for the cycle count of the relative permutation of a specified pair of rows $A_1,A_2$, and $B_k$ for proper squares with any row pair having more than $k$ cycles. For every signed function $f$ we claim
+\[
+ \E_\rho[\one_{B_k} f^2]\le \poly\En_P(f)+O(n^6)2^{-k}\E_\rho f^2.
+ \tag{2}
+\]
+A stationary probability estimate alone would not justify this inequality for an arbitrary function.
+
+Mark column zero. In $\sigma=A_2^{-1}A_1$ let the marked cycle have size $a$. Until $a=n$ choose $i$ uniformly on that cycle and $j$ uniformly outside it. If in the relative permutation of columns $i,j$ the two rows are in the same cycle, first interchange the two rows along the marked row cycle. This reverses that row cycle and exchanges two images in the column permutation, splitting its common cycle. Now interchange the two columns on the column cycle through $A_1$, which avoids $A_2$. This right-multiplies the current row permutation by $(i\,j)$, joining two cycles. The procedure takes $\kappa-1$ joins. Denote its endpoint by $Y$.
+
+Give every proper start unit mass and multiply by $z\ge1$ at each join, in addition to transition probabilities. Let $M_b$ be the largest visit mass at any particular square of marked size $b$ at join boundaries, including starts and stops. For a fixed output and previous size $a<b$ there are at most $2a$ reverse choices. In the output permutation the segment $\sigma(j),\ldots,\sigma^a(j)=i$ must contain zero, giving at most $a$ choices. The column flip is uniquely inverted through $A_1$, and the preparatory flip is optional. Thus
+\[
+ M_b\le1+\sum_{a=2}^{b-1}\frac{2z}{n-a}M_a
+ \le\prod_{a=2}^{b-1}\left(1+\frac{2z}{n-a}\right).
+\]
+For $z=2$ the final bound is at most $n^4$. In particular the unweighted endpoint mass from starts with $\kappa>k$ is at most $2^{-k} n^4$ per endpoint. For $z=1$ all boundary masses are polynomial. Each join uses at most two channel traversals. At a fixed move there are polynomially many possible preceding boundaries, and each path has polynomial length. Therefore
+\[
+ L^{-1}\sum_{s\in A}\E_s(f(s)-f(Y))^2\le\poly\En_P(f).
+\]
+Restrict to bad starts, bound $f(s)^2$ by twice this squared difference plus twice $f(Y)^2$, and sum over row pairs to obtain (2).
+
+\newpage
+\hh{9\quad From supports to rows}
+Reserve two specified blue rows, and let $\kappa_B$ count their cycles. Define the finite measure $\nu(X)=L^{-1}2^{-\kappa_B(X)}$ on proper squares and $V_\nu(g)=\inf_t\sum_X\nu(X)(g(X)-t)^2$. Apply (2) to $f$ shifted by the $\nu$-mean of $g$, with $k=\lceil12\log_2 n\rceil$. On the good set $\rho\le 2^k\nu$. Absorb the tail term in the shifted second moment, enlarging constants for the finitely many small orders using $\rho\le 2^{n/2}\nu$. Then (1) gives
+\[
+ \Var_\pi f\le\poly\big(\En_P(f)+V_\nu(g)\big).
+ \tag{3}
+\]
+
+\textbf{Fiber estimate.} Fix $r=1,2$ additional labels as red. Set $\nu_1=\nu$, $\nu_2(X)=\nu(X)2^{-\kappa_R(X)}$, where $\kappa_R$ counts cycles of the two red rows when present. Freeze all rows outside these red and blue labels. On each resulting fiber $F$ put $p=|\mathcal H|$ as in Section 6. Then $\nu_r(F)=p/L$. Indeed each red support admits exactly $2^{k(X)}$ colorings, where $k(X)=\kappa_B(X)$ for $r=1$ and $k(X)=\kappa_B(X)+\kappa_R(X)$ for $r=2$. This number is constant given the support and the frozen rows. Conditional on $F$, sample a uniform support followed by independent fair orientations of its cycles and those of its complement, omitting the red orientations for $r=1$. We claim
+\[
+ \sum_F \nu_r(F)\Var_{\nu_r(\cdot\mid F)}g\le\poly\En_P(f).
+ \tag{4}
+\]
+The coefficient of an ordered pair $X,Y$ in the squared-difference expansion on the left is
+\[
+ \frac{2^{-k(X)-k(Y)}}{2Lp}.
+\]
+Route the red supports by Lemma~\ref{flow}, lifting each exchange by Section 7 and choosing any fixed tie-breaking rules. At the final support, match the target orientations one cycle at a time along channels. The length is polynomial.
+
+For a given signed move, reconstruct the preceding exchange boundary, or the start of the current final flip, with polynomially many possibilities by Section 7. With the defective labels, symbols and encoding column the boundary determines the temporary table, hence also the frozen rows, $G$, and the current support $H$. This remains true if an outside row was used temporarily inside the exchange. For fixed $H$ sum over all endpoint supports. The expected visits are at most $\poly p$ by Lemma~\ref{flow}. For each support path the sum of $2^{-k(X)-k(Y)}$ over all endpoint orientations is exactly one. The final flips multiply the terminal visit count by at most $2n$. Repeated uses within one exchange cost at most its length. Thus the load is at most $\poly/L$. Apply path Cauchy--Schwarz and $Z/L\le\poly$ to get (4).
+
+\newpage
+\textbf{The rectangle kernels.} Erasing the blue rows sends $\nu$ to mass $1/L$ per rectangle. Let $\mu$ be uniform on these rectangles and $h$ the mean of $g$ given the rectangle. Write $v$ for the integrated variance given the rectangle under $\nu$. Then
+\[
+ V_\nu(g)=v+\nu(A)\Var_\mu h,\qquad
+ v\le\poly\En_P(f).
+\]
+For the inequality use the variance bound by the sum of conditional variances over independent fair blue cycle bits, then $\nu\le\rho$ and the channel paths. Each signed move serves only polynomially many such flips.
+
+By total variance in (4) for $r=1$, averaging over the red label gives $\nu(A)\En_R(h)\le\poly\En_P(f)$. Here the row is exactly uniform among perfect matchings. This and (3) prove the first assertion of Theorem~\ref{red} by the gap inequality.
+
+Define two more kernels, each choosing a uniform unordered pair of rectangle labels as red.
+\begin{itemize}
+\item $J$ holds except with probability $2^{-\kappa_R(X)}$. On acceptance choose a uniform spanning two-factor of the residual four-regular graph, then orient its cycles independently and fairly to obtain two labeled red matchings.
+\item $C$ keeps the red union and redraws just its orientations by independent fair coins.
+\end{itemize}
+For $J$ the off-diagonal probability given the labels is $2^{-\kappa_R(X)-\kappa_R(Y)}/p$ on the fiber, symmetric in the rectangles. For $C$ it is uniform within the orientation class. Both preserve $\mu$. The accepted mass for $J$ lifts to $\nu_2$ after multiplying by $\nu(A)$. Its conditional blue law given a rectangle is unchanged. Thus (4) with $r=2$ gives $\nu(A)\En_J(h)\le\poly\En_P(f)$. For $C$, couple the same blue orientations at both ends, apply Jensen and use the same bit variance inequality and channel estimate as for $v$, now for red cycles. Consequently the same bound holds for $(R+J+C)/3$, proving the second assertion.
+
+\textbf{Connectivity.} By the degree-three result for factorizations [3], one can connect ordered factorizations by refactoring at most three matchings at once and permuting labels. Use the two unused matchings as a buffer. A used and an unused label may be exchanged by one row update. Exchange two used labels via three such updates. Bring two of the selected triple to the unused positions, replace the third with its target, designate the two remaining targets as unused and undo the label exchanges. The ordering of unused matchings is bookkeeping. This proves connectivity both for $R$ and for the single-coordinate heat bath of Theorem~\ref{negative}.
+
+\newpage
+\hh{10\quad A different degree-four test}
+First consider the mode from Section 2. On $SS$, the alternating cycle of the red union meeting $l_0$ runs through the two short branches there and returns through $r_0$. It cannot visit $l_1$. Flipping this cycle changes both products of signs to their negatives. Thus averaging its two orientations kills the mode on $SS$. For the fixed pair, the $C$ energy of $b(M)+b(N)$ is at least $4\PP(SS)$, against variance $4\PP(SS)+\PP(SL)+\PP(LS)$. This explains why the previous test function no longer gives an obstruction. Other modes could still be slow.
+
+We give a sufficient replacement for a worst-case gap test. Fix the two red labels. On a four-regular residual graph let $U$ be the uniform law on spanning two-factors $H$ and $W$ the law proportional to $2^{\kappa(H)}$ under $U$, counting components of $H$. These are exactly the red support laws under $\nu_2$ and $\nu$ conditional on the frozen rows. Write $Q$ for the uniform rectangle heat bath redrawing \emph{both} red rows jointly with their labels, averaged over a uniform pair. This kernel uses $W$ at full speed.
+
+\begin{theorem}\label{alt}
+Suppose $\gap(Q)\ge n^{-D_0}$ for a fixed $D_0$. Suppose there is a fixed $B>0$ such that for arbitrarily large fixed $K$, for all sufficiently large $n$ and every residual graph, with $k=\lceil K\log_2 n\rceil$,
+\[
+ W(\kappa> k)\le n^{-D_0-2}\qquad\text{or}\qquad U(\kappa>k)\ge n^{-B}.
+ \tag{5}
+\]
+Then $P$ has inverse-polynomial gap.
+\end{theorem}
+\begin{proof}
+Shift $f$ so $g$ has $\nu$-mean zero. On a fiber $F$ put $D_F=\{\kappa_R>k\}$ and $A_F=F\setminus D_F$. Write $V_{\xi,F}=\inf_t\int_F(g-t)^2\,d\xi$ and $B_F=\int_{D_F}g^2\,d\nu$. In the first case center at the $\nu$-mean on $A_F$. The good part costs at most $2^k V_{\nu_2,F}$ by minimizing on the good set. By Jensen the square of the center is at most $\int_{A_F}g^2\,d\nu/\nu(A_F)$. Hence
+\[
+ V_{\nu,F}\le 2^k V_{\nu_2,F}+2 B_F+4n^{-D_0-2}\int_F g^2\,d\nu .
+\]
+
+In the second case let $t$ be the $\nu_2$-mean on $F$. Then
+\[
+ \nu_2(F)t^2\le 2n^B(V_{\nu_2,F}+2^{-k} B_F),
+\]
+by integrating $t^2\le2(g-t)^2+2g^2$ on $D_F$. Use $\nu\le 2^k\nu_2$ on $A_F$, keeping the bad integral separate. This gives
+\[
+ V_{\nu,F}\le\int_F g^2\,d\nu
+ \le (2+4n^B)2^k V_{\nu_2,F}+(1+4n^B) B_F .
+\]
+
+\newpage
+Sum over fibers and average over the labels. The left side dominates $\nu(A)\En_Q(h)$ by conditional variance. Use (4) and bound $\sum_F B_F$ by (2), since $\nu\le\rho$. As in (3), the shifted $\E_\rho g^2$ is at most $\poly(\En_P(f)+V_\nu(g))$ with exponent independent of $K$, by using the earlier cutoff $12\log_2 n$ rounded up for this step. Thus
+\[
+ \nu(A)\En_Q(h)\le n^{O_K(1)}\En_P(f)
+ +\left(4n^{-D_0-2}+n^{B+O(1)-K}\right)V_\nu(g).
+\]
+Now $V_\nu(g)\le v+n^{D_0}\nu(A)\En_Q(h)$. Fix $K$ large enough for absorption, and use (3) and the bound on $v$.
+\end{proof}
+
+\textbf{Interpretation.} A difficulty for this comparison can arise when many labeled pairs have many cycles, yet almost every uniform support has few. Formula (5) asks for tail probabilities at the \emph{same} cutoff. Both its validity and the gap of $Q$ are open here. A mere lower bound on the labeled probability of the good set would leave the squared good mean multiplied by the bad probability in the first case of the proof.
+
+\hh{11\quad Scope and verification}
+Theorem~\ref{negative} refutes the degree-four hypothesis in the earlier three-row criterion even after setting the cubic rate to one. Its conditional implication is unaffected. Theorem~\ref{red} removes the matching cost from the rectangle reduction. Neither theorem gives a lower bound on the full walk's mixing time beyond those already available. Sections 7--9 merit separate review of the temporary fourth row, the pairing multiplicities and the two distinct finite measures. No claim of priority is made.
+
+\hh{References and related work}
+\small
+[1] M. T. Jacobson and P. Matthews, \emph{Generating uniformly distributed random Latin squares}, Journal of Combinatorial Designs \textbf{4} (1996), 405--437.
+
+[2] M. Aryapoor and E. S. Mahmoodian, \href{https://arxiv.org/abs/1005.0121}{\emph{On uniformly generating Latin squares}}.
+
+[3] T. Yamaguchi, M. Ogawa and A. Takemura, \href{https://arxiv.org/abs/1304.1237}{\emph{Markov degree of the Birkhoff model}}.
+
+[4] N. J. Cavenagh, C. Greenhill and I. M. Wanless, \href{https://users.monash.edu.au/~iwanless/papers/randLS2rowRSA.pdf}{\emph{The cycle structure of two rows in a random Latin square}}, Random Structures \& Algorithms \textbf{33} (2008), 286--309. Background to Section 8.
+
+[5] I. M. Wanless, \href{https://users.monash.edu.au/~iwanless/papers/HolDjokLAA.pdf}{\emph{The Holens--Dokovi\'c conjecture on permanents fails!}}, Linear Algebra and its Applications \textbf{286} (1999), 273--285, Example 1.
+
+[6] M. Mihail and P. Winkler, \emph{On the number of Eulerian orientations of a graph}, Algorithmica \textbf{16} (1996), 402--414.
+
+\end{document}

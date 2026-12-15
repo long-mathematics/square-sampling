@@ -1,0 +1,29 @@
+SS, SL, LS, LL coefficients before q powers [1, 16, 16, 16]
+colors 1 0 displacements [-1]
+colors 2 0 displacements [-1, -1, 1]
+colors 2 1 displacements [1, -1]
+colors 3 0 displacements [-1]
+colors 3 1 displacements [-1, 1]
+colors 3 2 displacements [1, -1]
+m 1 side 42 row-pair cycles [8, 11, 5, 9, 11, 8]
+m 2 side 66 row-pair cycles [8, 11, 5, 9, 11, 8]
+m 3 side 90 row-pair cycles [8, 11, 5, 9, 11, 8]
+m 16 side 402 row-pair cycles [8, 11, 5, 9, 11, 8]
+m 32 side 786 row-pair cycles [8, 11, 5, 9, 11, 8]
+m 64 side 1554 row-pair cycles [8, 11, 5, 9, 11, 8]
+m 256 side 6162 row-pair cycles [8, 11, 5, 9, 11, 8]
+flux 0 one layer 736
+T0^16[0,0] 3772798853971772219682270083461556397144
+m 16 flux 0 log2 count floor 135
+m 32 flux 0 log2 count floor 270
+m 64 flux 0 log2 count floor 539
+m 128 flux 0 log2 count floor 1076
+m 256 flux 0 log2 count floor 2152
+flux 1 one layer 368
+T1^16 row bound 518869520005669116461940704558406550318
+m 16 flux 1 log2 count floor 128
+m 32 flux 1 log2 count floor 256
+m 64 flux 1 log2 count floor 512
+m 128 flux 1 log2 count floor 1024
+m 256 flux 1 log2 count floor 2048
+All checks passed.

@@ -1,0 +1,10 @@
+side 3 cubic graphs 1 pivot records 108
+side 4 cubic graphs 9 pivot records 2916
+side 5 cubic graphs 216 pivot records 175020
+150 weighted cases passed
+arm length 1 P 96 D 3168 largest defect 64 max/P 0.6666666666666666
+arm length 2 P 3072 D 394752 largest defect 4096 max/P 1.3333333333333333
+arm length 3 P 98304 D 32514048 largest defect 262144 max/P 2.6666666666666665
+arm length 4 P 3145728 D 2316435456 largest defect 16777216 max/P 5.333333333333333
+arm length 5 P 100663296 D 155392671744 largest defect 1073741824 max/P 10.666666666666666
+All checks passed.

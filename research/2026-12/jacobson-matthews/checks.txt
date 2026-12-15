@@ -1,0 +1,21 @@
+n=3 cubic boards=1 path records=42 defective complements=6
+n=4 cubic boards=9 path records=1188 defective complements=180
+n=5 cubic boards=216 path records=76944 defective complements=11108
+n=3 d=3 matchings=6 F=12 lambda2=1.000000000 projection=1.000000000
+n=4 d=3 matchings=9 F=24 lambda2=0.750000000 projection=0.833333333
+n=4 d=4 matchings=24 F=576 lambda2=0.500000000 projection=0.625000000
+n=5 d=3 matchings=13 F=36 lambda2=1.000000000 projection=1.000000000
+n=5 d=4 matchings=44 F=1344 lambda2=0.500000000 projection=0.625000000
+n=5 d=5 matchings=120 F=161280 lambda2=0.285714286 projection=0.428571429
+n=6 d=3 matchings=20 F=72 lambda2=0.809016994 projection=0.872677996
+n=6 d=4 matchings=80 F=4032 lambda2=0.396204198 projection=0.547153149
+n=6 d=5 matchings=265 F=1128960 lambda2=0.208879788 projection=0.367103830
+n=6 d=6 matchings=720 F=812851200 lambda2=0.061224490 projection=0.217687075
+n=3 d=3 matchings=6 F=12 lambda2=1.000000000 projection=1.000000000
+n=4 d=3 matchings=9 F=24 lambda2=0.750000000 projection=0.833333333
+n=6 d=3 matchings=18 F=48 lambda2=1.000000000 projection=1.000000000
+n=4 d=4 matchings=24 F=576 lambda2=0.500000000 projection=0.625000000
+n=4 d=4 matchings=24 F=576 lambda2=0.500000000 projection=0.625000000
+n=7 d=4 matchings=144 F=13824 lambda2=0.500000000 projection=0.625000000
+degree four star heat gaps 0.375 0.375
+All checks passed.

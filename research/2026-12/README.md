@@ -33,6 +33,9 @@ The [earlier pointwise argument](rectangles/earlier/jm-pinned.pdf) and [source](
 
 | Draft | Scope |
 |---|---|
+| [Two-row dynamics and a degree-four obstruction](jacobson-matthews/jm-pivots.pdf) · [source](jacobson-matthews/jm-pivots.tex) · [audit](jacobson-matthews/jm-pivots-audit.md) | A defect inequality removes the holding factor in the single-row comparison. A frozen four-row family has exponentially small gap even with a bounded-cycle witness. The replacement criterion in Section 10 is conditional. |
+| [Three-row resampling and completion weights](jacobson-matthews/jm-three-rows.pdf) · [source](jacobson-matthews/jm-three-rows.tex) · [audit](jacobson-matthews/jm-audit.md) | Earlier reduction, large-set expansion and tight-cut factorization. The degree-four premise of Theorem 3 fails by Theorem 2 of the two-row draft. |
+| [Residual cuts and next-row bias](jacobson-matthews/latin-residual-cuts.md) · [check](jacobson-matthews/check_latin_cuts.py) · [output](jacobson-matthews/latin-cuts.txt) | Simultaneous edge connectivity for random suffix graphs and examples where maximum edge connectivity permits substantial bias. |
 | [Clocks and flux](jacobson-matthews/jm-flux.pdf) · [source](jacobson-matthews/jm-flux.tex) | Stationary flux, channel weights, killed-chain estimates and comparison with a proper-square chain. |
 | [Entropy lower bound](jacobson-matthews/jm-cube.pdf) · [source](jacobson-matthews/jm-cube.tex) | Commuting cube moves and a finite [drift certificate](jacobson-matthews/certificate.txt) strengthen the lower-bound coefficient. Includes a one-row inequality. |
 | [Cycle merging](jacobson-matthews/jm-merge.pdf) · [source](jacobson-matthews/jm-merge.tex) | Reduction to a Hamiltonian slice. See the [transition example](jacobson-matthews/README-merge.md) and [included TeX file](jacobson-matthews/split-kernel.tex). |
@@ -56,11 +59,14 @@ bash build.sh
 bash build.sh diagonals/partial-transversals.tex diagonals/jm-diagonal.tex
 ```
 
-Run the checks with Python 3.10 or later and assertions enabled. The magic-square audit uses SymPy. The optional spectral calculation uses NumPy and SciPy. The Cameron comparison and the lag diagnostic use g++ with C++17. Some exhaustive checks take several minutes.
+Run the checks with Python 3.10 or later and assertions enabled. The magic-square audit uses SymPy. The three-row checks use NumPy. The optional flux spectrum also uses SciPy. The Cameron comparison and the lag diagnostic use g++ with C++17. Some exhaustive checks take several minutes.
 
 ```sh
 (cd diagonals && python3 transversal_check.py && python3 pin_check.py)
 (cd rectangles && python3 check_long_cycles.py && python3 pinned_check.py && python3 cameron_check.py)
+(cd jacobson-matthews && python3 check_strip.py && python3 check_pivot.py && python3 check_lift.py)
+(cd jacobson-matthews && python3 check_latin_cuts.py)
+(cd jacobson-matthews && export OPENBLAS_NUM_THREADS=1 && python3 check_three_rows.py && python3 check_tilt.py && python3 check_rectangle.py)
 (cd jacobson-matthews && python3 check_flux.py --spectrum && python3 check_diamonds.py && python3 cube_bound.py)
 (cd jacobson-matthews && python3 merge_check.py && python3 hamilton.py)
 (cd jacobson-matthews && python3 channel_check.py && python3 routing_check.py && python3 transfer_check.py && python3 obstruction_check.py && python3 switch_check.py)
