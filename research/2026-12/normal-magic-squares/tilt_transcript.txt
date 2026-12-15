@@ -1,0 +1,3 @@
+All 84 permutation moments, sizes 1 to 7 through degree 11, agree with brute force.
+Exact normalization of all 120 positive rational atoms. Largest toy log error 3.46751e-06.
+Fresh draw, reverse atom evaluation and the uniform fallback agree.
