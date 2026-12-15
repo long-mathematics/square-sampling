@@ -1,0 +1,32 @@
+\hh{Appendix D\quad Polynomial simulation of an individual support switch}
+The exponential costs in Sections 4--7 can hide local structure. Here is a more precise result at the root. Fix any partition of the rows into two nonempty sets. Let $H(s)$ be the red support of a proper square. Write $Q$ for a rectangle of columns and symbols whose colors alternate between red and blue on its four edges. Thus $H(s)\triangle Q$ is a legal switch of the regular bipartite support.
+
+\begin{theorem}\label{switch}
+For every $s,Q$ as above one can choose a proper $s_Q$ with $H(s_Q)=H(s)\triangle Q$ so that
+\[
+ \frac{1}{|A|}\sum_{s\in A}\sum_{Q}
+          (f(s)-f(s_Q))^2 \le n^{O(1)}\En_P(f).
+ \tag{11}
+\]
+In particular the costs do not depend exponentially on the lengths of the two-color cycles used. For $k$ red rows the two fiber sizes have ratio at most $k(n-k)$ in either direction.
+\end{theorem}
+
+\textbf{Encoding a temporary coloring.} Use left vertices for columns, right vertices for symbols, and rows for colors. A temporary coloring $T$ is a table in which the columns are permutations. Every row is a permutation except $c$ in red and $e$ in blue. Row $c$ has two copies of $v$ and lacks $u$, while row $e$ has two copies of $u$ and lacks $v$. Write $[i,p,b]$ for the unit incidence tensor at row $i$, column $p$, symbol $b$. For any column $p$ where $T_c(p)=v$ or $T_e(p)=u$, set
+\[
+ L_p(T)=T-[c,p,v]+[c,p,u]+[e,p,v]-[e,p,u].
+\]
+This is proper or signed improper, with at most one negative. For each fixed choice of labels it determines $T$. If $p$ is selected by the first rule and $q$ by the second, $L_p,L_q$ coincide or are one move apart. Indeed for $p\ne q$ the difference is a cube and the three terms removed at $(c,p,u),(e,p,v),(e,q,u)$ in going from $L_p$ to $L_q$ are positive. The fourth corner $(c,q,v)$ can become negative. If $L_p$ was improper the negative at $(e,p,u)$ is filled. Any two choices are consequently at most two moves apart, by using an opposite choice in between.
+
+\textbf{Changing the duplicated red color.} Suppose the selected red edge incident to $v$ has color $a\ne c$. Follow the two-color path from $u$ starting with $a$ until first reaching $v$, in the subgraph of $c,a$. The degrees at $u,v$ are one and three, respectively, and the other degrees are two. Since both ends are on the same shore, the last edge has color $c$. Swap colors on the path. Color $a$ now has the duplication at $v$ and the omission at $u$, and the selected edge still has color $a$. This operation is reversible by the same path. It leaves the red support unchanged.
+
+\newpage
+To realize the change, take $p$ at the last edge of this path. Use the encoding $L_p$ on both sides, with the duplicated red color updated. The blue row $e$ is identical in the two encodings. The rows $c,a$ are now permutations, and differ by a single cycle flip since the last edge to $v$ is redirected to $u$ in both encodings. For a path of length two the encodings coincide. For a longer path the occurrence of $u$ in column $p$ in $T$ is in neither $c$ nor $a$. If the encoding is improper, this occurrence supplies a row distinct from $c,a,e$ to resolve the negative in row $e$. Resolve using that pair, perform the $c,a$ cycle flip, and undo the resolution. If the encoding is proper just flip. This is a bounded number of paths within individual channels. The same reasoning changes the duplicated blue color with the roles reversed.
+
+\textbf{Completing the rectangle.} In its first column interchange the rows of its red and blue edges. This creates a temporary table of the stated kind, with one encoding equal to $s$. In the second column the two selected edges are at the respective duplicated symbols. Change the duplicated red and blue colors to those on the selected edges, as just described, doing nothing when they already agree. Switching to the encoding at this second column gives a proper state $s_Q$ with exactly the required red support. Only the two selected columns changed support.
+
+\textbf{Load.} Each square belongs to at most $O(n^3)$ channels, each of size $O(n^2)$. An improper state belongs to two. The construction uses a bounded number of successive channels, counting a single cube move as a channel segment. Therefore, at any used move, even tracing back through all possible channels permits only $n^{O(1)}$ starting states. There are at most $n^4$ rectangles for each, and the path lengths are $O(n)$. Also $Z/|A|\le D(2n-3)$ by summing channel volumes. Cauchy--Schwarz proves (11). For the sharper count, fix the order of the columns. Given $s_Q$, the two final duplicated colors are read off in the second column. Undo its exchange, reverse the blue and red path swaps using the two initial colors as advice, and undo the first exchange. This takes at most $k(n-k)$ advice values. Apply the construction in both directions to get the ratio bound. The counting part works unchanged on any simple regular bipartite support containing the rectangle, with the number of blue colors in place of $n-k$. \hfill$\square$
+
+\textbf{What the switch estimate controls.} For a function on proper squares of the form $f(s)=a(H(s))$, (11) controls the full weighted rectangle-switch energy $\sum_H\mu_H\sum_{Q}(a(H)-a(H\triangle Q))^2$. For general $f$ one must also compare values within each fiber. In particular local comparability of $w_H$ along the switch graph does not by itself bound its conductance under the law $\mu$. Multiplying local comparisons along a long path can still give an exponential factor.
+
+
+\textbf{Reconstruction checks.} The file \texttt{switch\_check.py} tests every nontrivial split and every alternating rectangle, with a fixed column order, on all reduced Latin squares of orders two through five. Each of 34,948 tests checks the output and recovers the original square from it and the two initial colors. This checks the operations on temporary tables, without simulating the signed paths.

@@ -1,0 +1,69 @@
+\hh{9\quad An explicit chain without return-time simulation}
+We give a second, algorithmic reduction using $H$ without a cutoff on the other pairs. It uses the channels of Section 4, random joins and a reverse procedure with rejection. No transition requires knowing a fiber size. This gives a different chain from the trace.
+
+Write $m_b=\prod_{a=2}^{b-1}(1+2/(n-a))=n(n-1)/[(n-b+1)(n-b+2)]$ and $M=D(2n-3)$. For the joint experiment of Section 5, from $S$ choose a fresh uniform marked column and use Section 2 to obtain $Y\in H$. Let $\nu$ be its law. Given channel $h$, $Y$ and $X$ are independent. The ordinary visit bound holds for every mark. Since a square in $H$ needs zero joins and the endpoint weights on proper squares lie between $D/Z$ and $M/Z$,
+\[
+ D/Z\le \nu(y)\le M m_n/Z\qquad(y\in H).
+\]
+Consider drawing $X$ given $Y=y$ and then $Y'$ given $X$. Accept this whole resampling step with probability $\alpha_y=Z\nu(y)/(M m_n)$, otherwise hold. Write $J$ for the resulting kernel. The following is an implementation from $y$.
+
+\textbf{Step 1. Reverse the joins.} Choose the marked column uniformly and keep it throughout the reverse phase. At a current square with marked size $b$, stop this phase with probability $1/m_b$. Otherwise choose a particular smaller size $a\in\{2,\ldots,b-1\}$ with unconditional probability
+\[
+ \frac{2m_a}{(n-a)m_b}.
+\]
+These probabilities, including the stop, sum to one by the product recursion. Choose uniformly one of the $a$ candidate segments of Section 2 and a fair bit for whether to undo a preparatory flip. Reconstruct the predecessor, rejecting the entire transition if impossible. In particular the column cycle to be undone must separate the distinguished rows, and running the indicated forward join must recover the current square with the chosen bit. Continue at the predecessor. When this phase stops call the resulting proper square $s$.
+
+\textbf{Step 2. Select the marked channel.} Choose a uniform unordered row pair and column in $s$, locating a channel $h$ of size parameter $q$. Keep it with probability $(2q-3)/(2n-3)$, otherwise reject the entire transition. Sample $X$ proportional to local degree in $h$, as in Section 5. This gives either a fair endpoint with total probability $1/(2q-3)$ or a uniform interior state.
+
+\textbf{Step 3. Go forward.} Draw a fresh incident channel at $X$ proportional to local degree. This is a fair choice of repair pair when improper and a uniform row pair and column when proper. Choose a fair endpoint of that channel. From it run the joins with a fresh uniform marked column and return the resulting member of $H$. On any rejection in Steps 1 or 2 return the original $y$.
+
+\newpage
+\textbf{Verification.} Each valid labeled reverse join from size $b$ to $a$ has probability $m_a/[m_b a(n-a)]$. Multiplication along a reverse trajectory, including its stop, cancels the $m_a$ factors and leaves its forward probability divided by $m_n$. Step 2 selects a particular $h$ at $s$ with probability $b_h(2q_h-3)/M$, where $b_h=2q_h$. This is $Z/M$ times the joint probability of $h,s$ in Section 5. Thus the probability of reaching Step 3 with any given $X=x$ is exactly
+\[
+ \frac{Z}{M m_n}\PP(X=x,Y=y).
+\]
+This proves the claimed acceptance law and conditional update. $J$ is reversible for the uniform law $\rho$ on $H$. It is positive semidefinite, since the accepted part has quadratic form proportional to the squared norm of conditional expectation given $X$ and the holding part is nonnegative. All choices are equivariant under $\grp$ after averaging over the marks. Let $\bar J$ be its projection to the same orbits as in Section 6, now on $H$.
+
+\begin{theorem}
+For the chain just constructed,
+\[
+ \frac{\gap(\bar J)}{400 n^6}\le \gap(P)
+ \le (2n-3)m_n\gap(\bar J).
+ \tag{10}
+\]
+One step of $J$ uses an expected $O(\log n)$ join or split attempts uniformly in its starting state, including rejections. In particular one can simulate a quotient trajectory by retaining labeled representatives.
+\end{theorem}
+\begin{proof}
+Set $\zeta=Z/(|H|M m_n)$, so $\rho(y)\alpha_y=\zeta\nu(y)$. For any $u$ on $H$,
+\[
+ \En_J(u)=\zeta\,\E\Var(u(Y)\mid X).
+\]
+For $f$ on the full space, conditional on a channel the half-lazy local walk has nonnegative spectrum, so $\En(f)\le \E\Var(f(X)\mid h)$. On centered functions, conditioning $f(X)$ on $Y$ contracts the norm at least as much as conditioning on $h$, by conditional independence. Thus the squared norm of the operator from $X$ to $Y$ is at most $1-\gap(P)$ on centered functions. Its adjoint has the same norm. Consequently
+\[
+ \En_J(u)\ge\zeta\gap(P)\Var_\nu u
+ \ge\frac{\gap(P)}{(2n-3)m_n}\Var_\rho u .
+\]
+Restriction to invariant functions gives the upper bound in (10).
+
+\newpage
+Conversely set $U=\E(f(X)-f(Y))^2$. Sections 3 and 5 give
+\[
+ U\le [8(n-1)^2+48M n^2]\En(f)\le100n^6\En(f).
+\]
+For $\grp$-invariant $f$, use $\nu\le\rho/\zeta$ and $\En_J(f|_H)\le\zeta U$. We obtain
+\[
+ \Var_\pi f\le2U+2\Var_\nu(f|_H)
+ \le 2U+2U/\gap(\bar J)\le 4U/\gap(\bar J).
+\]
+Use (8) on the orthogonal complement. The convention for a singleton quotient applies here as well.
+
+\textbf{Step count.} For a fixed initial $y$ and mark the probability of completing $l$ valid reverse splits is bounded by $2^{-l}L_n(2)$. Indeed each length-$l$ prefix read backward is a forward path into $y$ with probability multiplied by $m_a/m_n\le1$, where $a$ is its final reverse size. The tilted bound (3) therefore gives an expected $O(\log n)$ attempts, including the possible last failure. The proper square $s$ at a reverse stop has one plus that many cycles or fewer.
+
+It suffices to bound the probability that Steps 2 and 3 alter one of the two distinguished rows before the forward joins. The first row pair hits one of them with probability at most $4/n$. A fresh pair at a proper $X$ has the same bound. Otherwise, for an improper $X$ only the other repairing row could introduce a distinguished row. Conditional on the initial channel and an interior draw, the chord is uniform among the $q(q-2)$ missing edges between its $q$ columns and $q$ symbols. Indeed each missing edge corresponds to the two complementary odd arcs between its ends. At most $2q$ of those edges are occupied by a distinguished row. Multiplying by the probability of keeping the channel and drawing an interior state bounds this contribution for $q>2$ by
+\[
+ \frac{2q-4}{2n-3}\,\frac{2q}{q(q-2)}=\frac4{2n-3}.
+\]
+For $q=2$ there is no interior. Hence with probability $O(1/n)$ one may need up to $n$ forward joins, and otherwise the forward count is the number of completed reverse splits. This proves the expectation bound.
+\end{proof}
+
+All the tests of a proposed split can be done by tracing finitely many cycles in $O(n)$ table operations. In particular the cumulative probability of choosing a size at most $a$, including the stop, is $m_{a+1}/m_b$. This permits exact binary search by rational comparisons to a fair-bit uniform variate. Each threshold has $O(\log n)$ bits and the expected bit cost is polylogarithmic. Keeping the table and inverse indices, one thus obtains expected $\widetilde O(n)$ work per labeled step on a random-access machine after initialization. The bound concerns transition cost alone.

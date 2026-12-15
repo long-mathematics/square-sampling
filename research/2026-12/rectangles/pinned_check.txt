@@ -1,0 +1,21 @@
+signed 3 states 66 transpositions 108 repairs 108 max steps 2
+signed 4 states 7488 transpositions 13824 repairs 6912 max steps 2
+n,h 3 1 tuples 6 min,max completions 2 2 max/min 1
+  supports 6 directed lifted switch pairs 18
+n,h 3 2 tuples 12 min,max completions 1 1 max/min 1
+  supports 6 directed lifted switch pairs 0
+n,h 4 1 tuples 24 min,max completions 24 24 max/min 1
+  supports 24 directed lifted switch pairs 144
+n,h 4 2 tuples 216 min,max completions 2 4 max/min 2
+  supports 90 directed lifted switch pairs 576
+n,h 4 3 tuples 576 min,max completions 1 1 max/min 1
+  supports 24 directed lifted switch pairs 144
+n,h 5 1 tuples 120 min,max completions 1344 1344 max/min 1
+  supports 120 directed lifted switch pairs 1200
+n,h 5 2 tuples 5280 min,max completions 24 36 max/min 3/2
+  supports 2040 directed lifted switch pairs 28800
+n,h 5 3 tuples 66240 min,max completions 2 4 max/min 2
+  supports 2040 directed lifted switch pairs 50400
+n,h 6 1 tuples 720 min,max completions 1128960 1128960 max/min 1
+n,h 6 2 tuples 190800 min,max completions 4032 5376 max/min 4/3
+n,h 6 3 tuples 15321600 min,max completions 48 144 max/min 3

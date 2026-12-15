@@ -1,0 +1,5 @@
+n reduced switches retags nontrivial_cycles
+2 1 2 0 0
+3 1 18 18 0
+4 4 528 480 384
+5 56 34400 43200 31200

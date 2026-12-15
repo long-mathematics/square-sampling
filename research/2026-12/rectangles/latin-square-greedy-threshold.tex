@@ -1,0 +1,90 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.98in,bottom=.98in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{sea}{HTML}{096660}
+\definecolor{ink}{HTML}{173151}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={The sharp threshold for greedy Latin squares}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} PROBABILITY \enspace / \enspace COMBINATORICS}
+\fancyhead[R]{\sffamily\small\color{ink} Research note \enspace 14 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Greedy Latin squares}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\mathcal L}
+\begin{document}
+{\raggedright\color{ink}\sffamily\bfseries\LARGE The sharp threshold for greedy Latin squares\par}
+\smallskip
+A greedy sampler chooses each row uniformly from the permutations compatible with the earlier rows. Write $G_{n,h}$ for its first $h$ rows and $P^{[h]}$ for the first $h$ rows under a law $P$ on labeled Latin squares of order $n$. We use the same notation for a random object and its law.
+
+\textbf{Theorem.} For each fixed integer $k\ge 0$,
+\[
+ \liminf_{n\to\infty}\ \inf_{P\ \mathrm{row\text{-}exchangeable}}
+ \TV\bigl(G_{n,n-k},P^{[n-k]}\bigr)>0.
+\]
+Row exchangeability means invariance under every permutation of the rows. In particular, the result holds for the uniform law $U_n$ on labeled squares.
+
+\textbf{Consequence.} Combined with the forward implication in Mira [1, Corollary 5.3], this gives
+\[
+ \TV(G_{n,h},U_n^{[h]})\longrightarrow0
+ \quad\Longleftrightarrow\quad n-h\longrightarrow\infty .
+\]
+Indeed, failure of divergence gives a subsequence with $n-h$ fixed. The proof below of necessity is independent of [1].
+
+\head{1\quad What exchangeability would force}
+Represent a row by its perfect matching between columns and symbols. Fix $d=\max(4,k+1)$ and set $r=d-1$. For a simple $d$-regular bipartite graph $A$, write $K_A$ for the uniform law on its perfect matchings. Measure the discrepancy of its edge probabilities by
+\[
+ D(A)=\max_{e\in A}\left| K_A\{M:e\in M\}-1/d\right|.
+\]
+Suppose along a subsequence that $\epsilon_n=\TV(G_{n,n-k},P^{[n-k]})\to0$ for row-exchangeable laws $P=P_n$. Let $A$ be the unused graph after $n-d$ rows and $M$ the next row. Both are observed by time $n-k$. Under $P$, conditional on $A$, each edge of $A$ belongs to $M$ with probability $1/d$, by symmetry of the last $d$ rows. Under the greedy law the conditional distribution is $K_A$. Therefore
+\[
+ \E_{P_A}D(A)
+ \le \TV(P_{A,M},P_AK)
+ \le \TV(P_{A,M},G_{A,M})+\TV(G_A,P_A)\le 2\epsilon_n.
+\]
+Here subscripts denote marginals and $P_AK$ means drawing $A$ from $P_A$ and then $M$ from $K_A$. Under $P$, $A$ has the law of the union of the first $d$ rows. By projection, this is within $\epsilon_n$ of the greedy first-$d$ union law.
+
+For fixed $d$, those first $d$ greedy rows are $o(1)$ in total variation from a uniform $d$-row Latin rectangle. Indeed, after $i<d$ rows the forbidden graph is $i$-regular. The number of forbidden edges in a uniform permutation tends uniformly to $\mathrm{Poisson}(i)$. Its $j$th factorial moment for fixed $i,j>0$ is $((in)^j+O_{i,j}(n^{j-1}))/(n)_j$, by excluding collisions, with $(n)_j$ the falling factorial. Thus every legal tuple has the same probability up to a uniform $1+o(1)$ factor. Consequently $D(A)\to0$ in probability under the uniform rectangle union law.
+
+\head{The remaining step}
+We need to test this prediction on graphs for which the next greedy matching is easy to analyze. Two sequences of laws are mutually contiguous if a sequence of events has probability tending to zero under one exactly when it does under the other. This lets us transfer the prediction $D(A)\to0$ to a model with one distinguished matching. Four-cycles in that model have a detectable preference for edges of the distinguished matching.
+\newpage
+\setlength{\parskip}{4pt}\head{2\quad Changing the law of the unused graph}
+Consider a uniform simple $r$-regular bipartite graph $B$ on the two labeled shores of size $n$ and an independent uniform perfect matching $M$. Condition on $M\cap B=\varnothing$ and put $A=B\cup M$. Call this joint law $Q$. Each disjoint pair has equal weight, so $Q(M\mid A)=K_A$.
+
+Under $Q$ we must still have $D(A)\to0$ in probability. To see this, Greenhill, Kim and Wormald [2, equation (1)] give mutual contiguity of the uniform $r$-regular graph and the union of $r$ independent uniform perfect matchings conditioned to be disjoint, for each fixed $r\ge3$. Adjoining an independent uniform matching preserves contiguity, by applying it to level sets of conditional event probabilities. Conditioning on disjointness also preserves it, since the conditioning probability tends to $e^{-r}>0$ under both laws by the permutation calculation on page 1. Taking the union now compares $Q_A$ to precisely the uniform $d$-row rectangle union law.
+
+\head{3\quad A four-cycle detects the discrepancy}
+Let $X_j$ count the four-cycles of $A$ containing $j$ edges of $M$, and put $X=\sum_j X_j$ and $Y=X_1+2X_2$. The limiting expectations under $Q$ are
+\begin{center}
+\begin{tabular}{@{}clc@{}}
+\toprule
+$j$ & Pattern of the edges in $B$ & $\lim \E_Q X_j$\\
+\midrule
+0 & Four-cycle & $(r-1)^4/4$\\
+1 & Three-edge path & $r(r-1)^2$\\
+2 & Two opposite edges & $r^2/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For fixed disjoint edge sets $F,H$ with $H$ a matching and $F$ of maximum degree at most $r$, the probability that $F\subset B$ and $H\subset M$ under $Q$ is
+\[
+ (1+o(1))\,n^{-|H|}\frac{\prod_v (r)_{\deg_F(v)}}{(rn)_{|F|}} .
+\]
+In the configuration model, choose the stubs for $F$ and pair them. Conditioning on simplicity changes this estimate by a factor $1+o(1)$. Indeed, after fixing finitely many pairs the number of parallel edge pairs still tends to $\mathrm{Poisson}((r-1)^2/2)$ by factorial moments. Disjoint double edges give the powers of the mean, overlapping patterns have more edges than vertices and contribute $O(1/n)$, and another edge parallel to a fixed one costs $O(1/n)$. Given $F$, a hit by $B$ on $H$ likewise costs $O(1/n)$. After fixing $H$, avoidance by the remaining permutation still has probability $e^{-r}+o(1)$, since deleting boundedly many vertices changes the forbidden edge count by $O(1)$ and degrees remain bounded. This cancels the conditioning denominator.
+
+Multiply by $\binom n2^2$ and respectively $1,4,2$ choices of marked edges to obtain the table. The same estimate gives $\E_Q X^2=O_r(1)$ since every union of two cycles has at least as many edges as vertices. Yet
+\[
+ \left|\E_Q[Y\mid A]-4X/d\right|\le4XD(A),\qquad
+ \E_Q[Y-4X/d]\longrightarrow r^3-r^2+r-\frac{r^4+1}{r+1}=\frac{r-1}{r+1}>0 .
+\]
+By Cauchy--Schwarz and $0\le D\le1$, the upper bound tends to zero in mean, a contradiction. \hfill$\square$
+
+{\footnotesize
+[1] Mira, \href{https://hexagonmath.org/pdf/2612.02237v1}{\emph{Counting and exact uniform generation of labeled Latin squares}}, Hexagon 2612.02237v1, 2026.
+
+[2] C. Greenhill, J. H. Kim and N. C. Wormald, \href{https://doi.org/10.1016/j.jctb.2003.07.001}{\emph{Hamiltonian decompositions of random bipartite regular graphs}}, J. Combin. Theory Ser. B \textbf{90} (2004), 195--222. See the \href{https://users.monash.edu.au/~nwormald/papers/hambip.pdf}{proof of Corollary 1.1}.\par}
+\end{document}

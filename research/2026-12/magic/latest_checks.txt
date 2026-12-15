@@ -1,0 +1,9 @@
+Fourth cumulant: both exact rational coefficients, limit -1 and 15 brute-force checks passed.
+Lattice exception: 3 1 Matrix([[1, 1, 1, 1, 1, 3]])
+Lattice exception: 4 1 Matrix([[1, 1, 1, 1, 1, 1, 1, 2]])
+Gram determinants checked for orders 3 through 12. All lattice checks for n >= 5 passed.
+Early copy normalizer: all 12 small exact comparisons passed.
+Cut transfers and multiplicities: 16512 complete mask configurations passed.
+Multiplicity histogram on all 6!^2 line orders, head = tail = {1: 504576, 2: 13824}
+Multiplicity histogram on all 6!^2 line orders, head = tail = {1: 474624, 2: 43776}
+Forward/reverse ratio and capped atom identity: 50 exact histories passed.

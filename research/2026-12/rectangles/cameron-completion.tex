@@ -1,0 +1,445 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{sea}{HTML}{096660}\definecolor{ink}{HTML}{173151}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Pointwise Latin rectangle completion and weighted switches}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} COMBINATORICS \enspace / \enspace PROBABILITY}
+\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace 15 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Latin squares and mixing}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hh}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\smallskip\noindent}
+\raggedbottom\setlength{\emergencystretch}{2em}\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\X}{\mathcal X}
+{\raggedright\color{ink}\sffamily\bfseries\LARGE Cameron's derangement question and pointwise completion of Latin rectangles\par}
+\medskip
+\noindent\textbf{Research draft for independent audit.} The counting argument depends on specific technical estimates of Mira [1, v1], listed in Section 2. We have not independently certified that preprint. The comparison to the signed walk uses only the pointwise conclusion of the counting argument. The unrestricted Jacobson--Matthews problem remains open here. Section 9 proves an unconditional mixing bound for uniform rectangles of height up to $n/100$.
+
+\hh{1\quad What the argument gives}
+Write $K=K_{n,n}$ with columns on the left and symbols on the right. A Latin rectangle is a list of disjoint perfect matchings. Write $F(G)$ for the number of ordered factorizations of a regular bipartite graph $G$, and $L_n=F(K)$. Fix $0<\eta<2$. All logarithms are natural except where indicated. Use
+\[
+ 0\le h\le (2-\eta)\log_2 n,\qquad R_h=(n!)^h\exp(-\tbinom h2).
+\]
+\begin{theorem}\label{count}
+Subject to the inputs in Section 2, uniformly over every simple spanning $h$-regular forbidden graph $H\subset K$,
+\[
+ \boxed{\displaystyle F(K-H)=(1+o(1))L_n/R_h.}
+\]
+Thus every prescribed legal $h$-row rectangle has probability $(1+o(1))/R_h$ in a uniform labeled Latin square. There is also a one-sided extension. For $h\le n^{1/500}$ we have $F(K-H)\le C L_n/R_h$ with an absolute $C$ under the same inputs.
+\end{theorem}
+This is a relative estimate even for a single prescribed rectangle. Total variation alone could lose every rectangle of an unusual isomorphism type. Section 10 gives the weighted switch consequence. Section 11 bounds the Rayleigh quotient of the signed walk for functions whose values on proper squares depend only on these rows. The values on improper states can be arbitrary.
+
+\textbf{Cameron's question [6].} Fix the first row to the identity. For a derangement $g$ let $C_n(g)$ count completions with second row $g$. Taking $H$ to be the union of these two matchings gives
+\[
+ C_n(g)=(1+o(1))e L_n/(n!)^2,\qquad
+ \frac{\max_g C_n(g)}{\min_g C_n(g)}\longrightarrow 1.
+\]
+This conditional conclusion is equivalent to the qualitative conjecture because the mean is $L_n/(n!\,D_n)$ where $D_n\sim n!/e$ counts derangements. A uniform relative error $\delta<1$ gives ratio at most $(1+\delta)/(1-\delta)$. A useful rate remains open here. The distinction from [5, Section 1.5] concerns the maximum relative error, including rare types.
+
+\textbf{Strategy.} Independent weighted blocks cancel low-degree costs by exchangeability. We join dense halves using a bound on connected components of the overlap of two relabelings. Section 6 identifies the sharp leading logarithmic threshold for that comparison.
+
+
+\newpage\hh{2\quad Inputs and notation}
+Let $U_r$ be uniform on all simple $r$-regular boards on fixed labeled shores of size $n$, let $N_r$ be their number, $W(A)=\per A$, and put
+\[
+ m_r=\E_{U_r}W,\quad V_r=n!(r/n)^n,\quad
+ M_t=\prod_{i=0}^{t-1}m_{n-i},\quad Z=\prod_{r=1}^n m_r .
+\]
+Counting incidences of a factor with one distinguished matching gives $N_r m_r=N_{r-1}m_{n-r+1}$, so $M_t/N_t=\prod_{r=1}^t m_r$.
+Let $G_t$ be the probability law of $t$ successive uniform matching deletions starting at $K$, and $g_t$ its union law. Write $G_t^H$ for the analogous law starting at $K-H$. Take
+\[
+ D=\lfloor n^{1/200}\rfloor,\quad q=10D^2,\quad
+ \ell=2+\lfloor\log_2(2n)\rfloor,\quad J=\one\one^\top/n.
+\]
+We use the following inputs from [1]. They concern the unrestricted setting. In particular, no pointwise assertion for fixed rectangles is assumed.
+\begin{enumerate}
+\item The healthy-board expansion (A1), with the small-norm condition $\|A/r-J\|_{\op}\le\ell^3/\sqrt r$ as used in Sections 2.1--2.3 there. The expansion is a fixed linear combination of connected mixed graph sums, a degree term, and a uniformly summable error for $r>D$. We also use the dense quartic computation of Sections 2.3--2.4.
+\item Lemma 2.1 there for a fixed square, the raw polygon count, Lemmas 4.1--4.2, the raw matching normalizer (10) with its fixed-grade bound and the sparse matching mean immediately following its proof. We do not assume Proposition 4.3 for any prescribed rows.
+\item The ordinary path estimate (13) there for $t=n/2+O(\log n)$, including the simultaneous domination by uniform residual laws on a submeasure of mass $1-o(1)$ after step $q$. This range follows by the same thinning sums in Section 5.2 since both relevant degrees are at least $q$. We also use the high probability spectral bound there and the sparse relabeling estimate in the proof of Lemma 5.1.
+\end{enumerate}
+The dense forbidden-subgraph input is Greenhill--McKay [2, Corollary 2.1]. We give the needed specialization below. All results depending on [1] should be read conditionally on these inputs. In v1 the displayed hypothesis of Proposition A.1 reads $\sigma\le\ell^3\sqrt d$ for a normalized norm. We require only the reciprocal square root condition in Section 2.1 there. This discrepancy should be checked against any revision.
+
+
+\hh{3\quad Removing rows from the high-degree estimate}
+Through the end of Section 5 we allow $h\le n^{1/500}$. For any fixed ordered factorization of $K-H$, complete it to a full square $S$ by adding a factorization of $H$. Write $T_r^H,T_r$ for uniform $r$-subsets of the remaining and full rows, respectively, identified with their unions. Set $\mu_r^H=\E\log W(T_r^H)$, and similarly $\mu_r$. We claim
+\[
+ \sum_{D<r\le n-h}|\mu_r^H-\mu_r|=o(1).                     \tag{1}
+\]
+Couple by replacing the $u$ sampled forbidden rows by a uniform sample without replacement from the unused permitted rows. This produces the required uniform sample by symmetry and $\E u=rh/n$. With probability $1-n^{-\omega(1)}$ both normalized boards differ from $J$ by at most $\ell^3/\sqrt r$ in operator norm. Indeed use the matrix Bernstein estimate of [1, Section 2.3] at half the threshold on the full sample and add $2h/r$. All fixed template sums and log permanents are polynomially bounded even on failure.
+
+A connected mixed template is a connected bipartite multigraph with each edge labeled by the doubly stochastic kernel $A/r$ or $J$. Sum the product over all shore-respecting vertex labels with repetitions allowed. A tree gives $n$. For a graph with one independent cycle, sum off the trees. A two-edge cycle is degree determined, as is any cycle involving $J$. For a cycle of length at least four with only $A/r$ labels, subtract its constant mode. Telescope the trace of the product of centered kernels and their transposes. The changed factor has norm at most $2u/r$, two other factors have Frobenius norms at most $\sqrt{n/r}$, and a fourth has norm at most $\ell^3/\sqrt r$. This costs
+\[
+ O(nu\ell^3/r^{5/2}).
+\]
+For at least two independent cycles telescope the original kernels. Include the changed edge in a spanning tree. Summing absolute values on this tree costs at most $2nu/r$ by its absolute line sums. The two or more extra edges cost at most $1/r^2$ together. Thus their contribution is $O(nu/r^3)$. Taking expectations and summing gives $O(h\ell^3/\sqrt D+h/D)=o(1)$, in addition to the summable errors of (A1). This proves (1).
+
+
+\hh{4\quad One normalization for the marked prefix}
+A fixed $a$-regular board and an independently relabeled $b$-regular board avoid one another with probability
+\[
+ \exp(-ab+o(1))\qquad (a,b\le 2q).                          \tag{2}
+\]
+The log error is $O(a^2 b^2/n)$ uniformly. For clarity, expose the left permutation. The forbidden positions of the right permutation have maximum line sum $ab$. Write $\Delta$ for the deficit of the total forbidden count from $nab$. Pairwise overlaps give $\E\Delta=O(a^2b^2)$ and transposing two left images changes $\Delta$ by at most $2ab$. The dense first-order permanent estimate of [1, Lemma 4.1] gives the conditional probability $\exp(-ab+\Delta/n+O(a^2b^2/n))$. The permutation bounded-differences estimate gives $\log\E e^{\Delta/n}=O(a^2b^2/n)=o(1)$, proving (2).
+
+\textbf{Independent blocks.} The following construction is for counting only. For each $4\le b\le D$ put one block of $b$ rows into the prefix. Give a legal ordered block $x$ of union $A$ weight $W(A)$. For a single three-row block use $F(A)$. For each cyclic word of [1, Lemma 2.1] include a separate block on its distinct colors, of bounded size. Give it weight $2^{p(x)}$ for the maximum number $p(x)$ of vertex-disjoint rooted copies of that word. Pad to $q$ with single rows of weight one. All weights are invariant under relabeling the shores. For each block independently choose an ordered rectangle proportional to its weight.
+
+Let $R_b=(n!)^b\exp(-\binom b2)$. Write $N(B)$ for the sum of weights of a block $B$ of length $b$. The estimates needed are
+\begin{align*}
+ N(B)&\le R_b m_b e^{e_b} &&(4\le b\le D,\ W\text{ weight}),\\
+ N(B)&\le O(R_3m_1m_2m_3) &&(F\text{ weight}),\\
+ N(B)&\le O_w(R_b) &&(\text{word }w),
+\end{align*}
+where $\sum_{b=4}^D |e_b|=O(1)$. The next section gives the reduction to raw counts.
+
+Veto conflicts with $H$ and between blocks. By (2), conditional on earlier successful blocks of total length $i$, the success factor is $\exp(-b(h+i)+O(q^4/n))$ uniformly. This is valid for any mixture of isomorphism types. Multiply surviving masses by $\exp(\sum_B b(h+i)-O(q^5/n))$, with a deterministic error chosen to keep total mass at most one. This scaled law is exactly the normalized prefix conditioned on success up to a uniform $1+o(1)$ factor. Without the veto against $H$ it is invariant. The ratio of the two deterministic scales is $\exp(hq+o(1))$.
+
+After the prefix, delete uniform available matchings in $K-H$ until degree three and choose a uniform ordered factorization of the final board. Independently assign the $n-h$ row names in uniform order. Denote this subprobability by $Q_H(x,w)$ where $w$ is the order. In reverse choose just a uniform order $R_x(w)$ for each fixed target $x$. All required forward atoms are positive. For $T=R_x(w)/Q_H(x,w)$ we show
+\[
+ \sup_x\E_{R_x}\log T\le\sum_{r=1}^{n-h}\log m_r+O(1).       \tag{3}
+\]
+\hh{5\quad The logarithmic comparison}
+\textbf{Block normalizers.} The cubic sum counts pairs of ordered factorizations of a simple cubic board. It is bounded by the raw paired count of [1, Lemma 4.2] since every simple pair is represented. For the word block, every subset of an optimal packing is a marked configuration in [1, Section 3], so the raw polygon bound gives the estimate. The number of rooted copies through any given vertex is bounded by a constant depending on the word, by following its colors in either direction. Thus $p(x)\ge c_w X_w(x)$ where $X_w$ counts rooted copies.
+
+For the $W$ block the normalizer counts legal rectangles with an additional marked matching in their union. We give details to isolate the analytic input from [1]. Use the raw count $Z_b$ of [1, Section 4] in which each edge of that matching is assigned an owner color and the unowned positions of each color are filled independently by a permutation. With $v_i$ owned positions put $s_i=n-v_i$. For a balanced choice, all $s_i\ge n/2$. A uniform raw fill of its free boxes $R_i'$ is simple with probability at most
+\[
+ \exp\left(-b-\sum_{i<j}\frac{|R_i'\cap R_j'|}{s_i s_j}
+                  +O(b^3/n)\right).                         \tag{4}
+\]
+Indeed expose the boxes in order using the weighted proposal of [1, (8)] with no exterior rows. On allowed fills $F_i$ use weight
+$\phi_i=\prod_{j>i}(1-1/s_j)^{|F_i\cap R_j'|}$.
+For total allowed weight $P_i$, the ratio of raw mass to proposal mass on a legal history is $\prod_i P_i/(s_i!\phi_i)$. By the dense first-order estimate [1, Lemma 4.1], the negative logarithm of $P_i/s_i!$ is
+\[
+ 1+\sum_{k<i}|F_k\cap R_i'|/s_i+
+ \sum_{j>i}|R_i'\cap R_j'|/(s_i s_j)+O(b^2/n).
+\]
+The first term counts the marked matching inside the box. The hard holes have line sums at most $b+1$ and each soft deficit is $O(b/n)$, so extending the soft sum across the hard holes and linearizing the product costs $O(b^2/n)$. The terms involving earlier fills cancel against $-\log\phi_k$ in the ratio, proving (4).
+
+By [1, (9)] the positive collision charge in (4) is at least $\binom b2+1/2+1/(2b)$. On every simple block the fraction of marks with some $v_i>n/2$ is exponentially small for $b\ge b_0$ sufficiently large, by the Br\'egman--Schrijver bound in [1, Section 4.1]. Consequently we may divide the balanced upper bound by $1-e^{-\Omega(n)}$. Using [1, (10)] and its sparse estimate for $m_b$, the logarithm of $N(B)/(R_bm_b)$ is at most
+\[
+ -\frac1{2b}-\frac12\log(1-1/b)
+ +O\left(b^{-3/2}+b^3/n+b\ell^2/n+\ell^3/\sqrt{bn}\right).
+\]
+These upper errors are summable. For the finitely many smaller $b\ge4$ the raw bound of [1, Section 4.2] suffices because the missing collision factor is a constant.
+
+\textbf{Cancellation.} In the prefix the sum of $\log R_b$ minus the logarithmic scale is
+$ q\log(n!)-qh-\binom q2+o(1)=\sum_{i<q}\log m_{n-h-i}+o(1)$
+by the dense first-order estimate. Each $W$ block adds at most $\log m_b-\mu_b^H+e_b$ in reverse mean, canceling the ordinary deletion cost $\mu_b^H$ at degree $b$. The cubic block adds $\sum_{b\le3}\log m_b+O(1)$ minus the mean logarithm of its factorization count. That mean cancels the final uniform cubic draw. Only equality in law of subsets of a random ordering is needed.
+
+\textbf{High degrees.} Write $X_w$ for the number of rooted realizations of a fixed repeated-color cyclic word from the finite list in [1, Lemma 2.1], with distinct uniformly sampled row names for its distinct letters. Then $0\le X_w\le n$. Let $\E_H$ sample from the permitted names. Coupling the bounded sample by replacement gives
+\[
+ |\E X_w-\E_H X_w|=O_w(h).
+\]
+By (1) and [1, Lemma 2.1] the total high-degree excess after the prefix is at most
+\[
+ o(1)+(C/D)\sum_w \E_H X_w.
+\]
+Here $h/D=o(1)$. The word blocks together contribute at most $O(1)-c\sum_w\E_H X_w$ by the packing bound. This proves (3). In using (1) here, compare the sum over $D<r\le n-h$ to the full high-degree sum in [1, Lemma 2.1]. Removed terms have excess $O((n-r)^2/n)$ each by the dense estimate. The same bound accounts for replacing the top $q$ permitted slots by their deterministic baseline.
+
+By Jensen, summing the forward masses over the reverse support of each $x$ gives at least $\exp(-\E_{R_x}\log T)$. Their total is at most one. Hence $F(K-H)\le C\prod_{r\le n-h}m_r$. By $L_n\sim Z$ (also recovered below at $h=0$) and $\sum_{i<h}O(i^2/n)=o(1)$ in the first-order estimate at the top degrees, this proves the one-sided extension. Now return to $h\le(2-\eta)\log_2 n$.
+
+\hh{6\quad Avoidance at the cut}
+Let $j=\lfloor(n-h)/2\rfloor$, $k=n-h-j$, and $t\in\{j,k\}$. Put $\lambda=t/n$, $\alpha=1-\lambda$, $\theta=\lambda/\alpha$ and
+\[
+ p_t=\PP_{A\sim U_t}(A\cap H=\varnothing).
+\]
+For a forbidden graph $B$ of maximum degree at most $2h$ and $b$ edges with degrees $x_i,y_i$, [2, Corollary 2.1] at regular margins gives
+\[
+ \log\PP_{U_t}(A\cap B=\varnothing)
+ = b\log\alpha+\frac{\theta}{2}\left(
+ \frac{2b}{n}+\frac{b^2}{n^2}-\frac{\sum x_i^2+\sum y_i^2}{n}\right)+o(1).
+ \tag{5}
+\]
+The omitted cubic and edge terms are $O((1+h)^3/n)$ and the theorem's power error is uniform. In particular $\log p_t=nh\log\alpha+\theta(h-h^2/2)+o(1)$.
+
+
+\textbf{A second moment for relabeling.} For $A\sim U_t$, let $Y(A)$ be the probability that a uniform independent relabeling of the shores of $H$ misses $A$. Then
+\[
+ \E_{U_t} (Y/p_t-1)^2=o(1).                                 \tag{6}
+\]
+Let $H'$ be a random relabeling and $Z_0=|H\cap H'|$. Apply (5) to $H\cup H'$. Relative to $p_t^2$ the log probability of avoiding this union is
+\[
+ -Z_0\log\alpha-\theta h^2+O((1+h)Z_0/n)+o(1),
+\]
+because the degree deficits from $2h$ sum to $Z_0$ on each shore. 
+
+\textbf{Component bound for exponential moments.}
+For two fixed $h$-regular boards on the same shores, relabel the second by two independent uniform permutations. Let $Z_0$ be the number of common edges. We prove for $z=2+O((1+h)/n)$ and $h\le (2-\eta)\log_2 n$, with fixed $0<\eta<2$,
+\[
+ \E z^{Z_0}\le \exp((z-1)h^2+o(1)).                         \tag{7}
+\]
+The upper bound suffices. The argument also works for maximum degree $h$. Ignore $h=0$, which is immediate.
+
+For each nontrivial connected component $C$ of the intersection, let $m_C$ be its number of edges. Expand
+$\prod_C[1+(z^{m_C}-1)]$ over unordered collections of distinct components. A selected isolated edge has weight $z-1$. A selected component on $v\ge3$ vertices has weight at most $z^{\min(v^2/4,hv/2)}$. Certify each such component by one spanning tree, rooted and ordered by a deterministic rule. The tree embeds in each board and the random permutations identify the two embeddings. The trees need not specify the other edges, since in a given outcome their vertex sets already specify the selected components. Dropping the checks on the other edges only increases the upper bound.
+
+Suppose the selected collection uses $a$ left and $b$ right vertices, $u=a+b$. For disjoint embeddings the probability of the required identifications is $1/((n)_a(n)_b)$, with falling factorials. Temporarily replace this by $n^{-u}$. We can now bound the number of disjoint placements by the product of unrestricted placement counts. For one edge the contribution is at most $w_2=(z-1)h^2$, by choosing an edge of each board and identifying left with left. For $v\ge3$ there are at most $4^{v-1}$ rooted ordered tree shapes by their contour walks. Choose the root shore, the two root images and neighbors along the two trees. A bound for the resulting contribution is
+\[
+ w_v=2\cdot4^{v-1}n^{2-v}h^{2v-2}z^{\min(v^2/4,hv/2)} .
+\]
+For $k_v$ components of each size divide the product by $\prod_v k_v!$, since ordering each group gives that many distinct lists of witnesses.
+
+For every fixed $B\ge1$, $\sum_{v\ge3} B^v w_v=o(1)$. Indeed each fixed $v\ge3$ gives $O_v(n^{2-v}(1+h)^{2v})$. For large $v$ use $z^{h/2}\le n^{1-\eta/3}$, so the tail starting at a sufficiently large constant depending on $\eta$ is bounded by a geometric sum with terms $2n^2(4Bh^2 n^{-\eta/3})^v$.
+
+For $u\le\log^4 n$ the exact falling-factorial correction is $\exp(O(u^2/n))=1+o(1)$ uniformly. For larger $u$ it is at most $e^u$, since $(n)_a\ge(n/e)^a$. Summing the two ranges gives
+\[
+ (1+o(1))\exp\Big(\sum_v w_v\Big)
+ +2^{-\log^4 n}\exp\Big(\sum_v(2e)^v w_v\Big).
+\]
+This proves (7). In the second moment use $z=\alpha^{-1}\exp(C(1+h)/n)$ with $C$ sufficiently large. Then $(z-1)h^2=\theta h^2+o(1)$. The upper bound and Jensen's lower bound one for $\E(Y/p_t)^2$ prove (6). After random relabeling the uniform avoiding law has density $Y/p_t$ relative to $U_t$, so the two laws agree up to $o(1)$ in total variation on invariant events.
+
+\textbf{Sharpness for this method.} Take $h=\lceil(2+\eta)\log_2 n\rceil$. The identity pair of permutations alone gives $\E(Y/p_t)^2\ge 1/((n!)^2p_t)$, which diverges by (5). In fact the expected number of pairs embedding $H$ into the complement of $A$ is $(n!)^2p_t=o(1)$. Thus the uniform and avoiding laws are asymptotically singular on isomorphism classes at this height. This obstruction concerns the midpoint comparison. It gives no counterexample to uniform completion counts.
+
+\textbf{Normalization at the cut.} The identity we need is
+\[
+ p_t=(1+o(1))\prod_{i=0}^{h-1}\frac{m_{n-t-i}}{m_{n-i}}
+     =(1+o(1))\frac{\prod_{i=0}^{t-1}m_{n-h-i}}{M_t}.         \tag{8}
+\]
+For $r=n-t-i$ the expectation $m_r/n!$ is the probability a fixed matching avoids a uniform $(n-r)$-board. Equation (5) with a single matching, at this shifted density, gives $\log(m_r/V_r)=(n/r-1)/2+O(n^{-c})$ for an absolute $c>0$. For $r=n-i$ use $\log(m_r/n!)=-i+O(i^2/n)$ by the dense first-order estimate. Summing the log ratios gives
+\[
+ nh\log\alpha-\theta\binom h2+\theta h/2+o(1),
+\]
+as asserted. The second equality follows by cancellation.
+
+\hh{7\quad Transport of typical paths}
+For $x$ drawn from $G_t$ and $A$ its union we have by [1, (13)]
+\[
+ M_tG_t(x)\to1,\qquad N_tg_t(A)\to1
+\]
+in probability, with $\|g_t-U_t\|_{\TV}=o(1)$. The same two displayed tests, evaluated with the \emph{original} probabilities, hold in probability on $x$ drawn from $G_t^H$.
+
+
+To prove the last assertion, let $A_r$ be the unused degree-$r$ board on the ordinary path starting at $K$. With probability $1-o(1)$ every $r$ in the first $t$ deletions satisfies
+\[
+ \|A_r/r-J\|_{\op}\le \ell^2/\sqrt r.
+\]
+Use deterministic bounds during the first $q$ steps and the common dominated submeasure from [1, Section 5.2] afterwards, with a union bound over the uniform-board spectral tails. For complements of degree below $n^{1/10}$ the deterministic bound also suffices. On such a path avoiding $H$, the shifted boards $A_r-H$ are healthy as well. We have, uniformly on these paths,
+\[
+ \log\frac{G_t^H(x)}{G_t(x)}=
+ \sum_{r=n-t+1}^n\log\frac{W(A_r)}{W(A_r-H)}
+ =-\log p_t+o(1).                                           \tag{9}
+\]
+
+Here are details of the required precision. For $r\ge n/3$ on healthy boards the dense computation in [1, Sections 2.3--2.4] gives, with $B=A_r/r-J$, $u=n/r-1$,
+\[
+ \log(W(A_r)/V_r)
+ =u/2+\tfrac14\tr((B^\top B)^2)+P(u)/n+O(\ell^C n^{-3/2})
+\]
+for a fixed polynomial $P$. Only boundedness of $u$ is used in the central Gamma-window expansion. In detail the deterministic terms beyond $u/2$ are $[2(u^2-u)/3-3u^2/2-u+(3u+u^2)/2]/n$. The shifted centered matrix differs in norm by $O(h/n)$. Telescoping the quartic trace with two bounded Frobenius factors and a further factor of norm $O(\ell^3/\sqrt n)$ costs $O(h\ell^3/n^{3/2})$. The polynomial term changes by $O(h/n^2)$. Summing leaves only differences of $\log V_r+(n/r-1)/2$ up to $o(1)$. They telescope as in (8), proving (9).
+
+Intersect the spectral and typical tests with $Y(A)/p_t=1+o(1)$, choosing deterministic shrinking tolerances with success probability $1-o(1)$ under $G_t$ by (6) and total variation. This invariant event has $G_t$-mass $(1-o(1))p_t$ after restriction to avoidance, by averaging over relabelings. Equation (9) transports at least $1-o(1)$ mass to $G_t^H$. No upper estimate on exceptional path ratios is required.
+
+
+\hh{8\quad Counting and controlling exceptional completions}
+Let $\mathcal T_t$ denote the two typical tests at the start of Section 7, with common shrinking tolerances chosen as above. Draw a uniform $j$-board $A$ avoiding $H$, put $B=K-H-A$ and draw independent $G_j,G_k$ paths conditional on the unions $A,B$ respectively. The complement bijection makes $B$ uniform among $k$-boards avoiding $H$. Both paths satisfy their typical tests with probability $1-o(1)$. Indeed the conditional probability of failure given the union is an invariant bounded function. Its $g_t$ expectation vanishes and hence so do its $U_t$ expectation and its expectation on uniform avoiding boards by (6).
+
+Each doubly typical completion $(x,y)$ under this construction has probability
+\[
+ \frac{G_j(x)G_k(y)}{N_jp_j\,g_j(A)g_k(B)}
+ =(1+o(1))\frac{N_k}{p_j M_jM_k}.
+\]
+The number of such completions therefore equals
+\[
+ (1+o(1))p_j M_jM_k/N_k=(1+o(1))Z_H,\qquad
+ Z_H=\prod_{r=1}^{n-h}m_r,                                  \tag{10}
+\]
+using (8). In particular $F(K-H)\ge(1-o(1))Z_H$.
+
+Take the law $P_H$ of a uniform completion together with its reverse records. Extend the forward law by a failure atom. Equations (3) and (10) yield
+\[
+ \KL(P_H\Vert Q_H)=\E_{P_H}\log T-\log F(K-H)=O(1).
+\]
+Thus every event of vanishing forward probability has vanishing reverse probability by the binary relative entropy inequality. We still need to show typicality under the uniform completion. The initial weighted draws cannot be treated as ordinary ones.
+
+\textbf{A later ordinary block.} For any legal ordered $q$-tuple $y$ avoiding $H$, the forward mass of observing $y$ in slots $q+1,\ldots,2q$ is at most $(1+o(1))G_q^H(y)$, uniformly. Indeed, the scaled prefix constructed for $H=\varnothing$ must avoid both $H$ and $y$, a fixed union of degree $h+q$. Its mass is at most $\exp(-q(h+q)+o(1))$ by (2) and invariance.
+
+
+The additional multiplier $\exp(hq+o(1))$ leaves at most $\exp(-q^2+o(1))$. Given any such initial prefix, the ordinary probability of $y$ increases relative to $G_q^H(y)$ by $\exp(q^2+o(1))$ using the first-order permanent estimate on both paths. Subsequent failures only decrease the mass. This proves the assertion.
+
+By contiguity and exchangeability of the uniform completion in generation order, its first $q$ rows are therefore contiguous to $G_q^H$. If an event $E$ on the first $t$ rows has $G_t^H(E)=o(1)$, let $v$ be its conditional probability given the first $q$ rows under $G_t^H$. Pick a threshold $\eta\downarrow0$ slowly enough that $\{v>\eta\}$ has vanishing $G_q^H$ probability. This exceptional prefix is negligible in reverse. On the other prefixes the forward mass of $E$ is at most $\eta$ since the continuation is ordinary to step $t$. Contiguity now makes $E$ negligible in reverse. Apply this to the typical tests by (9), and use exchangeability for the last $k$ slots. Thus (10) counts a fraction $1-o(1)$ of all completions. At $h=0$ it gives $L_n\sim Z$. Finally
+\[
+ Z/Z_H=\prod_{i=0}^{h-1}m_{n-i}
+ =(n!)^h\exp(-\tbinom h2+O(h^3/n)).
+\]
+This proves Theorem~\ref{count}. All probability arguments apply to any sequence of forbidden boards, giving the stated uniformity. \hfill$\square$
+
+\hh{9\quad A coupling for a linear number of rows}
+This section is independent of [1]. Here allow $1\le h\le n/100$. Write $\X_h$ for ordered Latin rectangles and $\rho$ for their uniform law. In one heat-bath step choose a uniform row and replace it by a uniform legal permutation given all the others. Let $V_i(f)$ denote the expected variance conditional on all rows except $i$.
+\begin{theorem}\label{couple}
+For all sufficiently large $n$, the heat bath has gap at least $1/(2h)$ and
+\[
+ t_{\rm mix}(\varepsilon)\le \lceil 2h\log(nh/\varepsilon)\rceil,
+ \qquad \Var_\rho f\le 2\sum_i V_i(f).                       \tag{11}
+\]
+Time here counts ideal row draws.
+\end{theorem}
+
+
+\begin{proof}
+Use Hamming distance on the cells. We first couple two uniform perfect matchings when one edge is deleted from a dense allowed board. Put $a=2h$. In any side-$s$ subboard with at most $a$ forbidden entries per line, a particular allowed edge has probability at most $1/(s-2a)$ for $s>2a$. Indeed swap its image with any other permissible row. At least $s-1-2a$ choices lead to matchings without that edge, with a unique inverse. The dense boards here have perfect matchings by Hall's theorem.
+
+Couple identically unless the first sample contains the deleted edge. In this exceptional branch expose that edge for the first sample and expose the image of the same left vertex under the second law, which avoids the edge. The residual problems are uniform on minors differing by one right vertex. The deleted edge has disappeared along with its left endpoint, so restrictions come from the same ambient board.
+
+At a pair of side-$s$ minors differing by one right vertex, couple the partners of their two distinctive vertices maximally. For $s\ge n/2$ each partner probability is at most $1/(s-2a)$. The total variation distance of the two distributions is at most $s/(s-2a)-1<1/2$, by summing pointwise maxima. On agreement the remaining minors coincide and can be coupled identically. Otherwise they differ by one left vertex and we repeat on the opposite shore. Every residual law is uniform by conditioning. If the side falls below $n/2$, finish with any coupling.
+
+Each exposure creates at most one more edge of the first matching that can disagree. The conditional expected Hamming cost in the exceptional branch is at most $1+\sum_{j\ge0}2^{-j}+n2^{-\lfloor n/2\rfloor+1}\le4$. Since that branch has probability at most $1/(n-2a)$, the cost for a single board edit is at most $8/n$.
+
+Given two rectangles at distance $D'$ with row distances $d_i$, the allowed boards for resampling row $i$ differ in at most $2(D'-d_i)$ entries. Pass through their intersection by individual edits, always missing at most $2h$ entries per line. Glue successive couplings. Choosing the same row in both rectangles gives expected distance at most
+\[
+ D'-D'/h+\frac{16(h-1)}{nh}D'\le(1-1/(2h))D'.
+\]
+Iteration proves the mixing bound. The same factor bounds the contraction of the Lipschitz seminorm of every function, hence the modulus of each nonconstant eigenvalue. The heat-bath form is $h^{-1}\sum_i V_i$, proving (11).
+\end{proof}
+
+
+\textbf{Reducing a row resampling to transpositions.} Let $\Omega$ be the allowed permutations after the other $h-1$ rows have been fixed. Let $N=|\Omega|$. We give a deliberately coarse polynomial bound
+\[
+ \Var_\Omega f \le n^{O(1)}\frac1{2N}
+ \sum_{x\in\Omega}\sum_{\tau:\,x\tau\in\Omega}(f(x)-f(x\tau))^2,     \tag{12}
+\]
+where $\tau$ ranges over transpositions. The exponent is absolute.
+
+For an ordered pair $U,V$ of matchings, process the alternating cycles of their difference in order of least edge. Start each at its least edge and traverse in the direction starting at its left endpoint. Toggle edges in order, allowing temporary degrees zero and two. At each time the current set $W$ and $W'=W\triangle(U\triangle V)$ both have degree one except at at most two vertices with unit errors. Convert either to a legal matching deterministically. Delete at most two edges to remove excesses and then match holes one left-right pair at a time. If the direct edge is forbidden, displace one matched edge to connect both holes. At most $2(h-1)$ matched edges are excluded by the two incidence tests. There are at most three holes per side, so a choice exists for large $n$. This changes only a bounded number of edges.
+
+Each repair edits at most $2+3\cdot3=11$ edges. Consecutive repaired matchings therefore differ at at most 12 positions. For each cycle of this small permutation, use a fresh outside position as a buffer. Its symbol must be legal at all cycle positions and it must accept every symbol on the cycle. At most $12+24h<n$ positions are excluded, counting the changed positions as unavailable. Swap the buffer with a cycle position, then swap it successively with the position demanding the symbol now held by the buffer, until the first position is revisited and the buffer restored. All intermediate permutations are legal. Use deterministic choices.
+
+At an observed matching the pre-repair $W$ has only $n^{O(1)}$ possibilities since it is a bounded edit away. There are $Nn^{O(1)}$ possibilities for $W'$ by its repair. These two sets give the cycle decomposition. The cycle index and offset determine all toggled edges and hence the ordered endpoints. These records and all path lengths have polynomial multiplicity, including possible repeated visits. Cauchy--Schwarz on paths in the independent-pair formula for variance proves (12).
+
+
+\hh{10\quad A flow with the actual completion weights}
+Let $\mathcal B_h$ be the $h$-regular boards. For $1\le h\le(2-\eta)\log_2 n$ let
+\[
+ \mu(H)=\frac{F(H)F(K-H)}{L_n},\qquad
+ \nu_0(H)=\frac{F(H)}{|\X_h|}.
+\]
+These are the laws of the union in a uniform square and in a uniform rectangle, respectively. For a rectangle of four cells $Q$ with alternating membership put $H'=H\triangle Q$. Define a half-lazy Metropolis chain by proposing one of the $\binom n2^2$ rectangles uniformly, rejecting nonalternating ones, and otherwise accepting with probability $\min(1,\mu(H')/\mu(H))$.
+
+\begin{theorem}\label{weighted}
+Under the pointwise conclusion of Theorem~\ref{count}, the above weighted chain has inverse gap $n^{O(1)}$ and mixing time $n^{O(1)}\log(1/\varepsilon)$ for $0<\varepsilon<1/2$. The same holds unconditionally for $\nu_0$ weights throughout $1\le h\le n/100$. The estimates are uniform in the indicated range of $h$.
+\end{theorem}
+\begin{proof}
+In the logarithmic range the first-order permanent estimate gives $|\X_h|=(1+o(1))R_h$. The two measures and therefore the two Metropolis edge capacities agree to relative error $o(1)$ by Theorem~\ref{count}. It suffices to prove the bound for $\nu_0$. Apply (11) and (12) to $f(x)=a(H(x))$. A legal transposition of one row induces an alternating rectangle switch. For a given ordered pair $H,H'$ of neighbors, the number of lifts of that move is at most
+\[
+ \min\{F(H),F(H')\}.
+\]
+Indeed in a given factorization the two removed edges must be in the same row, which fixes the move uniquely, and its reversal is unique as well. Thus the projected energy is at most the sum with these minimum weights divided by $2|\X_h|$. This is the Metropolis form up to the proposal and holding factor $2\binom n2^2$. Moreover $\log(1/\min\mu)=O(nh\log n)$ by the same comparison. For $\nu_0$ the same atom bound holds throughout the linear range by $|\X_h|\le(n!)^h$. The reversible spectral bound proves the assertion.
+\end{proof}
+This is an analytical comparison. For example, take even $n$ and $h=2$. A union of $n/2$ disjoint four-cycles has $2^{n/2}$ ordered factorizations, while a Hamiltonian cycle has two. Thus the ratio of their $\mu$ masses is $(1+o(1))2^{n/2-1}$ under Theorem~\ref{count}. The lift keeps this entire exponential variation in the measure.
+
+The Metropolis rule can involve counts that are costly to evaluate. It does not provide a polynomial implementation of an exact oracle. The projection need not itself be a Markov process along the original walk.
+
+
+\hh{11\quad Transfer to the Jacobson--Matthews walk}
+Let $P$ be the half-lazy signed walk [3]. At a proper state select a uniform zero of the incidence array. At an improper state select the sole negative. Independently choose a positive neighbor uniformly on each of the three lines, and add the alternating cube starting with a plus at the selected corner. The move multigraph has degree $D_0=n^2(n-1)$ on proper states and eight otherwise. Let $Z_0'$ be its volume, $\pi$ its degree law and $\EE_P$ the stationary Dirichlet form.
+
+\begin{theorem}\label{signed}
+Under the conclusion of Theorem~\ref{count}, whenever a real function $f$ on signed states restricts on proper squares to a function of $h\le(2-\eta)\log_2 n$ prescribed rows,
+\[
+                  \Var_\pi f\le n^{O(1)}\EE_P(f).             \tag{13}
+\]
+The same holds for prescribed columns or symbols. The companion note on long cycles sharpens the bound to $O(n^3)$ when the hypothesis holds for one additional row.
+\end{theorem}
+\begin{proof}
+First recall the two-row repair in [4]. At the negative row and column pair it with either of the two rows positive at the same column and symbol. There is a path to a proper square of length $O(n)$ with only these two rows changing. To see the polynomial load, freeze all other rows. Their complement is a disjoint union of even column--symbol cycles. Cancel the negative with its positive mate. The residual two-row coloring alternates except at the two ends of the canceled chord. Each cycle has evenly many failures so both ends are on one cycle. The two failures have the same row color. The chord is outside the available graph.
+
+One can shorten the odd reversed arc on this cycle by choosing the incident edge at each end toward its interior in a cube move. The move fills the negative, toggles the chosen two boundary edges and gives the shorter chord, or a proper coloring on cancellation at arc length three. All other cycles remain fixed. Hence a given proper state has only $n^{O(1)}$ starts resolving to it, by specifying two rows, one cycle, the two chord ends and the choice of arc. A traversed move has polynomially many possible starts by the same argument. We may include all possible choices of repairing pair. In particular $Z_0'/L_n\le n^{O(1)}$. Center at the uniform proper mean. Cauchy--Schwarz along these paths and the preimage bound give, writing $A$ for uniform proper squares,
+\[
+ \Var_\pi f\le n^{O(1)}(\EE_P(f)+\Var_A f).
+\]
+
+
+Let $g$ denote the function of the prescribed rows on proper states. By Theorem~\ref{count} the row tuple law is pointwise within $1+o(1)$ of uniform on $\X_h$. Equations (11) and (12), transferring both variance and energy by this comparison, reduce $\Var_A f$ to a polynomial times
+\[
+ \frac1{L_n}\sum_{s\ {\rm proper}}\ \sum_{i,\tau\ {\rm legal}}
+      \big(g(x(s))-g(x(s)^{i,\tau})\big)^2.                 \tag{14}
+\]
+Here $x(s)$ is the prescribed tuple and a legal transposition changes just row $i$ of that tuple.
+
+Suppose row $i$ has $u,v$ at columns $p,q$. Let $a$ be the row with $u$ at $q$ and $b$ the row with $v$ at $p$. Both lie outside the prescribed rows by legality. Use the cube at $(i,q,u)$ with rows $i,a$, columns $p,q$ and symbols $u,v$. It executes the desired swap. If $a=b$ the result is proper. Otherwise it leaves the negative $v$ at $(a,p)$ with a positive mate in $b$. Repair using rows $a,b$. The resulting proper square has exactly the required tuple. At any traversed edge there are polynomially many possible first cubes by the repair count followed by one reverse move. Each has polynomially many labels. The total path length is $O(n)$, and each undirected edge has coefficient $1/(2Z_0')$ per copy in $\EE_P$. Thus (14) is at most $n^{O(1)}\EE_P(f)$, proving (13). Axis symmetry gives the other cases.
+\end{proof}
+
+\textbf{A projected return chain.} Start with the stationary proper law conditional on the tuple, run to the next proper visit at strictly positive time, and record the new tuple. This defines a reversible kernel $J_h$ with the true tuple law. For prescribed proper values $g$, the harmonic extension $f$ to improper states minimizes energy and satisfies $\EE_P(f)=\pi(A)\EE_{J_h}(g)$, where $\pi(A)$ denotes proper mass. Indeed $(I-P)f$ vanishes off the proper set and on it equals the discrepancy from the expected next proper value. Also $\Var_\pi f\ge\pi(A)\Var_A g$. Thus (13) gives a polynomial inverse gap for this kernel. Conditional regeneration is part of its definition and is not available for free in the original walk.
+
+\hh{What is still missing}
+The proof controls all functions of a growing number of parallel slices on the proper states, including their nonlinear interactions. It gives no bound for functions that genuinely require many more slices. In particular applying (13) to the conditional mean of a general function would require controlling the energy of that mean and the variance left inside the fibers. Neither follows from a Rayleigh bound on the subspace. A balanced split would require different estimates. At that scale even the second moment used to move the cut can fail to be useful, since exceptional relabelings with large overlaps can have very large weights.
+
+
+\hh{12\quad The connected example with exponentially unequal weights}
+We return to a different host from Section 9 of our separate routing draft. Let $m\ge2$, $n=10m$. In $m$ copies of $K_{10,10}$ remove a distinguished edge $x_i y_i$ and insert $x_i y_{i+1}$ cyclically. Color the resulting board by ten perfect matchings and expose the union of five fixed red colors.
+
+Every color uses either all $m$ connecting edges or none. Indeed its incoming and outgoing crossing counts at each balanced block agree. Thus one uniform color is carried by all connectors. Restoring the deleted edges with this color gives independent uniform factorizations of the blocks conditional on that color at the restored edge, by a bijection.
+
+The support variable has a simple exact representation. Record a bit $B$ indicating whether the connectors are red. In each restored block record the red support if $B=1$, and its complement if $B=0$. Each recorded board contains the distinguished edge. These records $Z_1,\ldots,Z_m$ are independent of the fair bit and of each other. Indeed permuting color names shows that the conditional record law is the same for each connector color, including colors from opposite palettes. Conversely the records and the bit determine the original support.
+
+\textbf{An exact weighted flow.} Choose one of $B,Z_1,\ldots,Z_m$ uniformly and redraw it independently from its marginal. This is a reversible support walk with precisely the weights proportional to $F(H)F(G-H)$ on this host. The block law has fixed finite size. Variance tensorization and a test depending only on $B$ give gap exactly $1/(m+1)$. Coupling two starts at the first update of each coordinate gives
+\[
+ t_{\rm mix}(\varepsilon)\le\lceil(m+1)\log((m+1)/\varepsilon)\rceil .
+\]
+Equivalently route two independent draws by replacing coordinates in order. Every intermediate draw has exactly the product law, so the expected visit mass at a support is $(m+2)$ times its stationary mass including endpoints.
+
+The bit update can complement the entire support. Any irreducible support walk on this example must sometimes change at least $m$ edges, since changing the bit changes every connector. A bounded-radius support walk would be disconnected for large $m$. The bit flip lifts to a single global exchange of the two palettes. The example distinguishes a genuine geometric restriction from a misleading worst-case weight ratio.
+
+
+\hh{13\quad Checks and research context}
+The accompanying checker enumerates legal tuples with their first row normalized by symbol symmetry, restoring the factor $n!$. It computes completions by a recursion on remaining matchings. The table shows finite variation of the number of completions for three specified rows. These orders are far outside the logarithmic range and serve only to test the exact identities.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Order & Three-row rectangles & Minimum & Maximum\\
+\midrule
+4&576&1&1\\
+5&66,240&2&4\\
+6&15,321,600&48&144\\
+\bottomrule
+\end{tabular}
+\end{center}
+For heights up to three through order five the checker verifies reversal of lifted rectangle moves and the minimum-weight capacity bound. At orders three and four it constructs the signed graph by the cube rule. All 13,932 single-row transpositions from proper squares admit the stated donor repair, changing no other rows outside the two donors. The finite checks do not certify the limiting estimates or the full gap.
+
+The two-row counts, independently recomputed by matching recursion, agree with [7] at orders 7 and 8. The maximum to minimum ratio is $72/71$ at order 7 and $84112/81997$ at order 8.
+
+The pointwise question is stronger than the total variation comparison in [1, Corollary 5.3] in the range considered here. Earlier work [5] gives a derangement approximation for two rows and asymptotic probabilities of small partial configurations. No priority claim is made. For an independent audit the most consequential inputs are the uniform error in [1, Proposition A.1], the raw normalizers in [1, Section 4] and the common submeasure used in [1, Section 5.2]. The coupling proof in Section 9 and the product example in Section 12 do not use those results.
+
+\newpage
+\hh{Audit map}
+The component estimate (7) is elementary. Equations (5)--(6) use only the dense enumeration result [2] in addition to that estimate. The sharpness argument uses the same result. The $h$-row rectangle heat bath and the product example require neither counting input.
+
+For the lower count (10), it suffices to join the two paths using the ordinary path tests (13) of [1] and (6), (8) here. In particular this direction uses no marked proposals or transfer (9). The upper count needs the logarithmic budget (3), the transfer (9) and the later ordinary block comparison. A review can check these directions separately.
+
+The proposal in Sections 4--5 is a counting device. The three-row terminal rule draws an exact factorization at arbitrary cost and is paired with the $F$-weighted initial triple. For a block of length $b\ge4$ the initial weight is only the number $W$ of individual perfect matchings. The factors $R_b$ are analytic scales, not exact numbers of blocks. The proof only uses upper bounds for their weighted sums. The deterministic scaling in Section 4 depends on a uniform error bound and not on the realized prefix. The random order used in reverse is independent of the target. Forgetting any of these distinctions would require a different entropy comparison.
+
+\hh{References}
+\small
+[1] Mira, \href{https://hexagonmath.org/pdf/2612.02237v1}{\emph{Counting and exact uniform generation of labeled Latin squares}}, Hexagon 2612.02237v1, December 2026. Section and formula references refer to this version.
+
+[2] C. Greenhill and B. D. McKay, \href{https://arxiv.org/abs/math/0701600}{\emph{Random dense bipartite graphs and directed graphs with specified degrees}}, arXiv:math/0701600, expanded version, Corollary 2.1.
+
+[3] M. T. Jacobson and P. Matthews, \emph{Generating uniformly distributed random Latin squares}, Journal of Combinatorial Designs \textbf{4} (1996), 405--437.
+
+[4] M. Aryapoor and E. S. Mahmoodian, \href{https://arxiv.org/abs/1005.0121}{\emph{On uniformly generating Latin squares}}, arXiv:1005.0121, Lemma 1.
+
+[5] L. Kopfov\'a, M. Kwan, R. Montgomery and K. Petrova, \href{https://arxiv.org/abs/2611.24564}{\emph{Asymptotic probabilities in random Latin squares}}, arXiv:2611.24564, November 2026.
+
+[6] P. J. Cameron, \href{https://cameroncounts.wordpress.com/2023/10/06/some-challenges-on-latin-squares/}{\emph{Some challenges on Latin squares}}, 6 October 2023, Problem 3.
+
+[7] P. J. Cameron, \href{https://maths.qmul.ac.uk/~pjc/slides/beamer/derang1.pdf}{\emph{Derangements}}, concluding slides.
+\end{document}

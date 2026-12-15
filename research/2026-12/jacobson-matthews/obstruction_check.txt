@@ -1,0 +1,4 @@
+degree 4 F(Kkk) 2 F(untwisted) 4 F(twisted) 2 fiber ratio 4
+degree 6 F(Kkk) 12 F(untwisted) 144 F(twisted) 48 fiber ratio 9
+degree 8 F(Kkk) 576 F(untwisted) 331776 F(twisted) 82944 fiber ratio 16
+degree 10 F(Kkk) 161280 F(untwisted) 26011238400 F(twisted) 5202247680 fiber ratio 25

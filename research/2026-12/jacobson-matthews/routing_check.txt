@@ -1,0 +1,5 @@
+n=4, k=2, 180 endpoint pairs {'pairings': 1250, 'orders': 289042, 'prefixes': 4400704}
+n 2 a 1 Z 2 log Z - block entropy 0.0
+n 3 a 1 Z 6 log Z - block entropy -0.0
+n 4 a 1 Z 24 log Z - block entropy 0.0
+n 4 a 2 Z 576 log Z - block entropy 0.0

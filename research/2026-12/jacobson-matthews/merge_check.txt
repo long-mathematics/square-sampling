@@ -1,0 +1,6 @@
+n labeled terminal direct preflip max_terminal_mass
+3 12 12 0 0 1
+4 576 288 576 576 2
+5 161280 103680 172800 172800 5/3
+seeded terminal inverse checks, n = 6 to 30
+inverse arcs 12144

@@ -1,0 +1,184 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{sea}{HTML}{096660}\definecolor{ink}{HTML}{173151}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Diagonal restrictions of the signed walk}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} COMBINATORICS \enspace / \enspace PROBABILITY}
+\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace 15 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Diagonal restrictions of the signed walk}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hh}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\smallskip\noindent}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\X}{\mathcal X}
+\raggedbottom\setlength{\emergencystretch}{2em}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\aaA}{\mathcal A}
+\newcommand{\bbB}{\mathcal B}
+\newcommand{\ccC}{\mathcal C}
+\newcommand{\ddD}{\mathcal D}
+\newcommand{\U}{\mathsf U}
+\newcommand{\abs}[1]{\left|#1\right|}
+{\raggedright\color{ink}\sffamily\bfseries\LARGE Diagonal observations and a pinned walk for the Jacobson--Matthews problem\par}
+\medskip
+\noindent\textbf{Research draft for audit.} We use two uniform estimates for arbitrary Latin squares from the companion paper [1]. The first controls the information retained by a partial diagonal. The second allows a reduction to a walk with a fixed partial transversal on the diagonal. The proof leaves a global spectral gap to be bounded.
+
+\hh{1\quad The two conclusions}
+Let $P$ be the half-lazy Jacobson--Matthews walk [2] on signed incidence cubes of order $n$, with stationary law $\pi$. Let $A$ be the proper states with uniform law $\rho$. Write $D_k$ for the first $k$ diagonal entries in a proper square. For functions on all states set
+\[
+ \EE_P(f)=\langle f,(I-P)f\rangle_\pi,\quad
+ V_k(f)=\E_\rho\Var_\rho(f|_A\mid D_k).
+\]
+The symbols in $D_k$ may repeat. The first result applies to every real function on signed states.
+
+\begin{theorem}\label{cond}
+For each fixed $0<\delta<1$ and $k\le(1-\delta)n$,
+\[
+ \boxed{\Var_\pi f\le C_\delta\big(n^3\EE_P(f)+V_k(f)\big).}
+\]
+In particular the inverse Rayleigh quotient is $O_\delta(n^3)$ for every function of these entries on proper squares, with completely arbitrary values on improper squares. The same holds on any prescribed set of $k$ cells with distinct row and column indices.
+\end{theorem}
+
+For the second result let $1\le k\le n/12$. Require the $k$ entries $(i,i,i)$ of the signed cube to be positive. Let $J_k$ be the walk of Section 4 on this slice modulo permutations of the unused labels on each axis. Its steps are cube updates retaining the marks, or a change in one mark followed by relabeling. Write $t(K)=1/\gap(K)$ for a reversible kernel $K$, with value one for a singleton.
+\begin{theorem}\label{pin}
+For all sufficiently large $n$, with absolute constants uniformly in $k$,
+\[
+ t(P)\le C(n^3+t(J_k)),\qquad t(J_k)\le C(k+t(P)).
+\]
+\end{theorem}
+Thus either inverse gap is polynomial exactly when the other is. The two conclusions use distinct conditioning events. Requiring prescribed distinct symbols is much rarer than observing a typical diagonal word.
+
+\newpage
+\hh{2\quad Controlling the cost of relabeling}
+Each axis-parallel line sums to one. A proper cube has entries zero and one. An improper cube has exactly one negative entry $-1$ with all other entries zero or one. A nonholding step selects the negative if present or a uniform zero otherwise. Choose a uniform positive neighbor independently on each line through the selected corner. Add the alternating cube with plus at the selected corner. Degrees counting choices are $D=n^2(n-1)$ on $A$ and eight elsewhere. Moves reverse with multiplicity, so $\pi(x)=\deg(x)/Z$ for total degree $Z$, and each undirected move contributes its squared difference divided by $2Z$.
+
+Let $U$ be averaging over row, column and symbol permutations. We use
+\[
+ \|(I-U)f\|_\pi^2\le C n^3\EE_P(f),\qquad
+ \Var_\pi f\le Cn^2\EE_P(f)+C n D(L/Z)\Var_\rho(f|_A),       \tag{1}
+\]
+where $L=|A|$. Here $nDL/Z=O(1)$. We give details to specify the constants in powers of $n$.
+
+\textbf{Channels.} Freeze all rows outside a pair. The remaining column--symbol graph is two-regular. Choose one cycle of length $2d$ and orientations on all other cycles. Its two alternating orientations give the proper endpoints of a channel. In an improper state pair the negative row with either row carrying a positive at its negative column and symbol. Cancel the two opposite entries there. In the available graph the two row colors alternate except at the ends of the canceled chord. These failures have the same color and lie on one cycle by parity. Relative to one endpoint the coloring reverses an arc of length $2j+1$ with $1\le j\le d-2$. Conversely each such arc gives an improper state, the canceled chord carrying the negative in the failure color. There are $2d$ choices of arc start at each level. In particular every improper state has a proper resolution differing in only two rows.
+
+A move in the pair shrinks, extends or shifts the arc by choosing independently the incident edges at its two ends. At the boundaries the chord cancels, giving a proper endpoint. Moves split by their changed row pair and cycle. Between consecutive levels there are $2d$ edges, matchings in the interior and stars at the extremes. For $d=2$ there are four parallel moves. This gives $2d$ edge-disjoint paths of length $d-1$ joining the endpoints and covering the interior. By Cauchy--Schwarz, if $R$ sums squared changes over proper starts and all single-cycle row flips, then
+\[
+ \EE_P(f)\ge \frac1{2Z}\sum_{\rm channels}\frac{2d}{d-1}\Delta^2
+ \ge R/(2Z),
+\]
+where $\Delta$ is the endpoint difference. Each other axis has the same inequality.
+
+\newpage
+Sample a channel according to its move volume $4d(2d-3)$ divided by $Z$, then a state $X$ proportional to local degree ($2d$ at either endpoint, four at each interior vertex) and independently a uniform endpoint $S$ in that channel. Thus $X\sim\pi$ and $\Pr(S=s)\le D(2n-3)/Z$. Given a level, choose a uniform path through that level. The two distances to the endpoints sum to $d-1$, so path Cauchy--Schwarz costs at most $(d-1)/(4d)$ times the sum of squared path increments. After multiplying by the channel weights this gives $\E(f(X)-f(S))^2\le4n^2\EE_P(f)$. Centering at the proper mean proves the second inequality in (1).
+
+To see that $Z/(DL)$ is of order $n$, sum channel volumes by proper endpoints. The result is the mean of $2d-3$ for a uniform proper square, a uniform row pair and a uniform column marking its cycle. By [3, Theorem 1.2] the relative permutation is $o(1)$ in total variation from a uniform derangement. For a uniform derangement the marked length has mass $e_{n-d}/(ne_n)$ for $2\le d\le n$, where $e_j=\sum_{i=0}^j(-1)^i/i!$. Its mean divided by $n$ tends to $1/2$. This proves the assertion. Only Theorem~\ref{cond} needs this estimate.
+
+For $g=(I-U)f$, apply the transposition Poincar\'e inequality on each proper orbit by pulling back to three independent uniform permutations, with coefficient $1/(2n)$ on the sum of squared increments over unordered transpositions. This is the complete graph case of [4]. A transposition of rows complements all orientation bits in the frozen pair. The sum of its squared increments over the fiber is at most the sum for individual bit flips, by expanding in Walsh characters (a set of $j$ bits contributes $4\mathbf1_{j\ \mathrm{odd}}$ versus $4j$). Applying all three channel inequalities gives $\sum_{s\in A} g(s)^2\le 3Z\EE_P(g)/n$. The endpoint coupling above gives $\|g\|_\pi^2\le8n^2\EE_P(g)+2D(2n-3)\sum_{A}g(s)^2/Z$. Since $U$ commutes with $P$, $\EE_P(g)\le\EE_P(f)$. This proves the first half of (1) without using [3].
+
+\hh{3\quad The remaining variance after revealing cells}
+Use just row and column averaging $U_0$. The same transposition argument gives
+$\|(I-U_0)f\|_\rho^2\le 2Z\EE_P(f)/(nL)$ on proper squares. By [1, Theorem 4] the centered conditional expectation onto the diagonal, restricted to row and column invariant functions, has squared norm at most $1-c_\delta$. Indeed the word laws from any two fixed squares after randomizing both axes have overlap at least $c_\delta$. Passing from a word back to a random orbit conditional on it contracts total variation. The resulting orbit kernel therefore contracts oscillations by $1-c_\delta$, and its eigenvalues are squared singular values of the conditional expectation.
+
+\newpage
+On proper squares let $B$ be conditional expectation given $D_k$. For $u=U_0 f$,
+\[
+ c_\delta\Var_\rho u\le\|(I-B)u\|_\rho^2
+ \le 2V_k(f)+2\|(I-U_0)f\|_\rho^2.
+\]
+Add the orthogonal remainder to obtain the variance of $f$ under $\rho$. Insert this bound in (1). The factors $L/Z$ and $Z/L$ cancel in the energy term, and $nDL/Z=O(1)$ in the conditional variance term. This proves Theorem~\ref{cond}. For $k\le n/16$, [1, Section 6] further gives
+\[
+ V_k(u)\ge (1-O(k^{3/2}/n^3))\Var_\rho u .
+\]
+This statement concerns the variance remaining within fibers. It gives no estimate on the mixing inside one such fiber.
+
+\hh{4\quad Marking a positive partial transversal}
+For a signed state $x$ let $\mathcal M_x$ be the ordered lists of $k$ positive triples having distinct labels on each axis. Write $m_x=|\mathcal M_x|$. Uniformly for $k\le n/12$ we claim
+\[
+ m_x\asymp m_*=\frac{(n)_k^3}{n^k}\exp\left(-\frac{\binom k2}{(n-1)^2}\right).
+                                                                    \tag{2}
+\]
+For proper states this follows, with relative error $O(1/n)$, from [1, Theorem 1]. In an improper state the positive triples have maximum vertex degree $n+1$ and number $n^2+1$. Intersect their set with that of a proper resolution. The intersection has at least $n^2-2n$ triples since all but two rows agree. Delete the other edges on either side one by one. At every intermediate board, conditional on the other $k-1$ marks there are at least
+\[
+ N=n^2-2n-3(k-1)(n+1)\ge n^2/2
+\]
+choices for the remaining mark. Greedy selection also gives nonemptiness. A given triple is marked with probability at most $k/N$. Thus each deletion retains a fraction at least $1-k/N$, and $O(n)$ deletions cost a bounded factor. This proves (2).
+
+Consider the lifted law $\mu(x,m)=\pi(x)/\sum_z\pi(z)m_z$ for $m\in\mathcal M_x$. Its state marginal $\bar\pi$ is within constant factors of $\pi$. The lifted kernel $K$ chooses between the following with equal probabilities.
+\begin{enumerate}
+\item Propose $y$ by $P(x,\cdot)$ and keep the list. Reject if any marked triple ceases to be positive.
+\item Choose a uniform slot and redraw its triple uniformly conditional on the other slots at the same $x$.
+\end{enumerate}
+Both updates are reversible. The full relabeling group acts on the state and all marked triples together and commutes with the kernel. Its orbit kernel is $J_k$.
+
+\newpage
+Equivalently, label the ordered marks $(i,i,i)$ for $1\le i\le k$. The remaining labels on each axis can be permuted arbitrarily. For a refresh at $i$ choose a uniform positive triple disjoint from the other marks, then on each axis swap its label with $i$. These swaps restore the displayed marks. The projected step is independent of the representative by equivariance. Keeping labeled representatives suffices for simulation. Orbit weights need not be uniform. The hold probability is at least $1/4$, including in the quotient.
+
+\hh{5\quad Variance comparison on the lift}
+The refresh kernel on each list has gap at least $c/k$. Couple the same chosen slot. For two lists at Hamming distance $l$, changing a conflicting triple can remove at most $3(n+1)$ choices from either available set. The uniform laws on two sets have total variation distance equal to one minus the intersection size divided by the larger size. Hence the expected new distance is at most
+\[
+ (1-1/k)l+3(n+1)l/N\le(1-c/k)l.
+\]
+The inequality follows for large $n$ by $k\le n/12$. A metric contraction contracts the Lipschitz seminorm and therefore bounds all nonconstant eigenvalues in modulus.
+
+Write $a_x,V_x$ for conditional mean and variance of any real function $F$ of the lifted state, and $W=\sum_x\bar\pi(x)V_x$. Then $W\le C k\EE_K(F)$. For any proposed cube move $x\to y$ the common list set $\mathcal M_x\cap\mathcal M_y$ has fraction at least $1-4k/N$ on either side by the single-mark bound, since a cube removes at most four positive triples. The mean over this common set differs from $a_x$ by squared error at most $(4k/N)/(1-4k/N)\,V_x$ by Cauchy--Schwarz applied to the centered indicator. Do the same at $y$ and insert the two common means. With $m$ uniform on the common set,
+\[
+ (a_x-a_y)^2\le 3\E_m(F(x,m)-F(y,m))^2+C(k/n^2)(V_x+V_y).
+\]
+Multiplying by the stationary directed flows of $P$ and summing gives
+\[
+ \EE_P(a)\le C\EE_K(F)+C(k/n^2) W\le C'\EE_K(F).
+\]
+Indeed (2) gives a uniform lower bound on the fraction of base flow retained in the lifted cube term. The last inequality uses $k^2/n^2=O(1)$. This factor prevents a multiplicative loss of $k$ on the base relaxation time.
+
+Thus $\Var_\mu F=W+\Var_{\bar\pi}a\le C(k+t(P))\EE_K(F)$. Restriction to invariant functions yields $t(J_k)\le C(k+t(P))$. In the other direction, for a relabeling invariant $f$ on signed cubes, its pullback to the lift has variance at least $c\Var_\pi f$ and energy at most $C\EE_P(f)$ by (2), since refreshing does not change $x$. Its pullback descends to $J_k$. Apply this to $Uf$ for general $f$ and use the first inequality of (1) on the orthogonal complement. This proves Theorem~\ref{pin}. \hfill$\square$
+
+\newpage\hh{6\quad What would finish the proof}
+The fixed pins reduce the state description and give a kernel that can be updated without waiting for the original walk to revisit a rare conditioning event. Refreshing a single mark is essential to the present proof. The comparison supplies neither a gap for the cube moves at fixed marks nor a gap for the combined orbit kernel independent of $t(P)$. A proof of polynomial relaxation for $J_k$ at any admissible sequence $k=k(n)$ would suffice. Conditioning on the first $k$ diagonal entries alone leaves the term $V_k$ uncontrolled.
+
+\textbf{Finite verification.} The accompanying code enumerates the signed graphs of orders three and four directly from the cube rule. For one and two pins it builds every labeled normalized state and checks that its transition probabilities on orbits are independent of the representative. It verifies exact detailed balance using degree times orbit size and checks connectivity. These orders test the formulas outside the asymptotic range of $k$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Order & Pins & Normalized states & Orbits & Directed entries\\
+\midrule
+3&1&24&5&25\\
+3&2&7&7&43\\
+4&1&1,980&12&124\\
+4&2&472&59&953\\
+\bottomrule
+\end{tabular}
+\end{center}
+This reduction and the counting argument of [1] are independent of the pointwise conjecture for complete prescribed rows. In particular no asymptotic enumeration of full squares is required.
+
+\hh{References}
+[1] \emph{Partial transversals in every Latin square at small positive densities}, companion research draft, 15 December 2026. Theorem 1 concerns partial transversal counts and Theorem 4 concerns diagonal overlap. Both await independent review.
+
+[2] M. T. Jacobson and P. Matthews, \emph{Generating uniformly distributed random Latin squares}, Journal of Combinatorial Designs \textbf{4} (1996), 405--437.
+
+[3] L. Kopfov\'a, M. Kwan, R. Montgomery and K. Petrova, \href{https://arxiv.org/abs/2611.24564}{\emph{Asymptotic probabilities in random Latin squares}}, arXiv:2611.24564, Theorem 1.2.
+
+[4] P. Caputo, T. M. Liggett and T. Richthammer, \href{https://arxiv.org/abs/0906.1238}{\emph{Proof of Aldous' spectral gap conjecture}}, Journal of the American Mathematical Society \textbf{23} (2010), 831--851.
+\end{document}

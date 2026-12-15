@@ -1,0 +1,169 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{sea}{HTML}{096660}\definecolor{ink}{HTML}{173151}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={An entropy bound for Latin squares}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} COMBINATORICS \enspace / \enspace PROBABILITY}
+\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace 15 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Latin squares and entropy}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hh}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\smallskip\noindent}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+
+{\raggedright\color{ink}\sffamily\bfseries\LARGE An entropy bound for the Jacobson--Matthews walk and a one-row spectral inequality\par}
+\medskip
+\noindent\textbf{Research draft.} The improper moves have eight labels with three commuting neighbors per label. This lowers the number of possible endpoints relative to the degree-eight tree estimate. We also establish the conjectured scale of the Dirichlet inequality for every function of one row in the proper chain of [1]. The general spectral gap remains open. The sharper constant below uses a reproducible finite integer certificate.
+
+\hh{1\quad The mixing question}
+Let $P$ be the half-lazy signed incidence walk on labeled Latin squares of order $n$ [1,2]. From a proper square choose a uniform zero. From an improper square take its unique negative entry. Along each of the three lines through this corner choose a uniform positive neighbor independently, and update the resulting cube by adding one at the chosen corner and alternating signs. This describes a nonholding step. There are $D=n^2(n-1)$ choices in a proper state, eight otherwise. Write $A$ for the proper states, $I$ for their complement and $\pi$ for the degree law. Logs are natural.
+
+\begin{theorem}\label{main}
+Set $\beta=0.61928$. For each fixed $c<2/(\beta\log 5)$ with $c>0$, at $t=\lfloor c n^2\log n\rfloor$,
+\[
+ \max_{s\in A}\|P^t(s,\cdot)-\pi\|_{\rm TV}\ \longrightarrow\ 1.
+\]
+Thus the lower-bound coefficient for the lazy walk is at least $2/(\beta\log 5)>2.0066$. For the walk without holding the same proof gives half the coefficient. Neither assertion gives an upper bound or proves cutoff.
+\end{theorem}
+
+The British Combinatorial Conference list asks for convergence rates in Problem BCC18.8 [3]. For simple random walk on regular graphs the covering-tree entropy bound and its generalization to other covers are classical [4]. At degree eight, doubling for laziness gives the coefficient $8/(3\log7)$ used in [1]. The mixed degrees, restriction to proper starts and the commuting relations below require additional arguments. We make no priority claim.
+
+\textbf{Only two inputs from [1] are needed for the lower bound.} First, $p=\pi(A)\sim 1/n$, from the marked chord count and the first-two-rows theorem [5]. Second, $\|P_{II}\|_{2,\pi}\le 1-\tfrac12\sin^2(\pi/(2(n-1)))$, from the path Dirichlet estimate. In fact $p=O(1/n)$ suffices. At stationarity the probability of avoiding $A$ through time $t$ is bounded by $\|P_{II}\|_{2,\pi}^t=o(1)$. The expected number of proper observations through $2t$ is $(2t+1)p$. Markov's inequality and the strong Markov property at the first hit of $A$ give a proper start $s_n$ for which there are at most $k=\lceil t/\sqrt n\rceil$ proper observations through time $t$ with probability $1-o(1)$.
+
+\newpage
+\hh{2\quad A partial action of a right-angled Coxeter group}
+At an improper vertex order the two positive neighbors on each defect line by bits 0 and 1. This frame labels the eight choices by $a\in\{0,1\}^3$. When the move ends in another improper state, transport the frame so the reverse move has label $a$. This uniquely orders each new pair. Repeating $a$ restores the original framed vertex.
+
+\begin{lemma}
+If two consecutive labels differ in one bit and all three states are improper, the labels may be interchanged. The new intermediate state is improper and the final framed vertex is unchanged.
+\end{lemma}
+\begin{proof}
+Take the changed bit to be the first coordinate. Rename the old defect $(0,0,0)$ and the next defect $(u,v,w)$. Let $u'$ be the other original positive choice on the first line. The second move goes to $(r,0,0)$, where $r$ is the positive choice other than zero on the line through $(u,v,w)$ in direction one. In particular $(r,v,w)$ was positive before either move, and $r$ differs from $0,u$. Since the final state is improper, $r\ne u'$ as well. The entry $(u',v,w)$ was therefore zero. The alternative path goes through $(u',v,w)$ to $(r,0,0)$ with the two labels reversed. To verify the array identity write the signed updates as tensor products of coordinate differences. Their sum is
+\[
+ [(e_0-e_u)+(e_u-e_r)]\otimes(e_0-e_v)\otimes(e_0-e_w),
+\]
+unchanged on replacing $u$ by $u'$. In the final frame the inverse first-coordinate choices $u,u'$ are assigned to the second and first bit values of the original two moves, respectively. These assignments agree on both paths. The two other inverse choices are $v,w$ with unchanged bit values.
+\end{proof}
+
+Ignore holds. In a segment staying in $I$ reduce its word by deleting identical adjacent letters and interchanging commuting letters, where distinct letters commute exactly at Hamming distance one. The lemma makes every such reduction valid along the segment. This is a partial action. A word that would hit a proper square need not be defined in this action.
+
+For completeness, identify words under adjacent commuting swaps. A pair of identical letters can cancel if every intervening letter commutes with it. This reduction is confluent. Disjoint cancellable pairs of occurrences still cancel after either deletion, even when interleaved. Overlapping pairs consist of three occurrences of one letter separated by commuters and leave equivalent words. Since deletion decreases length, induction gives a unique reduced commutation class. Thus the class determines the endpoint for any given initial frame.
+
+\textbf{Growth.} The possible final letters of a reduced word form its descent set, a clique of the three-cube. For nonempty words its size is one or two. Appending a descent decreases length by one. Appending any other letter increases length by one, retaining precisely the old descents commuting with it alongside the new letter. If $a_l,b_l$ count length-$l$ classes with one and two descents, then
+\[
+ (a_1,b_1)=(8,0),\qquad a_{l+1}=4a_l+2b_l,\qquad
+ 2b_{l+1}=3a_l+4b_l .
+\]
+A class with two descents has two labeled predecessors. The eigenvalues are 5 and 1, so there are at most $O(5^l)$ classes of length $l$.
+
+
+\newpage
+\hh{3\quad A drift bound with a finite certificate}
+Consider a uniform letter appended to a reduced class of length $l$, regardless of whether an actual move would exit $I$. Let $m$ be the size of its descent set. The mean length change is $1-m/4$. For a hand bound, add the potential
+\[
+ V=-(2/7)\mathbf 1_{\{m=2\}}+2^{-l}.
+\]
+At $m=1,2$ the probability of two descents after the step is at least $3/8,4/8$, respectively, by counting length increases only. The exponential term is a supermartingale there since $m/8\le 1/4$. Thus the drift of $l+V$ is at most $9/14$ in both cases, and at the empty class it is $1/2$. This already gives the coefficient $28/(9\log5)>1.933$ by Section 4, independently of the code.
+
+\textbf{A sharper potential.} A layer is the set of possible final letters, removed simultaneously to reveal the next layer. Equivalently scan newest to oldest and assign each letter depth one plus the largest depth of a newer noncommuting letter, counting identical letters as dependent, with empty maximum zero. Each layer is a singleton or an adjacent pair. A letter at depth $j+1$ has a distinct noncommuting blocker at depth $j$. Indeed an identical blocker at that depth would require a separating noncommuter by reducedness, leaving a depth difference of at least two. These rules give a finite enumeration of possible prefixes of layers.
+
+Keep the first three layers, or the entire word if shorter, up to bit flips and coordinate permutations. There are 65 states with the empty state included. For state $s$ and letter $i$, the sign $d(s,i)$ of the length change is determined by the first layer. Let $T(s,i)$ be the following set of allowed successors.
+\begin{itemize}
+\item For an increase, insert the new letter at the front in newest-first order, recompute depths and truncate. Deeper layers cannot move up.
+\item For a decrease, remove the letter from the first layer and recompute. If three layers were retained, do this for every possible fourth layer satisfying the blocker rule, including absence of a fourth layer. No old letter can move up by more than one, since removing a maximal letter loses at most one member of any longest dependency chain.
+\end{itemize}
+Using a superset of possible continuations is safe. Canonicalize by the 48 cube symmetries after each operation. With $M=10^8$, start with $v_0=0$ and form
+\[
+ w_j(s)=\sum_{i=0}^7\big(Md(s,i)+\max_{u\in T(s,i)}v_j(u)\big),
+ \qquad v_{j+1}(s)=\left\lfloor\frac{w_j(s)-w_j(\varnothing)}8\right\rfloor .
+\]
+The supplied integer checker gives $\max_s(w_{99}(s)-8v_{99}(s))=495422998<8M\beta$. Thus $V=v_{99}/M$ bounds the conditional mean change of $l+V$ by $\beta$ everywhere. Only this last inequality matters. No convergence of the iteration is required.
+
+\newpage
+\hh{4\quad From words to total variation}
+For the proper start from Section 1, break the walk at visits to $A$. Whenever it enters $I$ choose a deterministic initial frame, for instance by sorting indices. Encode each improper segment by its final reduced class. Use explicit labels for all nonholding steps with at least one proper endpoint.
+
+Let $L$ be the sum of reduced lengths over completed segments and the segment in progress. Use the potential of Section 3 on the current segment, zero at proper states. At an improper state the proposed nonholding label is uniform even if some labels exit. For the drift calculation, first perform the virtual word update for this label. On an exit, revert the virtual length change, finalize the previous length, and reset the potential. The discrepancy is bounded by $1+2\|V\|_\infty$ per exit. The potential at the empty word is zero, and proper departures add no length. The virtual increments have bounded absolute values and conditional means at most $\beta/2$, including holds. Subtract their conditional means and apply Azuma's inequality. With probability $1-o(1)$,
+\[
+ L\le (\beta/2)t+t^{2/3}+O(k+1).
+\]
+This uses the bound on the actual number of visits only after concentration. There is no conditioning of the letters on a path avoiding $A$.
+
+The explicit labels for at most $2k+2$ boundary moves, their positions and the segment lengths cost $O((k+1)\log(tD))=o(t)$ nats. Internal hold positions are irrelevant to the endpoint. Given the current framed vertex, a reduced class specifies its final vertex by Section 2. The number of possible final states on the high probability event is therefore at most
+\[
+ \exp\big((\beta\log5/2)t+o(t)\big).
+\]
+Each stationary atom is at most $1/|A|$, and $\log |A|\ge n^2\log n-O(n^2)$ by the van der Waerden permanent bound applied row by row. For the stated $c$ this endpoint set has stationary mass tending to zero. This proves Theorem~\ref{main}. The nonlazy estimate uses the same start argument since the nonlazy killed kernel is nonnegative and its largest eigenvalue equals its spectral radius. Its gap from one doubles under removal of holding. The virtual drift bound becomes $\beta$.
+
+\textbf{Verification.} The program \texttt{check\_diamonds.py} generates the signed move graph at orders 3 and 4. For every improper vertex, starting from its sorted frame, it checks the framed reversals and every allowed two-step interchange. Arbitrary other initial frames differ by bit flips. At order four it checks 41,472 directed interior moves and 82,944 valid two-step interchanges. At order three there are no such two-step interchanges. This test is separate from the all-order proof. The drift certificate in \texttt{cube\_bound.py} uses only integer arithmetic. Both programs use standard Python 3.10 or later.
+
+\newpage
+\hh{5\quad The proper chain on functions of one row}
+The proper kernel $C$ of [1] chooses two uniform distinct rows and a uniform column, marking a cycle of permutation length $d$. It accepts the mark with probability $(2d-3)/(2n-3)$, then resamples via a chord or a proper endpoint. We use just one part of this update. With conditional probability
+\[
+ q_d=\frac{2d-4}{4(2n-3)}
+\]
+given the original marked cycle, the chain accepts, chooses an interior point, reselects its original repair pair and takes the opposite endpoint. This flips the whole cycle between the two rows. All other contributions to the Dirichlet form are nonnegative.
+
+\begin{theorem}
+Let $\rho$ be uniform on labeled Latin squares. Fix a row $i$. For every real function $F(s)=f(s_i)$ of its entire permutation,
+\[
+ \mathcal E_C(F)\ \ge\
+ \left(\frac{7}{256}-o(1)\right)\frac{\Var_\rho F}{n},
+\]
+uniformly in $f$. Every such test also has $\mathcal E_C(F)\le 8\Var_\rho F/n$.
+\end{theorem}
+\begin{proof}
+The probability of selecting row $i$ is $2/n$. Conditional on this selection and the marked length, the permutation in that row is uniform and independent of the cycle acting on its columns. Indeed a common symbol relabeling leaves the relative permutation unchanged and acts transitively on the row. Column symmetry makes the marked cycle uniform on $d$-cycles. Thus
+\[
+ \mathcal E_C(F)\ge\frac2n\sum_{d=2}^n p_d q_d\, E_d(f),
+ \qquad E_d(f)=\tfrac12\E(f(U)-f(UZ_d))^2 ,
+\]
+where $p_d$ is the marked length law of [1, Section 3], $U$ is uniform on $S_n$, and $Z_d$ is an independent uniform $d$-cycle.
+
+For $d\ge\lceil 3n/4\rceil$, Bertram [6] represents every even permutation as a product of two $d$-cycles. Factor a uniform even permutation, then conjugate the two factors by the same independent uniform permutation. Both marginal factors are uniform $d$-cycles and the product is uniform on $A_n$. Taking $U$ independently and using the two-step squared triangle inequality yields
+\[
+ \E\Var(f(U)\mid\operatorname{sgn} U)\le 4E_d(f).
+\]
+The parity component and its orthogonal complement are invariant under each cycle averaging operator. On the centered parity component $E_d$ is twice the variance for even $d$ and zero for odd $d$. These two bounds therefore add when applied to the respective components.
+
+By [5] the length law is $o(1)$ in total variation from that of the cycle of a uniform point in a uniform derangement. The latter is $e_{n-d}/(ne_n)$ for $2\le d\le n$, $e_j=\sum_{l=0}^j(-1)^l/l!$. Thus the sum of $p_d q_d$ over $d\ge\lceil 3n/4\rceil$ tends to $\int_{3/4}^1 x\,dx/4=7/128$, half from even lengths. The smaller coefficient after multiplying by $2/n$ is $(7/256-o(1))/n$. For the upper bound at most four rows are touched, and the probability of a change of row $i$ conditional on its value is constant by symbol symmetry. Use reversibility and $(a-b)^2\le2a^2+2b^2$ on centered values.
+\end{proof}
+
+\newpage
+\hh{6\quad Scope and sources}
+The one-row result bounds the Rayleigh quotient on a subspace. It does not assert that this subspace is invariant under $C$. Conditioning on an entire square fixes the cycle lengths available there, so a stationary average cannot directly treat a function concentrated on exceptional squares. Even the variance of a sum of functions on different rows requires control of cross terms. No claim of a general gap lower bound or of rapid mixing is made.
+
+The entropy estimate concerns $P$ on signed squares. Its constant depends on the convention for holding. It is neither a lower bound on the complexity of all Latin-square samplers nor a result about the chain observed only at its returns to proper squares.
+
+\hh{References}
+\small
+[1] \emph{Clocks and flux for the Jacobson--Matthews walk}, accompanying research draft, December 15, 2026, Sections 2--6. Included in the source archive.
+
+[2] M. T. Jacobson and P. Matthews, \emph{Generating uniformly distributed random Latin squares}, Journal of Combinatorial Designs \textbf{4} (1996), 405--437.
+
+[3] \href{https://maths.qmul.ac.uk/~pjc/bcc/allprobs.pdf}{British Combinatorial Conference problem list}, Problem BCC18.8, \emph{Choosing Latin squares uniformly at random}, p. 51.
+
+[4] C. Bordenave and H. Lacoin, \href{https://arxiv.org/abs/1812.06769}{\emph{Cutoff at the entropic time for random walks on covered expander graphs}}, introduction and abstract. The general entropy comparison motivates the argument. No covering theorem is invoked for the partial action.
+
+[5] L. Kopfov\'a, M. Kwan, R. Montgomery and K. Petrova, \href{https://arxiv.org/abs/2611.24564}{\emph{Asymptotic probabilities in random Latin squares}}, arXiv:2611.24564 (2026), first-two-rows theorem.
+
+[6] E. A. Bertram, \href{https://doi.org/10.1016/0097-3165(72)90102-1}{\emph{Even permutations as a product of two conjugate cycles}}, Journal of Combinatorial Theory, Series A \textbf{12} (1972), 368--380.
+
+\hh{Reproduction}
+Run \texttt{python3 cube\_bound.py} for the three-layer certificate. The last line gives the truncation depth, state count, iteration count, exact numerator and denominator of the drift bound, then a decimal for convenience. Run \texttt{python3 check\_diamonds.py} for the independent small-order checks. The columns are order, improper count, directed interior moves and framed interchanges.
+
+\end{document}

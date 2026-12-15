@@ -1,0 +1,230 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{sea}{HTML}{096660}\definecolor{ink}{HTML}{173151}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Clocks and flux for the Jacobson--Matthews walk}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} COMBINATORICS \enspace / \enspace PROBABILITY}
+\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace 15 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Latin squares and stationary flux}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hh}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\smallskip\noindent}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+
+{\raggedright\color{ink}\sffamily\bfseries\LARGE Clocks and flux for the Jacobson--Matthews walk\par}
+\medskip
+\noindent\textbf{Research draft.} We apply the cycle marking and size bias ideas of the Luce/Tsetlin program [5] and stationary entry flux to the signed Latin-square walk [1]. A cycle of length $d$ has proposal weight $d$ and equilibrium weight $d(2d-3)$. Correcting this change of measure gives a walk $C$ on proper squares with uniform stationary law. We obtain polynomial equivalence of its spectral gap to the original gap, a killed-chain estimate, and a logarithmic improvement to the mixing lower bound. The upper bound on mixing remains open. These arguments await independent review.
+
+\hh{1\quad Statements and conventions}
+For $n\ge 3$ write $A$ for labeled Latin squares and $I$ for improper states. In the incidence array each line sums to one and all entries are zero or one except for a single $-1$ in an improper state. Let $P$ be the half-lazy Jacobson--Matthews chain. At a nonholding step take a uniform zero if proper, otherwise the negative corner. Choose a positive neighbor independently along each of the three axes, uniformly from the available choices. Add one at the corner and alternate signs on the resulting cube. Count choices with multiplicity, so the degrees are $D=n^2(n-1)$ on $A$ and eight on $I$. Reversal pairs directed choices. Write $\pi$ for the degree law, $p=\pi(A)$, and $g$ for spectral gap.
+
+\begin{theorem}\label{comparison}
+The uniform proper-square kernel $C$ of Section 4 is reversible, positive semidefinite and implementable in expected $\widetilde O(n)$ bit work per step on a random-access machine with maintained inverse rows. It satisfies
+\[
+ \frac{g(C)}{24(n-1)^2}\ \le\ g(P)\ \le\ (2n-3)g(C).
+\]
+Consequently polynomial mixing of either family implies polynomial mixing of the other. A proved, usable bound $g(C)^{-1}=\widetilde O(n)$ would give exact uniform sampling in expected $\widetilde O(n^4)$ work.
+\end{theorem}
+
+\begin{theorem}\label{lower}
+Let $Q=P_{II}$ and $\gamma_n=\tfrac12\sin^2(\pi/(2(n-1)))$. Then $\|Q\|_{2,\pi}\le 1-\gamma_n$. For any fixed $0<\varepsilon<1$,
+\[
+ t_{\rm mix}(\varepsilon)\ \ge\
+ \left(\frac{8}{3\log 7}-o(1)\right)n^2\log n .
+\]
+This lower bound holds even when maximizing over proper starting states only. The clock is the original lazy walk, including time spent in improper states. The lower bound uses the first-two-rows result [3].
+\end{theorem}
+All logarithms are natural. The estimates concern distinct questions. A bound on time to reach $A$ alone does not control the distribution of the square reached.
+
+\newpage
+\hh{2\quad Decomposition by marked cycles}
+Fix a pair of rows. After freezing the other $n-2$ proper rows, the available column--symbol graph is 2-regular and bipartite. Its cycles have $2d$ edges for permutation lengths $d\ge2$. A \emph{channel} $h$ specifies the row pair, the frozen rows, one such cycle and the alternating assignments on all other cycles. The two alternating assignments on the selected cycle give its proper endpoints $s_0,s_1$. We detail the chord representation of [2] to keep track of the transition weights.
+
+An improper array belongs to exactly two channels. Pair the negative row with either of the two rows positive on the same column--symbol line as the negative entry. In this pair the signed contributions at that location cancel, giving a chord outside the available edge set. At each chord endpoint both incident cycle edges belong to the negative row. Elsewhere cycle edges alternate between rows. Both chord endpoints must lie on the same cycle, since a cyclic binary string of even length cannot have just one failure of alternation. The endpoints have opposite bipartite types and are nonadjacent.
+
+Relative to $s_0$ the reversed edges form a single arc of odd length $2j+1$ with $1\le j\le d-2$. Conversely any such arc creates exactly the two failures of alternation in the same row. Place the negative chord in that row and its positive mate in the other. There are $2d$ choices of the first edge in a fixed direction for each $j$. Number the proper endpoints by $j=0,d-1$, respectively. Write $m=d-1$, $b=2d$. There is one vertex on each end level and $b$ on each interior level.
+
+Within this channel a nonholding move from an interior vertex must choose the specified other row. Its two remaining choices independently choose one of the two incident edges at each chord endpoint. Thus the arc shrinks at both ends, grows at both ends, or translates by one edge in either direction. When a chord becomes an edge the defect disappears and the corresponding proper endpoint is reached. From an endpoint there are $b$ directed choices, one for each possible initial arc of length three measured from that endpoint. For $d=2$ they are four parallel moves to the opposite endpoint. This partitions all directed choices. In particular the edges between successive levels are matchings of size $b$ except for the stars at the boundaries and the parallel edges for $d=2$.
+
+Let $a_h(x)$ be the local degree, equal to $b$ at either endpoint, four in the interior and zero off the channel. The local volume is
+\[
+ W_h=2b+4b(d-2)=2b(2d-3),\quad
+ Z=\sum_h W_h=D|A|+8|I|.
+\]
+The sum of the $a_h(x)$ is the full degree. For a proper square this follows also by summing $2d$ over cycles and row pairs. Let $\nu_h(x)=a_h(x)/W_h$ and $P_h$ be the local half-lazy walk. For the associated Dirichlet forms,
+\[
+ \pi=\sum_h (W_h/Z)\nu_h,\qquad
+ \mathcal E_P(f)=\sum_h (W_h/Z)\mathcal E_{P_h}(f).
+\]
+
+\newpage
+\hh{3\quad Entry flux, residence bias and clocks}
+The local law conditional on being at an endpoint is uniform on the endpoints, and its total endpoint probability is $1/(2d-3)$. Under the stationary joint law $a_h(x)/Z$, conditioning on a proper square $s$ gives the mark distribution $b/D$. It can be generated by a uniform row pair and a uniform column. Within a fixed pair, ordering cycles by independent exponential clocks of rates $d$ is the Luce size-biased order. Its first mark has this same law. At equilibrium in the full chain the channel weights instead equal $W_h/Z$. Equivalently, tilt the proper marked law by $2d-3$ and discard the endpoint. The joint tilt matters since its normalization can depend on the square.
+
+For a fixed channel a successful entry into its interior begins at an adjacent level. Its local mean time to hit either end from level $j$ is $4j(m-j)$, by the second-difference equation with upward and downward probabilities $1/8$ each. In particular the mean from level one is $4(d-2)$. The actual walk may change channels at every step. We use the local time calculation only inside a channel.
+
+Let $D_*$ be the cycle length found by a uniform column in a uniform row pair of a uniform proper square. The row-pair permutation approaches a uniform derangement in total variation [3]. For a derangement the cycle length at a specified column has probability $e_{n-d}/(ne_n)$ at $2\le d\le n$, where $e_j=\sum_{l=0}^j(-1)^l/l!$. This follows by choosing the other $d-1$ labels and ordering them around the cycle. Consequently
+\[
+ D_*/n\Rightarrow{\rm Unif}[0,1],\qquad
+ p^{-1}=\E(2D_*-3)\sim n .
+\]
+The exact identity follows by summing $W_h$ over channels and $2b$ over their endpoints. In particular a channel observed at a stationary time has limiting normalized length with density $2x$ on $[0,1]$, by bounded size bias. Observing the first step from proper into improper instead conditions $D_*$ on $D_*>2$, with uniform limit. The per-step equilibrium entry flux is exactly $J=p\,\PP(D_*>2)/2$. Its ratio $(1-p)/J\sim 2n$ is the mean length of an improper excursion sampled at entry, by the occupation identity below.
+
+\textbf{The exact clock mixture.} On $I$ write $\mathbf1$ for the constant vector and use the inner product weighted by the unnormalized restriction of $\pi$. Put $S_j=\langle\mathbf1,Q^j\mathbf1\rangle_\pi$. Reversibility gives the incoming mass at $x\in I$ as $\pi(x)(1-Q\mathbf1(x))$. For the length $L$ counting all consecutive improper observations starting at entry,
+\[
+ J\,\PP_{\rm entry}(L>j)=S_j-S_{j+1}\qquad(j\ge0).
+\]
+Thus summation gives $J\E_{\rm entry}L=S_0=1-p$. For a rate-one Poisson clock on steps, the unnormalized stationary survival is
+\[
+ S(t)=\langle\mathbf1,e^{-t(1-Q)}\mathbf1\rangle_\pi
+ =\sum_l c_l e^{-\lambda_l t},\qquad c_l\ge0.
+\]
+Here $c_l$ are squared spectral projections, $\lambda_l$ the eigenvalues of $1-Q$. The entry survival is $-S'(t)/J$. In particular $(\log S)''$ is the tilted variance of the rates. This exact exponential mixture needs no independence assumption on successive visits.
+
+\newpage
+\hh{4\quad A uniform chain on proper squares}
+Consider the following stationary coupling. Draw $H=h$ with probability $W_h/Z$. Given $H$, independently draw $X\sim\nu_h$ and $S$ uniform on the two endpoints. The law of $X$ is $\pi$. The law of $S$ is $\mu(s)=w_s/Z$ where
+\[
+ w_s=\sum_{h\ni s} b_h(2d_h-3),\qquad D\le w_s\le M=D(2n-3).
+\]
+Let $B$ draw $X$ conditional on $S$ and then a fresh $S'$ conditional on $X$. This is a reversible positive semidefinite kernel for $\mu$. The uniform kernel $C$ accepts this update with probability $\alpha_s=w_s/M$ and otherwise holds. Its off-diagonal flows are symmetric under the uniform law $\rho$ because $\rho(s)\alpha_s=\zeta\mu(s)$, where $\zeta=Z/(M|A|)$. Also $C$ is positive semidefinite by the nonnegative holding term and the positive semidefiniteness of $B$.
+
+\textbf{Implementation without evaluating $w_s$.}
+\begin{enumerate}
+\item From $s$ choose a uniform row pair and uniform column to find a cycle of length $d$ and hence $h$. Keep it with probability $(2d-3)/(2n-3)$. On rejection stay at $s$ and end the step.
+\item Draw $X$ locally. With probability $1/(2d-3)$ choose a uniform proper endpoint. Otherwise draw a uniform interior level and a uniform arc start, and insert the corresponding chord. This gives $\nu_h$.
+\item If $X$ is improper, choose either repairing row pair with probability $1/2$ and a uniform one of its two resolutions. If proper, choose a fresh uniform pair and column in $X$ and select a uniform endpoint of that channel. Return this proper square.
+\end{enumerate}
+The first step assigns probability $b_h(2d_h-3)/M$ to each incident channel. The final step uses exactly $a_h(X)/\deg(X)$ followed by a uniform endpoint. This proves the claimed implementation. Conditional on acceptance the intermediate state and output have the law used in $B$. The mean acceptance under $\rho$ is $\zeta=1/(p(2n-3))\to1/2$.
+
+Store each row permutation and its inverse, and the two rows temporarily altered by the mark. The other positive row on the negative line can be located by scanning the selected column. The two-row graph, with the chord canceled, and its two alternating resolutions on the marked cycle require $O(n)$ entries. Only a bounded number of rows must be updated. Integer choices use fair bits by rejection. These operations give the asserted per-step cost after $\widetilde O(n^2)$ initialization. The exponential race is a description of the mark distribution, so no floating point draws are needed.
+
+A cycle flip alone can be trapped by special Latin squares. The second repair pair allows a change of row pair at the same improper configuration. Section 5 proves irreducibility using precisely this shared configuration.
+
+
+\newpage
+\hh{5\quad Spectral comparisons}
+For a function vanishing on the proper endpoints, the local killed walk has gap at least
+\[
+ \gamma_d=\tfrac12\sin^2(\pi/(2m)),\qquad m=d-1.
+\]
+Indeed, discarding horizontal edges leaves $b$ paths of length $m$ with zero boundary values. Interior vertex weight is four, and each undirected edge contributes half a squared difference before dividing by $W_h$. The smallest Dirichlet eigenvalue of the path Laplacian is $4\sin^2(\pi/(2m))$ by the sine eigenvectors. Equality holds locally for the first sine mode constant on levels when $d>2$. The assertion is vacuous at $d=2$. Averaging forms gives $1-Q\ge\gamma_n$ on $I$. Laziness implies $Q\ge0$, proving the norm bound in Theorem~\ref{lower}.
+
+For a general function $f$ let $u_j$ be its mean on level $j$ in channel $h$. Subtract the level means to get a fluctuation vanishing at the ends. The energy splits into the two energies because every pair of adjacent levels is biregular. For the means the local energy is
+\[
+ \mathcal E_{P_h}(u)=\frac{1}{4(2d-3)}
+     \sum_{j=0}^{m-1}(u_{j+1}-u_j)^2.
+\]
+For any $j$ the mean squared difference between $u_j$ and a random endpoint value is at most $(m/2)\sum_l(u_{l+1}-u_l)^2$ by Cauchy--Schwarz along both paths. For the fluctuation use $\gamma_d^{-1}\le 2m^2$. The mixed term vanishes by conditioning on level. Hence in the coupling of Section 4,
+\[
+ T=\E[(f(X)-f(S))^2]\le 6(n-1)^2\mathcal E_P(f).
+\]
+Here $f(S)$ is the restriction of the same function to proper states. Now
+\[
+ \mathcal E_C(f|_A)=\zeta\,\E\Var(f(S)\mid X)\le \zeta T,\qquad
+ \Var_\mu(f|_A)\le\zeta^{-1}\Var_\rho(f|_A).
+\]
+Thus $\Var_\pi f\le 2T+2\Var_\mu(f|_A)\le4T/g(C)$ when $g(C)>0$.
+
+For the reverse comparison let $K$ resample $X$ via $X\to H\to X'$. Since each local half-lazy kernel is positive semidefinite, $\mathcal E_P(f)\le\E\Var(f(X)\mid H)=\mathcal E_K(f)$. Thus $g(P)\le g(K)$. On centered functions the norm of conditional expectation from $S$ to $X$ is bounded by the norm from $H$ to $X$ by conditional independence and contraction. Squaring gives $1-g(B)\le1-g(K)$. Finally $\mu/\rho\ge1/((2n-3)\zeta)$ and $\mathcal E_C=\zeta\mathcal E_B$, giving $g(C)\ge g(B)/(2n-3)$. Connectivity of $P$ [1] now proves $g(C)>0$ and completes the gap comparison. Both spaces have inverse minimum mass at most $\exp(O(n^2\log n))$ by encoding positive triples, so the usual reversible spectral bounds give the claimed polynomial equivalence.
+
+\newpage
+\hh{6\quad A lower bound from the flow of reduced paths}
+We prove that for any fixed $0<c<8/(3\log 7)$ and $t=\lfloor c n^2\log n\rfloor$ the worst proper-start total variation distance tends to one. The argument accounts for immediate reversals of the defect. Counting all raw choices would give a smaller constant.
+
+\textbf{Finding a proper start.} Start the lazy walk in equilibrium. Let $\tau$ be the first time in $A$, including time zero. By Section 5,
+\[
+ \PP_\pi(\tau>t)=S_t\le(1-p)(1-\gamma_n)^t=o(1).
+\]
+The expected number of proper visits in the first $2t+1$ observations is $(2t+1)p=O(t/n)$. Put $k=\lceil t/\sqrt n\rceil$. By Markov's inequality with probability $1-o(1)$ we have $\tau\le t$ and at most $k$ proper visits over the next $t$ steps. By the strong Markov property there is a deterministic proper start $s=s_n$ from which the next $t$ steps have at most $k$ proper departures, including holding steps, with probability $1-o(1)$.
+
+\textbf{Path reduction.} Record each directed edge with its choice label, including the reverse label, ignoring holding steps. Push it onto a stack unless it reverses the top edge, in which case pop that edge. This preserves the endpoint. Let $R_j$ be the stack length after $j$ steps. At an improper state the stack cannot be empty since $s$ is proper. Exactly one of eight directed choices is the reverse of the top edge. Thus at such a state
+\[
+ \E[\Delta R_j\mid\mathcal F_j]=\tfrac12(7/8-1/8)=3/8 .
+\]
+At a proper state the drift is at most $1/2$. The centered increments are bounded by two, so Azuma's inequality gives $R_t\le r=\lceil3t/8+k/8+t^{2/3}\rceil$ with probability $1-o(1)$. At most $k$ surviving edges have proper tails since the stack is a subsequence of the original steps.
+
+\textbf{Volume.} From the fixed start $s$, the number of possible reduced endpoints on these events is bounded by
+\[
+ \sum_{l=0}^r\sum_{j=0}^{\min(k,l)}
+        \binom lj D^j 7^{l-j}
+ \le\exp\big((3\log 7/8+o(1))t\big).
+\]
+Indeed at an improper tail the preceding edge rules out one reverse choice. The extra logarithmic cost $O(k\log(tD))$ is $o(t)$. Every stationary atom has mass at most $1/|A|$, where $\log|A|\ge n^2\log n-O(n^2)$ by applying the van der Waerden permanent bound to successive regular boards, giving $|A|\ge(n!)^{2n}/n^{n^2}$. Hence the displayed set has stationary mass $o(1)$ while its probability at time $t$ from $s$ tends to one. This proves Theorem~\ref{lower}. The proof gives a worst proper start and does not assert such a bound for every fixed start.
+
+\newpage
+\hh{7\quad A route to exact sampling}
+\textbf{Proposed spectral inequality.} Prove for the uniform proper chain that $g(C)\ge c/(n\log^a(2n))$ with fixed $c>0$ and $a\ge0$. Equivalently, up to constants, prove
+\[
+ \Var_\rho F\ \le\ O(n\log^a(2n))\,\E\Var(F(S)\mid X).
+\]
+The expectation uses the explicit coupling of Section 4 and $\zeta\to1/2$. The conditional variance involves just four labeled choices at an improper state. The proper part includes all incident row pairs. It cannot be discarded without an argument.
+
+The order $1/n$ is the largest possible gap up to constants. By row and symbol symmetry, test the indicator of symbol 1 at a fixed cell. Its variance is $(1-1/n)/n$. The Dirichlet form is the probability that the cell changes divided by $n$, since one can sum over all symbols. At most four rows change, so $g(C)\le 4/(n-1)$. Conversely this test has quotient at least $(1/6+o(1))/n$. Given a cycle of length $d$, the probability of keeping the proposal, obtaining an interior state, reselecting the same channel and flipping to the other endpoint is
+\[
+ \frac{2d-4}{4(2n-3)}.
+\]
+This event changes $2d$ cells. Averaging with $\E(D_*^2/n^2)\to1/3$ proves the stated lower bound for the test. It provides no lower bound for arbitrary functions.
+
+\textbf{Exactness and cost.} Given a usable inverse gap bound $G$ polynomial in $n$, run $C$ from the cyclic square for $O(G n^2\log n)$ steps. For $\delta=2^{-1000n^2\lceil\log_2(2n)\rceil}$ the spectral bound makes its law $q$ satisfy $q\le(1+\delta)\rho$ by choosing a sufficiently large absolute constant. With probability $1/(1+\delta)$ use this run. On the complementary event sample the residual law $((1+\delta)\rho-q)/\delta$ by exhaustive propagation [4, Theorem 6]. This is exact.
+
+One may enumerate all $n^{n^2}$ arrays, retain Latin squares and build transition probabilities by enumerating the polynomially many local choices. Denominators of a step divide a product of polynomially many polynomial-size integers, as all possible local branching counts are bounded by a fixed polynomial. Hence exact propagation for polynomially many steps needs polynomial bit lengths and can use even a cubic number of operations in the array count times a polynomial. The rare branch probability absorbs this cost. The resulting expected work is $\widetilde O(n^3G)$, including initialization and the branch coin. This proves the last assertion of Theorem~\ref{comparison}.
+
+A gap of order $1/n$ here would yield a quartic exact algorithm directly. The factor $(n-1)^2$ in the comparison prevents drawing the same conclusion about the conjectured mixing time of $P$ from that estimate alone.
+
+
+\newpage
+\hh{8\quad Checks and open questions}
+The companion program \texttt{check\_flux.py} constructs the signed move multigraph from the cyclic square using the cube rule. It then independently constructs all row-pair channels from proper endpoints and expands their arc moves. It checks equality of the two adjacency multisets at every state and checks all local degree sums. These are integer tests. The optional spectral calculations use floating point and are diagnostic only.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Order & Proper & All states & Channels & Directed choices\\
+\midrule
+2&2&2&1&8\\
+3&12&66&18&648\\
+4&576&7488&2592&82944\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{rrrrrr}
+\toprule
+Order & $g(P)$ & $g(K)$ & $g(B)$ & $g(C)$ & $1-\|Q\|$\\
+\midrule
+3&.223823&.500000&.666667&.666667&.250000\\
+4&.090686&.231412&.295734&.119444&.125000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The killed bounds agree with the computed values at both nontrivial orders. The small orders do not establish the asymptotic order of the uniform chain gap. To reproduce, run \texttt{python3 check\_flux.py} or add \texttt{--spectrum} with NumPy and SciPy available. The archive contains the recorded output.
+
+\textbf{What remains.} A particularly concrete obstruction to study is the elementary abelian group table at orders $2^r$. Every row-pair cycle there has length two. The keep probability is only $1/(2n-3)$, against an equilibrium mean tending to $1/2$. Any proof of the proposed spectral inequality must handle functions concentrated on such exceptional neighborhoods. The one-pair derangement theorem only controls stationary averages. An analysis by marked switchings could aim to compare the exit flow of a family of squares with short cycles against the incoming flow from squares in which a second row pair splices those cycles.
+
+\hh{References}
+\small
+[1] M. T. Jacobson and P. Matthews, \emph{Generating uniformly distributed random Latin squares}, Journal of Combinatorial Designs \textbf{4} (1996), 405--437. The original work also discusses grouping moves to stay on proper squares.
+
+[2] I. Beltran Ferreiro, \href{https://upcommons.upc.edu/server/api/core/bitstreams/aa93d1b5-a6f3-4b67-bc14-e883aecf61f3/content}{\emph{A markov chain algorithm for sampling 1-factorizations of complete graphs}}, master's thesis, Universitat Polit\`ecnica de Catalunya, 2025, Chapter 3, especially the row-pair chord analysis and Lemma 3.20.
+
+[3] L. Kopfov\'a, M. Kwan, R. Montgomery and K. Petrova, \href{https://arxiv.org/abs/2611.24564}{\emph{Asymptotic probabilities in random Latin squares}}, arXiv:2611.24564 (2026), first-two-rows theorem.
+
+[4] A. G\"obel, J. Liu, P. Manurangsi and M. Pappik, \href{https://arxiv.org/abs/2410.00882}{\emph{Perfect sampling from rapidly mixing Markov chains}}, arXiv:2410.00882v2 (2024), Theorem 6.
+
+[5] C. D. Long, \href{https://github.com/long-mathematics/luce-tsetlin-permutations}{\emph{Luce/Tsetlin Permutations}}, research collection, especially clock augmentation and marked switching. We use elementary exponential races and size bias here. No independent clock model for the physical successive defects is presumed.
+\end{document}

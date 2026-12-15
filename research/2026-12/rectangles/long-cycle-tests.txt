@@ -1,0 +1,12 @@
+transposition distance 3 21
+transposition distance 4 75
+transposition distance 5 217
+transposition distance 6 693
+transposition distance 7 1905
+transposition distance 8 5610
+overlap 4 boards 90 p 1/90 relative second moment 5/4
+overlap 5 boards 2040 p 13/2040 relative second moment 527/507
+spare row 4 1 24 216 288 spare counts 9 9
+spare row 4 2 216 576 1728 spare counts 2 4
+spare row 4 3 576 576 2592 spare counts 1 1
+spare row 5 2 5280 66240 190080 spare counts 12 13

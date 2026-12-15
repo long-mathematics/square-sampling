@@ -1,0 +1,6 @@
+2 2 2 0 chord and degree checks passed
+path identity passed, uncorrected mass and multiplicities Counter({Fraction(1, 2): 2})
+3 66 12 216 chord and degree checks passed
+path identity passed, uncorrected mass and multiplicities Counter({Fraction(5, 96): 12})
+4 7488 576 27648 chord and degree checks passed
+path identity passed, uncorrected mass and multiplicities Counter({Fraction(3173, 2985984): 432, Fraction(163, 248832): 144})

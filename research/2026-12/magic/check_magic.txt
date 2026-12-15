@@ -1,0 +1,9 @@
+Fourth moments: 15 exact tests passed
+Weighted correction: 864 histories, f = 0.5250148103718824 final per-square mass 1/18432
+3 log residuals 1.27901 3.62771 S/M 9.0 asymptotic 127.235 baseline mean attempts 36.0
+4 log residuals 1.19382 2.8349 S/M 78.055 asymptotic 536.165 baseline mean attempts 5066.182
+5 log residuals 0.30856 -0.12645 S/M 2103.277 asymptotic 1636.246 baseline mean attempts 842984.555
+6 log residuals 0.16767 -0.27661 S/M 5327.884 asymptotic 4071.504 baseline mean attempts 67476927.325
+Sample validity: 6 tests passed
+Exact enumeration at order 3 8 squares, each mass 1/288
+Exact enumeration at order 4 7040 squares, each mass 1/35665920

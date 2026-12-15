@@ -1,0 +1,97 @@
+\hh{Appendix C\quad A uniform bound on ordered factorizations}
+Write $\operatorname{per}$ for the permanent and $\operatorname{tr}$ for the trace. We first prove a spectral bound valid without any expansion hypothesis.
+
+\begin{theorem}\label{spectral}
+For an $n$ by $n$ complex matrix $M$ with singular values $s_i\le1$ and any real $r\ge2$,
+\[
+ |\operatorname{per} M|\le
+ \exp\left(-n+O\left(\frac nr+\sum_i s_i^2+
+                   \log r\sum_i s_i^4\right)\right).
+ \tag{7}
+\]
+The implicit constant is absolute.
+\end{theorem}
+
+\textbf{Gaussian rotation estimate.} For a real standard Gaussian vector $g$ and smooth real $h$ with $\sup\|\nabla^2 h\|_{\rm op}\le\eta$ sufficiently small and $\sup\|\nabla^2 h\|_F\le L$, we have
+\[
+ \log\E e^{h(g)}\le \E h(g)+O\big(\|\E\nabla h(g)\|^2+L^2\big).
+ \tag{8}
+\]
+Here $\|\cdot\|_F$ is the Frobenius norm. To see this, use the Maurey--Pisier rotation argument [8] twice. For a vector-valued map $v$, independent copy $g'$ and convex $\Phi$, Jensen gives
+\[
+ \E\Phi(v(g)-\E v(g))\le
+ \E\Phi\big((\pi/2)Dv(g)g'\big).
+\]
+Indeed subtract $v(g')$, integrate the derivative along $g\sin t+g'\cos t$ for $0\le t\le\pi/2$, and average. The position and velocity are independent standard Gaussians at each $t$. Taking $v=h$, $\Phi=\exp$, and integrating in $g'$ bounds $\E e^{h-\E h}$ by $\E e^{a\|\nabla h\|^2}$ with $a=\pi^2/8$. Separate the mean by doubling both squared norms. The same inequality with $v=\nabla h$ and $\Phi(z)=\exp(2a\|z\|^2)$ bounds the centered factor by
+\[
+ \E \exp\big(2a(\pi/2)^2\|\nabla^2 h(g)g'\|^2\big)\le e^{O(L^2)}.
+\]
+To check the last step, diagonalize conditional on $g$. For each eigenvalue $\lambda$ the factor is $(1-4a(\pi/2)^2\lambda^2)^{-1/2}\le e^{O(\lambda^2)}$ for small $\eta$. This proves (8).
+
+\textbf{A majorant for the logarithm.} Set $t=|z|^2$, $u(z)=||z|-1|$ and
+\[
+ F_0(z)=p(t)=t-1-\frac{3(t-1)^2}{2(1+2t)}.
+\]
+Then $\log |z|^2\le F_0(z)\le |z|^2-1-\tfrac34 u(z)^2$ since $(p(t)-\log t)'=(t-1)^3/[t(1+2t)^2]$. The derivatives in the real plane of orders two through four are bounded and
+\[
+ \Delta F_0(z)=\frac{4(t-1)^2(2t+7)}{(1+2t)^3}=O(u(z)^2).
+\]
+
+\newpage
+\textbf{The small eigenvalues.} Let $Y$ be a circular complex Gaussian with covariance $C\ge0$ of operator norm at most a small absolute $\delta$. Let $x$ be fixed with $Cx=0$. We claim
+\[
+ \log\E\prod_{i=1}^n |x_i+Y_i|^2
+ \le \|x\|^2-n+O(\operatorname{tr} C^2).                    \tag{9}
+\]
+Represent $Y$ in real coordinates as $Tg$, so $TT^\top$ is the realification of $C/2$. In particular $T^\top x=0$, $\|T\|_{\rm op}^2\le\delta/2$ and $\operatorname{tr}((TT^\top)^2)=\operatorname{tr}(C^2)/2$. Put $D_x=\sum_i u(x_i)^2$ and $h(g)=\sum_i F_0(x_i+Y_i)$. Taylor expansion through degree three, using vanishing odd moments, gives
+\[
+ \E h = \sum_i \big[F_0(x_i)+(C_{ii}/4)\Delta F_0(x_i)+O(C_{ii}^2)\big]
+ \le \|x\|^2-n-(3/4-O(\delta))D_x+O(\operatorname{tr} C^2).
+\]
+For the gradient, $\|\nabla F_0(z)-2z\|\le O(u(z))$ since the difference vanishes on the unit circle and is Lipschitz. The mean of each gradient differs from the gradient at $x_i$ by $O(C_{ii})$ by Taylor expansion. The term $2x$ is killed by $T^\top$, so
+\[
+ \|\E\nabla h\|^2\le O(\delta)\big[D_x+\operatorname{tr} C^2\big].
+\]
+The Hessian is $T^\top J T$ with $J$ block diagonal of bounded operator norm. Thus its operator norm is $O(\delta)$ and its squared Frobenius norm is $O(\operatorname{tr} C^2)$ by Cauchy--Schwarz on $\operatorname{tr}(JTT^\top JTT^\top)$. Taking $\delta$ sufficiently small, (8) proves (9).
+
+\textbf{Proof of (7).} Put $\alpha=1-1/r$ and write $M=U\Sigma V^*$ in singular value form. For a standard circular Gaussian $z$ with $\E zz^*=\mathrm{Id}$, take $L=U\sqrt{\alpha\Sigma}\,z$ and $R=V\sqrt{\alpha\Sigma}\,z$. The complex Gaussian moment rule gives
+\[
+ \operatorname{per}(\alpha M)=\E\prod_i L_i\overline{R_i}.
+\]
+This follows also by expanding and using $\E z_i^a\overline{z_i}^{\,b}=\mathbf1_{a=b}a!$. Apply Cauchy--Schwarz. For either of the two factors split the vector into $X+Y$ by eigenvalues of its covariance above $\delta$ and at most $\delta$, respectively. They are independent, with orthogonal supports. Conditional on $X$, (9) bounds the product moment by $\exp(\|X\|^2-n+O(\sum s_i^2))$. Now
+\[
+ \E e^{\|X\|^2}=\prod_{\alpha s_i>\delta}(1-\alpha s_i)^{-1}
+ \le r^{\delta^{-4}\sum_i s_i^4}.
+\]
+Taking the geometric mean and paying $\alpha^{-n}\le e^{2n/r}$ proves (7). \hfill$\square$
+
+\newpage
+\begin{theorem}\label{count}
+Uniformly in simple $d$-regular bipartite graphs $G$ with $n$ vertices on each side and $1\le d\le n$, the number of ordered factorizations satisfies
+\[
+ n\log(d!)-nd\ \le\ \log F(G)\
+ \le\ n\log(d!)-nd+O(n\log(2d)).
+\]
+\end{theorem}
+\begin{proof}
+The lower bound was given in Section 2. Draw a uniform ordered factorization. Reveal matchings in order, writing $A_r$ for the unnormalized bipartite adjacency matrix of the remaining $r$ colors. Each next matching belongs to a set of size $\operatorname{per} A_r$. The chain rule for entropy gives
+\[
+ \log F(G)\le\sum_{r=1}^d \E\log\operatorname{per} A_r.
+\]
+Conditional on the unordered factorization, the remaining colors are a uniform $r$-subset. For every fixed factorization we have
+\[
+ \E\operatorname{tr}\big((A_r A_r^\top/r^2)^2\big)
+ \le \frac{n}{d}+\frac{4n}{r^2}.                              \tag{10}
+\]
+To verify this count the ordered walks $i,j,i',j',i$ contributing to the unnormalized trace, with $i,i'$ on the left. Those with $i=i'$ or $j=j'$ contribute $2nr^2-nr$. Among walks on four vertices a repeated color must be on opposite edges. In $G$ there are at most $2nd(d-1)$ such walks. Specify the opposite pair, an edge of it and the next edge. The repeated color forces the next edge, and the last is then prescribed. Each walk uses at least two colors, so its survival probability is at most $r(r-1)/(d(d-1))$ for $d\ge2$. There are at most $nd(d-1)^2$ walks with four distinct colors, each surviving with probability at most $(r/d)^4$. Dividing by $r^4$ proves (10) (the case $d=1$ is immediate).
+
+The matrix $M=A_r/r$ is a contraction since it is an average of permutation matrices. Its squared Frobenius norm is $n/r$. Applying (7) and (10) for $r\ge2$ gives
+\[
+ \E\log\operatorname{per} A_r
+ \le n\log r-n+
+ O\left(\frac nr+\frac{n\log r}{d}+\frac{n\log r}{r^2}\right).
+\]
+The term for $r=1$ is zero. The errors sum to $O(n\log(2d))$, as claimed.
+\end{proof}
+
+The averaging in (10) is essential to the use of (7) here. For example a union of disjoint $K_{r,r}$ has normalized fourth trace $n/r$. Applying that worst-case estimate separately at every degree would again allow an error of order $n\log^2(2d)$.

@@ -1,0 +1,242 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{sea}{HTML}{096660}\definecolor{ink}{HTML}{173151}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Cycle merging and the Jacobson--Matthews walk}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} COMBINATORICS \enspace / \enspace PROBABILITY}
+\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace 15 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Latin squares and mixing}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hh}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\smallskip\noindent}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\newcommand{\En}{\mathcal E}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\grp}{\Gamma}
+{\raggedright\color{ink}\sffamily\bfseries\LARGE Cycle merging and a polynomial reduction for the Jacobson--Matthews walk\par}
+\medskip
+\noindent\textbf{Research draft for audit.} We prove a polynomial bound on the time needed to reach a proper square where two prescribed rows form a single cycle and every pair on every axis has at most logarithmically many cycles. We then compare the spectral gap with the gap of the return chain on this set, modulo relabeling. The unrestricted rapid-mixing problem remains open here.
+
+\hh{1\quad A smaller state space for the question}
+Let $P$ be the half-lazy signed walk of order $n\ge3$ [1], with stationary law $\pi$ and energy $\En(f)=\langle f,(I-P)f\rangle_\pi$. In a proper square $s$ two rows $A,B$, regarded as bijections from columns to symbols, give a derangement $B^{-1}A$. Count its cycles, including 2-cycles. By permuting the axes one has the same definition for columns and symbols. Put
+\[
+ H=\{s\text{ proper with a single cycle for rows 1 and 2}\},\qquad
+ K=\lceil16\log_2 n\rceil,
+\]
+and let $B_*$ be the subset of $H$ where all $3\binom n2$ counts are at most $K$.
+Take the trace on $B_*$, recording the next visit at a strictly positive time, including an immediate hold. Project it to orbits under arbitrary permutations of columns and symbols and permutations of rows fixing 1 and 2 individually. Call the result $T$.
+\begin{theorem}\label{main}
+For every real function on the signed states,
+\[
+ \|f\|_\pi^2\le 1600n^{10}\En(f)+16n^3\sum_{s\in B_*}\pi(s) f(s)^2 .
+ \tag{1}
+\]
+In particular $B_*$ is nonempty, and with gap one for a one-point chain,
+\[
+ \boxed{\quad \frac{1}{1600n^{10}+16 n^3/\gap(T)}
+      \le \gap(P)\le\gap(T).\quad}                         \tag{2}
+\]
+The worst expected hitting time of $B_*$ is $O(n^{12}\log n)$ steps. For $H$ without the simultaneous cycle restrictions the corresponding powers $10,12$ can be replaced by $6,8$.
+\end{theorem}
+The quotient admits representatives with first rows $j\mapsto j$ and $j\mapsto j+1$ modulo $n$. The remaining rows factor $K_{n,n}$ with a fixed Hamilton cycle removed. They are considered up to row order and simultaneous cyclic shifts. Orbit masses include stabilizers. The transition law still uses signed excursions. Section 9 gives a second equivalent chain on the Hamiltonian slice with explicit transitions and no return-time simulation.
+
+\newpage
+\hh{2\quad A flow on proper squares}
+The classical joining method of Cavenagh, Greenhill and Wanless [2] compares counts of cycle types and gives a polynomial lower bound on the proportion in $H$. We need control for individual intermediate squares. We use their row and column flips with a marked column and a specified distribution of joins.
+
+Fix the first two rows $A,B$ and mark column 0. At the current proper square let $C$ be the cycle of $\sigma=B^{-1}A$ containing 0, and write $a=|C|$. Stop when $a=n$. Otherwise choose $i$ uniformly in $C$ and $j$ uniformly outside $C$, independently.
+\begin{enumerate}
+\item In the column permutation taking the entry of column $i$ in a row to its location in column $j$, check whether rows $A,B$ belong to the same cycle. If so, interchange $A,B$ on the whole row cycle $C$.
+\item Interchange columns $i,j$ on the column cycle containing row $A$.
+\end{enumerate}
+The preparatory flip reverses $C$, preserving its vertices. It transposes two images in the permutation of rows defined by $i,j$, splitting the common cycle. Thus the column flip affects $A$ and avoids $B$ in both cases. It changes the current row permutation $\widetilde\sigma$ to $\widetilde\sigma(i\,j)$, joining the two chosen cycles. Other row cycles are unchanged. Each flip preserves properness and $a$ increases by at least two. The number of joins equals the original cycle count minus one.
+
+\textbf{Counting backward.} Fix an output $y$ whose marked cycle has size $b$, and prescribe a predecessor size $a<b$. For a possible ordered pair $i,j$ the preceding column flip is undone uniquely by flipping the cycle through $A$. In the output permutation $\sigma_y$, undoing the transposition cuts off the marked part
+\[
+ \sigma_y(j),\,\sigma_y^2(j),\,\ldots,\,\sigma_y^a(j)=i.
+\]
+The segment contains column 0. Thus there are at most $a$ choices of $j$, each determining $i$. The optional row flip contributes at most a factor two since the cut determines $C$. This bounds the number of labeled reverse choices by $2a$, with no multiplicities from the other cycles.
+
+\textbf{Weighted visits.} Start a unit of mass at every proper square. On each join multiply mass by $z\ge1$ in addition to the transition probability. Let $L_b(z)$ be the maximum mass visiting a particular square of marked size $b$ at join boundaries, including starts and stops. An empty level contributes zero. The reverse count gives
+\[
+ L_b(z)\le 1+\sum_{a=2}^{b-1}\frac{2z}{n-a}L_a(z)
+ \le \prod_{a=2}^{b-1}\left(1+\frac{2z}{n-a}\right).
+ \tag{3}
+\]
+The second bound follows by induction and telescoping the products.
+
+\newpage
+\hh{3\quad Transport cost and a weighted tail}
+For $z=1$ formula (3) gives $L_a(1)\le n(n-1)/[(n-a+1)(n-a+2)]$. For $z=2$ it gives $L_n(2)\le\binom{n+2}4\le n^4$. Write $Y_s$ for the endpoint of the unweighted routing from $s$, and $\kappa(s)$ for the initial number of cycles. Thus for every $y\in H$,
+\[
+ \sum_s\PP(Y_s=y)\le n^2,\qquad
+ \sum_s 2^{\kappa(s)-1}\PP(Y_s=y)\le n^4.                    \tag{4}
+\]
+Here and below, unqualified sums over $s$ run over proper squares.
+
+Let $R(f)$ sum squared differences over all proper starts and all individual row cycle flips, counting the row pair as unordered. Define $C(f)$ similarly for column flips. Section 4 proves that each is at most $2Z\En(f)$, where $Z$ is the total degree of the nonholding multigraph.
+We claim
+\[
+ \sum_s\E(f(s)-f(Y_s))^2\le 24 n^2 Z\En(f).                  \tag{5}
+\]
+On each path give each flip at predecessor size $a$ weight $(n-a)^{-2}$. These weights sum to less than four because sizes increase strictly and there are at most two flips per join. Weighted Cauchy--Schwarz costs at most four times the sum of $(n-a)^2$ times squared flip differences.
+
+At a row flip the coefficient before this factor four is at most $(n-a)^2L_a(1)\le n^2$ since all choices at the same square use the same preparatory flip if any. For a fixed column flip at a specified intermediate square, its unordered pair determines the ordering since precisely one column is on the marked cycle. The marked size is still $a$. There are at most two possible states before the preparatory flip. Thus its coefficient is at most $2(n-a)^2L_a(1)/(a(n-a))\le 2n^2$. This yields $4n^2(R(f)+2C(f))$, proving (5).
+
+\textbf{A tail under squared function values.} Let $\Bad_k$ consist of proper squares with some pair on some axis having more than $k$ cycles. Put $D=n^2(n-1)$. For each pair use $f(s)^2\le2(f(s)-f(Y_s))^2+2f(Y_s)^2$ on the corresponding bad starts. The endpoint term gains $2^{-k}$ by (4). Multiplying by $D/Z$ and summing over pairs gives
+\[
+ \sum_{\Bad_k}\pi(s) f(s)^2
+ \le 72 n^7\En(f)+ 3n^6 2^{-k}\|f\|_\pi^2.                  \tag{6}
+\]
+Here $k$ is a nonnegative integer. This controls rare sets even when the function is unbounded after normalization. Ordinary counting bounds only control the special case $f=1$.
+\newpage
+\hh{4\quad From proper flips to the signed walk}
+The incidence array has all line sums one, with entries zero or one apart from a single $-1$ when improper. A nonholding move starts at a uniform zero if proper and at the negative if improper. Select a uniform positive neighbor along each axis independently and add the alternating unit cube, adding one at the initial corner. Reversal pairs choices. Thus if $\mathcal A,\mathcal I$ are the proper and improper sets, respectively,
+\[
+ Z=D|\mathcal A|+8|\mathcal I|,\quad
+ \pi(x)=\deg(x)/Z,\qquad
+ \En(f)=\frac1{2Z}\sum_{\{x,y\}\ {\rm move}}(f(x)-f(y))^2,
+\]
+counting parallel copies. We detail the two-row chord argument [3] for the normalizations.
+
+Fix the other $n-2$ rows of the square and require them to be proper. The available column--symbol graph is 2-regular. Select a cycle of length $2q$ and fix the alternating assignments to the two rows on every other cycle. This defines a channel. Its proper ends are the two orientations on the chosen cycle. In an improper state pair the negative row with either row positive on the same column--symbol line. Cancel the opposite entries in this pair. Their location is a chord outside the available graph. Alternation fails just at the chord ends, since at each both incident edges belong to the negative row. The ends must be on the same cycle by parity.
+
+Relative to one orientation the reversed edges form one odd arc of length $2j+1$ with $1\le j\le q-2$. Conversely each such arc gives one interior state by adding the signed chord. At each interior level there are $b=2q$ arc starts in a fixed direction. From an interior state the cube choices within the pair select one incident edge at each chord end. They shrink the arc at both ends, extend it at both ends, or translate by one edge in either direction. At the boundaries the chord cancels an edge, yielding a proper end. Consequently the two ends at levels $0,q-1$ are joined by $b$ edge-disjoint paths of length $m=q-1$, visiting each interior vertex once in total. For $q=2$ these are four parallel moves. The horizontal edges are extra.
+
+Each move specifies its two rows and the affected cycle, so the channels partition the moves for this axis. Write $\Delta_h$ for the endpoint difference in channel $h$. By Cauchy--Schwarz on the paths,
+\[
+ \En(f)\ge\frac1{2Z}\sum_h\frac b m \Delta_h^2
+ \ge \frac1Z\sum_h\Delta_h^2=\frac{R(f)}{2Z}.
+\]
+Permuting axes proves the same bound for $C(f)$ and for symbol flips.
+
+\newpage
+\hh{5\quad Transfer to a prescribed set}
+Within a channel the degrees are $b$ at each end and four at each interior state. Its volume is $W_h=2b(2q-3)$. Draw the channel with probability $W_h/Z$, a state $X$ proportional to local degree, and independently given the channel a uniform proper end $S$. Then $X\sim\pi$ and $\PP(S=s)\le D(2n-3)/Z$. Conditional on a level, $X$ is given by a uniform choice of one of the $b$ paths at that level. From level $j$ the Cauchy--Schwarz costs along one path to its ends are $j$ and $m-j$. Averaging gives at most $m/(2b)$ times the sum of squared path-edge differences in the channel. Multiplication by the channel weights yields
+\[
+ \E(f(X)-f(S))^2\le4(n-1)^2\En(f).
+\]
+Use this estimate, then (5) and the first inequality of (4). With $M_F(f)=\sum_{s\in F}\pi(s)f(s)^2$ this gives
+\begin{align*}
+ \|f\|_\pi^2
+ &\le 8(n-1)^2\En(f)+\frac{2D(2n-3)}Z\sum_s f(s)^2\\
+ &\le [8(n-1)^2+96D(2n-3)n^2]\En(f)+4(2n-3)n^2 M_H(f)\\
+ &\le 200 n^6\En(f)+8 n^3 M_H(f).                         \tag{7}
+\end{align*}
+Now $M_H\le M_{B_*}+M_{\Bad_K}$. By (6) the term to absorb into the left side is bounded by $24n^9 2^{-K}\|f\|_\pi^2\le\frac12\|f\|_\pi^2$. This proves (1). In particular $\pi(B_*)\ge1/(16n^3)$ by testing $f=1$.
+
+\textbf{Hitting times.} For $F=B_*$ or $H$, apply the relevant inequality to functions vanishing on $F$. Write $L=1600n^{10}$ or $200n^6$, respectively. The killed kernel on $F^c$ has norm at most $1-1/L$ since the half-lazy kernel is positive semidefinite. For any initial state $x$ and $\tau_F=\min\{t\ge0:X_t\in F\}$,
+\[
+ \PP_x(\tau_F>t)\le\min\{1,\pi(x)^{-1/2}\exp(-t/L)\}.
+\]
+Summing gives $\E_x\tau_F\le O(L(1+\log(1/\pi_{\min})))$. A state can be encoded by one symbol per cell and the location and three symbols of at most one exceptional cell. Hence $\log(1/\pi_{\min})=O(n^2\log n)$. This proves the hitting bounds for the actual walk. The paths in Section 2 were only used in the energy estimate.
+
+\newpage
+\hh{6\quad Removing labels and proving the comparison}
+Let $\grp$ permute the columns, symbols and rows other than the first two, and denote group averaging by $\Pi$. Since $P$ commutes with $\Pi$, energy and variance split orthogonally. We first prove
+\[
+ \|g\|_\pi^2\le 20 n^3\En(g)\qquad(\Pi g=0).
+ \tag{8}
+\]
+On each proper orbit, pull $g$ back to the product of the three symmetric groups. The variance is the mean square. Tensorize the random transposition gap $2/(r-1)$ on $r$ letters for distinct unordered pairs [4], skipping singleton factors. This costs $1/(2r)$ times the sum over transpositions of the expected squared differences. For a fixed pair of row slots and frozen other rows the proper orientations are independent fair bits. Interchanging rows complements all bits, whose mean squared difference is at most the sum for individual bit flips. Indeed each Walsh character on $j$ bits contributes $4\mathbf1_{j\text{ odd}}$ against $4j$. Apply this after summing over all proper squares and use Section 4 for each axis. We get
+\[
+ \sum_s g(s)^2\le Z\left(\frac2n+\frac1{n-2}\right)\En(g).
+\]
+The first inequality of Section 5 now gives (8), since $2/n+1/(n-2)\le5/n$.
+
+For $F=B_*$ let $P_F$ denote the return kernel. For $u$ on $F$ the function $\widehat u(x)=\E_x u(X_{\tau_F})$ is harmonic outside $F$ and equals $u$ on $F$. Orthogonality to functions vanishing on $F$ in the energy inner product gives the trace identity
+\[
+ \inf_{f|_F=u}\En(f)=\En(\widehat u)
+     =\pi(F)\En_{P_F}(u).
+\]
+The second equality follows by evaluating $(I-P)\widehat u$ on $F$. The return law is reversible for $\pi(\cdot\mid F)$. Projection to $\grp$-orbits is a Markov kernel by equivariance, and its form is the restriction to invariant functions. Since $\Var_\pi\widehat u\ge\pi(F)\Var_{\pi(\cdot\mid F)}u$, one obtains $\gap(P)\le\gap(T)$.
+
+For invariant $f$, subtract its mean on $F$ in (1). The mass term is then at most $\En(f)/\gap(T)$ before multiplying by $16n^3$, by the trace identity. Apply (8) to the orthogonal complement to finish (2). Using (7) instead gives the assertion for $H$ with constants $200,8$. All the chains are half-lazy or have holding probability at least one half, and orbit masses are at least $\pi_{\min}$. The usual reversible bounds therefore give polynomial equivalence of total variation mixing times at fixed accuracy. \hfill$\square$
+
+\newpage
+\hh{7\quad What remains after the reduction}
+\textbf{The residual board.} Identify columns and symbols with $\mathbb Z/n\mathbb Z$. Using the first row to identify them, relabel so that the second row is $j\mapsto j+1$. This is possible exactly on $H$, since all $n$-cycles are conjugate. Any remaining relabeling fixing the first two rows must use the same permutation on columns and symbols, commuting with the shift. That permutation is itself a cyclic shift, being determined by the image of 0. The other $n-2$ row matchings factor the graph
+\[
+ G_n=K_{n,n}\setminus\{(j,j),(j,j+1):j\in\mathbb Z/n\mathbb Z\}.
+\]
+For $B_*$ retain just the factorizations that meet the count condition after adding the two prescribed matchings. The resulting orbits are weighted in proportion to their labeled sizes. A step of the quotient can be sampled from any representative by running the original chain until its next visit and returning the orbit. Membership can be tested by polynomially many operations. The hitting bounds imply a polynomial expected cost per such step.
+
+\textbf{A two-row inequality.} If $f$ on signed states restricts on proper squares to \emph{any} function of the first two rows, then
+\[
+ \Var_\pi f\le 200 n^6 \En(f).                             \tag{9}
+\]
+Indeed the group average $\Pi f$ is constant on $H$ by transitivity on ordered Hamiltonian row pairs. Subtract that constant and use (7), then apply (8) to $f-\Pi f$. The values on improper states are arbitrary. The same conclusion holds for any pair of parallel slices. This is a Rayleigh bound and does not require that the subspace be invariant under $P$.
+
+\textbf{Obstructions to mixing.} For a set $U$ disjoint from $B_*$, (1) applied to its indicator gives
+\[
+ \sum_{x\in U}\pi(x)P(x,U^c)\ \ge\ \frac{\pi(U)}{1600n^{10}}.
+\]
+More generally if the left side is at most $\pi(U)/(3200n^{10})$, then $\pi(U\cap B_*)\ge\pi(U)/(32n^3)$. This holds for every choice of the distinguished pair, including pairs of columns or symbols. In particular a small set cannot be dismissed solely on the basis of its stationary probability. Equation (6) uses the energy cost of being concentrated on that set.
+
+\textbf{The missing estimate.} A polynomial Poincar\'e bound for $T$ would finish the problem. The return kernel allows the two distinguished rows to break during excursions. Its moves need not be local in $G_n$. Neither connectivity of factorizations of $G_n$ nor the bound on the duration of excursions supplies the needed bound for the distribution of return locations.
+
+\newpage
+\hh{8\quad Extension to restricted boards}
+The flow count also applies inside a fiber with arbitrary columns frozen. Suppose $d$ columns are free and at least one completion exists. In the two specified rows draw directed edges from the first symbol to the second in each free column. The graph has indegrees and outdegrees at most one. Apart from isolated vertices it consists of directed cycles and directed paths. The starting and ending symbol sets of the paths are determined by the frozen columns.
+
+If there are no paths, mark one free column and use the earlier algorithm on $d$ columns. If there are paths, mark the union of \emph{all path edges} as the receiving set. Take $i$ uniformly among its $a$ edges and $j$ uniformly among the remaining $d-a$ cycle edges. If necessary flip the closed cycle through $j$ to separate the two rows in the column permutation. This only interchanges entries within the free columns. The column flip through the first row exchanges the tails of edges $i,j$. It inserts the closed cycle into the path of $i$, increasing $a$ by its length. Stop when all edges lie on paths.
+
+For the reverse count at size $b$, let the size before insertion be $a$ and put $l=b-a$. In the resulting path order, the $l$ inserted edges start with $j$ and are followed by $i$. A path of length $t$ gives at most $(t-l)_+$ such segments. Summing over paths gives at most $b-l=a$ because at least one path must contain $l+1$ edges for a valid split. The optional flip contributes the same factor two. Thus (3) holds with $n$ replaced by $d$ and the product starting at 1. In particular the maximum terminal load is at most $d(d+1)/2$. When $d=0$ there is no operation.
+
+Let $R_0,C_0$ denote the sums of squared differences for row cycle flips and column cycle flips confined to the free columns, taken over all completions. For $d\ge1$ the same weighted Cauchy--Schwarz proof gives
+\[
+ \sum_s \E(f(s)-f(Y_s))^2\le4d^2(R_0(f)+2C_0(f)).
+\]
+In the path case the preparatory flip may vary with $j$. At any one flip the total choice probability is at most one, which is all the row estimate requires. A column pair still determines its ordering uniquely at the intermediate state. This argument controls the cost of removing closed cycles. The endpoint can still contain many different orders of the symbols along open paths.
+
+\newpage
+\input{split-kernel.tex}
+\newpage
+\hh{10\quad Verification and sources}
+The accompanying script checks the marked, unrestricted construction. It enumerates all labeled Latin squares of orders 3 through 5, computes the visits at $z=1,2$ using rational arithmetic, and checks reversal, growth of the marked cycle, both visit bounds and conservation of unweighted mass. It uses seeded examples to test inverse enumeration at larger orders. It does not compute or certify the spectral gap.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Squares & In $H$ & Direct joins & With preflip & Max.\ terminal load\\
+\midrule
+3&12&12&0&0&1\\
+4&576&288&576&576&2\\
+5&161280&103680&172800&172800&$5/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is for $z=1$. The seeded tests of orders $6$ to $30$ checked 12,144 labeled reverse choices. Run \texttt{python3 merge\_check.py} under standard Python 3.10 or later, with assertions enabled. Also run \texttt{python3 hamilton.py} in the same directory. This second script compares the total forward mass at every terminal square with a separate reverse enumeration from that square, for a fixed mark and orders 3 through 5. All 103,980 terminal comparisons agree exactly. The same script checks that 18,000 seeded calls to the labeled kernel and additional probes of its middle update preserve the required constraints through order 32. The tests interleave the probes with calls to the kernel. The change counts in the transcript are not convergence estimates.
+
+The archive includes both transcripts. The immutable Python reference copies whole rows during a column flip and can take quadratic work per flip. The faster implementation bound assumes mutable entries, inverse indices and a log of updates to roll back on rejection. Compile \texttt{jm-merge.tex} twice with pdfLaTeX.
+
+\hh{Relation to earlier work}
+The individual joins and comparison of cycle counts are classical [2]. In particular [2, Lemma 4.4] already gives the lower bound $2/n^2$ on the probability of a Hamiltonian pair in a uniform proper square. More recent work [5] gives logarithmic tail bounds for the number of cycles by refined comparisons. Here the pointwise visit bound, including the cost of the preparatory flip, is used to control paths weighted by a test function and hence hitting and return times. The proof does not require an asymptotic enumeration theorem. The polynomial reduction does not establish an inverse-polynomial gap for the return chain.
+
+\hh{References}
+\small
+[1] M. T. Jacobson and P. Matthews, \emph{Generating uniformly distributed random Latin squares}, Journal of Combinatorial Designs \textbf{4} (1996), 405--437. See also \href{https://maths.qmul.ac.uk/~pjc/bcc/allprobs.pdf}{BCC Problem 18.8}, p.~51.
+
+[2] N. J. Cavenagh, C. Greenhill and I. M. Wanless, \href{https://users.monash.edu.au/~iwanless/papers/randLS2rowRSA.pdf}{\emph{The cycle structure of two rows in a random Latin square}}, Random Structures \& Algorithms \textbf{33} (2008), 286--309, especially Sections 3--4.
+
+[3] I. Beltran Ferreiro, \href{https://upcommons.upc.edu/server/api/core/bitstreams/aa93d1b5-a6f3-4b67-bc14-e883aecf61f3/content}{\emph{A Markov chain algorithm for sampling 1-factorizations of complete graphs}}, master's thesis, Universitat Polit\`ecnica de Catalunya, 2025, Chapter 3.
+
+[4] P. Diaconis and M. Shahshahani, \emph{Generating a random permutation with random transpositions}, Zeitschrift f\"ur Wahrscheinlichkeitstheorie und Verwandte Gebiete \textbf{57} (1981), 159--179. The gap for sampling with replacement is $2/r$, giving $2/(r-1)$ on removing the hold.
+
+[5] L. Kopfov\'a, M. Kwan, R. Montgomery and K. Petrova, \href{https://arxiv.org/abs/2611.24564}{\emph{Asymptotic probabilities in random Latin squares}}, arXiv:2611.24564 (2026), Section 3.
+\end{document}

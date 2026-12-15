@@ -1,0 +1,4 @@
+n,k 3 1 signed 66 pinned 24 orbits 5 directed entries 25 reversible and connected
+n,k 3 2 signed 66 pinned 7 orbits 7 directed entries 43 reversible and connected
+n,k 4 1 signed 7488 pinned 1980 orbits 12 directed entries 124 reversible and connected
+n,k 4 2 signed 7488 pinned 472 orbits 59 directed entries 953 reversible and connected

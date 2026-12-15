@@ -1,0 +1,400 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{sea}{HTML}{096660}\definecolor{ink}{HTML}{173151}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={An upper bound for Jacobson--Matthews mixing}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} COMBINATORICS \enspace / \enspace PROBABILITY}
+\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace 15 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Latin squares and mixing}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hh}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\smallskip\noindent}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+
+\newcommand{\En}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal F}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\nexp}{\exp(O(n\log(2n)))}
+
+{\raggedright\color{ink}\sffamily\bfseries\LARGE An upper bound for Jacobson--Matthews mixing by splitting the colors of a bipartite graph\par}
+\medskip
+\noindent\textbf{Research draft, for independent audit.}
+The Jacobson--Matthews problem [1,2] asks for the convergence rate of a walk on signed Latin squares. We give a bound exponential in $O(n\log^2(2n))$ for its relaxation time. This is subexponential in the number of cells. The question of polynomial mixing in $n$ remains open in this draft. No recent asymptotic enumeration formula or perfect sampler is required.
+
+\begin{theorem}\label{main}
+For the half-lazy signed walk $P$ of order $n\ge3$ and $0<\varepsilon<1/2$,
+\[
+ t_{\rm mix}(\varepsilon)\le \exp\big(O(n\log^2(2n))\big)\log(1/\varepsilon).
+\]
+The bound also holds for the nonlazy version.
+\end{theorem}
+
+\textbf{Method.} A square is a proper edge coloring of $K_{n,n}$ by $n$ colors. The parts of the graph are columns and symbols. Each color is a row, hence a perfect matching. Split the colors into two nearly equal sets. The union of the red matchings is a regular subgraph $H$. Given $H$, the two factorizations are independent, and we recurse in parallel by a conditional variance inequality. To control differences between conditional means, we route between regular subgraphs, then lift short changes of $H$ to recolorings involving a bounded number of colors at a time. A final comparison to signed moves is done only at the root.
+
+\textbf{Size of losses.} Write $B=\nexp$ for a bound whose absolute constant may increase under a fixed number of products. The routing and lifting estimates each cost at most $B$ per level. We also use a uniform estimate for the number $F(G)$ of ordered factorizations of every simple $d$-regular bipartite graph on two shores of size $n$,
+\[
+ \log F(G)=n\log(d!)-nd+O(n\log(2d)).
+\]
+Appendix C proves this via a Gaussian permanent inequality and a fourth-moment calculation for a random subset of colors. Using only classical permanent bounds in this step gives the weaker mixing exponent $O(n\log^3(2n))$. The recursion has $O(\log(2n))$ levels.
+
+\textbf{Two different path problems.} Section 3 routes only the binary red/blue subgraphs. Section 4 transports their full colorings. The original pair of full squares is never required to cover the intermediate square. Appendix B explains a limitation of that more restrictive approach. Appendix D proves a polynomial comparison for a single rectangle switch. Section 8 shows that any superpolynomial relaxation time must come from functions invariant under independent relabelings of rows, columns and symbols.
+
+\newpage
+\hh{1\quad Energy on ordered factorizations}
+Fix a simple $d$-regular bipartite graph $G$ with $n$ vertices per side, $1\le d\le n$. Write $\OO(G)$ for its proper edge colorings by $d$ fixed labels and $F(G)=|\OO(G)|$. Use the uniform law. Colors differ between $x$ and $y$ if the corresponding perfect matchings differ. Define the unnormalized local energy
+\[
+ \DD_G(f)=\frac{1}{2F(G)}
+ \sum_{x\in\OO(G)}\sum_{y:\,\#\text{ differing colors}\le 8}
+       (f(x)-f(y))^2 .
+\]
+Both sums are over proper colorings. This auxiliary form has no requirement that its row sums be probabilities. We will prove uniformly over $G$
+\[
+ \Var(f)\le \exp\big(O(n\log^2(2n))\big)\DD_G(f).
+ \tag{1}
+\]
+For $d\le8$ all pairs occur and $\DD_G=F(G)\Var(f)$.
+
+\hh{2\quad Splitting and the cost of nonuniformity}
+Let $d>8$, $k=\lfloor d/2\rfloor$ and $l=d-k$. Call the first $k$ labels red and the others blue. The red edges form a member $H$ of the set $\HH$ of spanning $k$-regular subgraphs of $G$. Its fiber has cardinality $w_H=F(H) F(G-H)$, and its law is $\mu_H=w_H/F(G)$. Every fiber is nonempty by the bipartite matching theorem. Write $m=|\HH|$.
+
+By the van der Waerden and Br\'egman bounds for permanents [4], the number of perfect matchings of a simple $j$-regular graph on these shores is between $n!(j/n)^n$ and $(j!)^{n/j}$. Deleting one matching at a time and multiplying shows for any $r$-regular such graph $J$
+\[
+ n\log(r!)-nr\ \le\ \log F(J)\
+ \le n\log(r!)-nr+O\left(n\sum_{j=1}^r\frac{\log(2j)}j\right).
+\]
+The lower estimate uses $n!\ge(n/e)^n$. Appendix C improves the error to $O(n\log(2r))$. Applying it to both factors in $w_H$ gives, with $R=\exp(O(n\log(2d)))\le B$,
+\[
+ \frac{\max_H w_H}{\min_H w_H}\le R,\qquad
+ \frac{1}{Rm}\le\mu_H\le\frac Rm.                     \tag{2}
+\]
+Let $a_H$ and $V_H$ be the conditional mean and variance of $f$ on this fiber. If $A_r$ is a valid variance constant for all $r$-regular graphs at this $n$, independence of red and blue given $H$ and variance tensorization give
+\[
+ \sum_H\mu_H V_H\le \max(A_k,A_l)\DD_G(f).
+ \tag{3}
+\]
+Indeed each term of the conditional energy changing only red or only blue colors occurs with exactly the same coefficient in the full form. This is the only recursive step.
+
+\newpage
+\hh{3\quad Routing the binary subgraphs}
+Write $H\sim H'$ if $|H\triangle H'|\le 5n$. We claim
+\[
+ \Var_{\rm unif(\HH)} a\le \frac{B}{m}
+       \sum_{H}\sum_{H'\sim H}(a_H-a_{H'})^2 .               \tag{4}
+\]
+We prove the claim by a weighted encoding, including the possibility of circuits revisiting vertices.
+
+For ordered endpoints $U,V\in\HH$, put $D_0=U\triangle V$. At each vertex $v$ there are $r_v$ edges of each difference type. Independently pair them by uniform bijections. A pairing system has probability $1/\prod_v r_v!$. It gives edge-disjoint circuits by following the pairs. Order the circuits by least edge under a fixed total order, starting each at that edge and traversing from its left endpoint. These choices depend only on the uncolored pairing. Toggle the edges of each circuit in that order from $U$ toward $V$.
+
+The resulting binary set $W$ at an intermediate time has all degrees $k$ except possibly where the current partial circuit starts and ends. To round it, orient the edges of $D_0$ from left to right when present in $W$, and in reverse otherwise. In $U$ these orientations are balanced. Each circuit is initially directed in one of its two traversal directions. Reversing a directed prefix changes divergence by two at its ends, hence changes the undirected degrees by one there. If the ends differ there is a simple directed path from the positive-divergence end to the negative one, by summing divergence on the reachable set. Reversing this path restores zero divergence. Toggle the corresponding at most $2n-1$ edges in $W$ to obtain a regular $H$, using a fixed tie rule. If already regular take $H=W$. Consecutive rounded sets differ in at most $4n-1$ edges. Endpoints are unchanged.
+
+\textbf{Load.} Fix a rounded vertex $H$. The complementary set $W'=W\triangle D_0$ also lies within $2n$ edges of some regular subgraph, by complementation on $D_0$. Record $W$ relative to $H$ and $W'$ relative to one such regular subgraph. There are at most $mB$ choices since each list has length at most $2n$ out of at most $n^2$ edges. These data determine $D_0$ and the $r_v$. In the original pairing all pairs except at most two still match opposite types in $W$ on $D_0$. Choose the exceptional pairs in polynomially many ways. The remaining pairings number at most $\prod_v r_v!$, since after their removal the two classes at a vertex have equal sizes at most $r_v$. With the step number recorded, the pairing determines the toggled prefix, hence $U,V$. Its factorial cost cancels its probability. The total expected number of visits at $H$ summed over all ordered pairs is at most $mB$. Now apply Cauchy--Schwarz on paths of length at most $n^2$ and divide by $2m^2$ to prove (4).
+
+
+\newpage
+\hh{4\quad Transport between adjacent fibers}
+Fix $H\sim H'$. For every coloring $x$ in the first fiber we construct a path of proper colorings to some member of the second. At every time, the map from $x$ to the current coloring has multiplicity at most $B$. The path has length $O(n)$ and successive colorings differ on at most four colors. We retain eight in the definition of the form for convenience.
+
+\textbf{A prescribed list of exchanges.} Decompose $H\triangle H'$ into edge-disjoint simple alternating cycles by directing the two types in opposite directions and extracting directed cycles. Make this choice independently of the coloring. Write one such cycle
+\[
+ b_0,a_1,b_1,\ldots,a_s,b_s=b_0
+\]
+with $a_i$ on the left. In order, change $a_i b_{i-1}$ from red to blue and $a_i b_i$ from blue to red. Over all cycles this takes at most $5n/2$ exchanges.
+
+\textbf{Temporary colorings.} Keep every left vertex proper. Between the first and last exchanges of a cycle the right vertex $b_0$ lacks one red color $c$ and has two of a blue color $e$. The current tip $b_i$ has two of $c$ and lacks $e$. All other incidences have the correct multiplicities. The names $c,e$ may change at each exchange.
+
+For an exchange select two red colors, including the outgoing red color and the current defective red color when present. Fill any vacancy by a fixed rule. Do the same for blue. First exchange the colors of the two edges at $a_i$. In the subgraph of the selected red pair all degrees are now two except for degree one at $b_0$ and degree three at $b_i$ if the cycle has not closed. Split the latter into vertices of degrees one and two. The result consists of even cycles and one path with both ends on the right. Alternate the two colors on each affected component. After identifying the split vertices, the duplicate color is the missing one at $b_0$ because the path has even length. For blue interchange the roles of $b_0,b_i$. At closure both subgraphs consist of even cycles. Leave unchanged all components avoiding the exchanged left vertex and the old and new tips and start, including their split copies. Those components already alternate. Fix all choices deterministically.
+
+\textbf{Multiplicity of one exchange.} Given the resulting temporary coloring, the selected pairs cost at most $d^4$ possibilities up to a constant. For each pair its previous uncolored support is recovered by reversing the exchange of the two distinguished edges between palettes. Outside the components meeting the named vertices, all previous colors are known. Within those components, delete the named vertices. Since all degrees are at most three and only constantly many vertices were named, this leaves constantly many paths, each with at most two alternating colorings. The deleted incidences have constantly many choices as well. Thus each temporary step has inverse multiplicity at most $n^{O(1)}$. Even multiplying these bounds for all steps gives at most $B$.
+
+\newpage
+\textbf{Repair used for observation.} Map each temporary coloring to a proper one. If it is already proper, leave it alone. Otherwise the $c,e$ subgraph has degree two everywhere, with two failures of alternation. They lie on the same cycle since the number of failures on each even cycle is even. Exchange $c,e$ along one of the two arcs joining the failures, restoring properness. This has polynomial inverse multiplicity since specifying the two colors, two vertices and choice of arc suffices. Repairs are applied to copies only. The next temporary step starts from the unrepaired coloring. The old and new repairs both involve only colors selected in that exchange, so consecutive observations differ on at most four colors. This completes the path construction, including its multiplicity assertion.
+
+\hh{5\quad The variance recursion}
+For a directed neighbor pair let $x_t$ be its repaired path starting at $x$ in the first fiber and ending at $x_T$ in the second. Write $x\in H$ as shorthand for membership in the fiber. Cauchy--Schwarz gives
+\[
+ w_H(a_H-a_{H'})^2
+ \le (T+2)\sum_{x\in H}\left[
+ (a_H-f(x))^2+\sum_{t<T}(f(x_t)-f(x_{t+1}))^2+
+ (f(x_T)-a_{H'})^2\right].
+\]
+The endpoint map need not be uniform. Its inverse multiplicity pays for the last term. Each $H$ has at most $B$ neighbors by counting sets of at most $5n$ toggled edges. To bound the middle term after summing over all neighbor pairs, fix a proper coloring at one observation. Its red support differs from the source $H$ by at most $5n+2n$ edges, since at most $5n$ prescribed edges were toggled and the repair arc has at most $2n$ edges. Thus there are at most $B$ possible source graphs, at most $B$ respective targets and $O(n)$ observation times. Section 4 bounds the preimages for each choice by $B$. Collecting terms gives
+\[
+ \sum_H\mu_H\sum_{H'\sim H}(a_H-a_{H'})^2
+ \le B\left[\sum_H\mu_H V_H+\DD_G(f)\right].
+ \tag{5}
+\]
+By (2), minimizing over constants, $\Var_\mu a\le R\Var_{\rm unif}a$, and $1/m\le R\mu_H$. Apply (4) and (5), and then (3) and the law of total variance. Restoring the exponent notation yields the recurrence
+\[
+ A_d\le \exp(C n\log(2n))(1+\max(A_k,A_l))
+\]
+for a single absolute $C$ and valid choices of the constants. Starting with $A_j=1$ for $j\le8$, the binary recursion proves (1).
+
+\newpage
+\hh{6\quad Comparison to signed Latin-square paths}
+Use the original walk [1]. In an incidence array every axis-parallel line sums to one and the entries are zero or one, except for a single $-1$ in an improper state. A nonholding step from a proper incidence array selects a uniform zero. From an improper one it uses the unique negative entry. Independently choose one positive neighbor on each of the three lines through this corner and update the eight corners by alternating signs, adding one at the selected corner. Reversing a cube pairs directed choices. The undirected move multigraph has degree $D=n^2(n-1)$ on proper states $A$ and eight on improper states $I$. Let $Z=D|A|+8|I|$ and let $\pi$ be the degree law. For $P$ half-lazy,
+\[
+ \En_P(f)=\frac{1}{2Z}\sum_{\{x,y\}\text{ move}}(f(x)-f(y))^2,
+\]
+with multiplicity in the undirected sum.
+
+\begin{lemma}
+Two proper squares differing on at most eight rows can be joined by a polynomial length signed path, with all but at most one additional row outside the eight unchanged at every time. The additional row may vary with time.
+\end{lemma}
+\begin{proof}
+We spell out the locality needed from the row alignment proof of Aryapoor and Mahmoodian [3, Lemmas 1--3 and Theorem 1]. Put the common rows first. Align each remaining row $R$ to its target permutation, keeping a pivot column $j$ during each discrepancy cycle. If its current pivot symbol is $s$, take the column $h$ where $s$ belongs in the target. Let $t$ be the present symbol at $h$. The donor row $V$ currently carrying $s$ at $h$ is outside the previously aligned rows, by the target column constraint. Starting proper, a cube move swaps $s,t$ in $R$ and either stays proper or leaves a negative $t$ in the donor at $j$.
+
+When starting a swap with a negative $s$ at $(U,j)$, the positive $s$ in $(R,j)$ makes $R,U$ a resolving pair. Lemma 3 of [3] performs the desired swap in $R$ with net changes confined to $R,U,V$ and any remaining negative is $-t$ at column $j$ in $U$ or $V$. When $U=V$ one cube suffices. In the distinct case the construction in [3, pp.~6--8] temporarily puts the defect in $R$, resolves it using a fourth row, performs a cycle flip on $U,V$, and undoes the temporary resolution before finishing. If the intermediate state is proper, no temporary repair is needed. The fourth row may already have been aligned, but it is restored within this swap. Appendix A gives the local construction to make this point explicit.
+
+Each swap fixes the target at $h$ and never breaks an earlier agreement in $R$. When the pivot agrees, any residual negative there has a second positive mate outside the aligned rows and $R$, by the target constraint. Resolve using that pair by [3, Lemma 1]. Each swap or repair costs $O(n)$ moves. At most $n$ swaps per row and at most eight rows suffice.
+\end{proof}
+
+\newpage
+\hh{7\quad From local paths to the mixing bound}
+For each improper $x$ select a proper resolution $r(x)$ by a two-row path of length at most $n$ (Appendix A), and take $r(x)=x$ when proper. With all but a fixed number of rows frozen there are at most $B$ signed states, even by specifying every entry of the remaining rows and the exceptional cell. Hence $Z/|A|\le B$ by counting preimages of resolutions. A fixed move lies on the resolution paths of at most $B$ starts, by specifying the pair of rows and using the same count with the other rows fixed. Cauchy--Schwarz on these paths, allowing polynomial factors for lengths, degrees and repeated visits, gives
+\[
+ \E_\pi(f(x)-f(r(x)))^2\le B\En_P(f).
+\]
+Center at the uniform proper mean and use the same preimage bound to conclude
+\[
+ \Var_\pi f\le B\big(\En_P(f)+\Var_A f\big).
+\]
+For $G=K_{n,n}$ route each ordered pair in $\DD_G$ via the preceding lemma. At a fixed traversed move the two endpoints agree with its starting state outside at most nine rows. There are $O(n^9)$ choices of the exceptional rows. Given the other rows, each column has at most $9!$ completions on those rows in a proper endpoint. This gives at most $O(n^9)(9!)^{2n}$ possible ordered pairs. Applying Cauchy--Schwarz again with $Z/|A|\le B$ gives $\DD_G(f|_A)\le B\En_P(f)$. Inserting (1) proves the desired bound on inverse gap.
+
+\textbf{Nonlazy walk.} Write $P_0=2P-\mathrm{Id}$. Every proper square with a row-pair cycle on $q\ge3$ columns is on a triangle by Appendix A. Otherwise flip an intercalate in two rows at columns $a,b$. In the first of these rows relative to a third row, $a,b$ were on different 2-cycles, since the second row already occupied the opposite symbols. This transposition merges the cycles into a 4-cycle. So every state has an odd closed walk of length $O(n)$ obtained by resolving, going at most one step to a triangle, traversing it and retracing the approach. It changes only a bounded number of rows. For such a walk $x=x_0,\ldots,x_L=x$,
+\[
+ 2f(x)=\sum_{j<L}(-1)^j(f(x_j)+f(x_{j+1})).
+\]
+Each state belongs to $O(n^3)$ channels of size $O(n^2)$, and each walk uses a bounded number of channels. Thus polynomially many starts can use a move, by tracing these channels backwards. By Cauchy--Schwarz, $\|f\|_\pi^2\le n^{O(1)}\langle f,(\mathrm{Id}+P_0)f\rangle_\pi$, using the sum of squared edge sums divided by $Z$. This controls negative eigenvalues. Finally $\log(1/\pi_{\min})=O(n^2\log(2n))$ by counting cells. The reversible spectral bound $d_{\rm TV}(t)\le \pi_{\min}^{-1/2}\lambda_*^t/2$, with $\lambda_*$ the largest absolute nonconstant eigenvalue, proves Theorem~\ref{main} for both walks. \hfill$\square$
+
+\newpage
+\hh{8\quad A polynomial bound away from the isotopy quotient}
+Let $\mathcal U$ be the functions invariant under independently permuting rows, columns and symbols. Both walks commute with this group. For $f\perp\mathcal U$ we prove
+\[
+ \|f\|_\pi^2\le \big[8(n-1)^2+6n(n-1)(2n-3)\big]\En_P(f).
+ \tag{6}
+\]
+Thus polynomial relaxation for the lazy walk is equivalent to polynomial relaxation on the quotient by these relabelings.
+
+Use the two-row channels in Appendix A. For each channel $h$ with $q$ columns put $b=2q$, $m=q-1$, $W_h=2b(2q-3)$, and let $\Delta_h$ be the difference of $f$ at its two proper ends. The $b$ edge-disjoint paths of length $m$ in this channel give
+\[
+ \En_P(f)\ \ge\ \frac1{2Z}\sum_h (b/m)\Delta_h^2
+ \ \ge\ \frac1Z\sum_h\Delta_h^2.
+\]
+For a fixed row pair and frozen other rows the proper assignments are independent fair bits on the cycles. Exchanging rows complements all bits. Its mean squared difference is at most the sum of the individual bit-flip mean squared differences. Indeed a Walsh character supported on $j$ bits contributes $4\mathbf1_{j\ {\rm odd}}$ on the left and $4j$ on the right. Hence, summing over row transpositions $\tau$,
+\[
+ \sum_{s\in A}\sum_{\tau}(f(s)-f(\tau s))^2\le 2\sum_h\Delta_h^2.
+\]
+The same estimate holds separately for each of the other axes. On each proper orbit the mean vanishes. Pull back to the product of three uniform symmetric groups and tensorize the random-transposition gap $2/(n-1)$ [6] for a uniform distinct pair. Thus
+\[
+ \frac{1}{|A|}\sum_{s\in A}f(s)^2
+ \le\frac{3(n-1)Z}{2\binom n2|A|}\En_P(f).
+\]
+For the lift choose a row channel with law $W_h/Z$, draw $X$ proportional to local degree in it and independently choose a fair endpoint $S$ given the channel. Then $X\sim\pi$, and each proper $s$ has probability at most $D(2n-3)/Z$ under $S$. Conditional on a level, $X$ is uniform on the $b$ paths at that level. Averaging the two Cauchy--Schwarz estimates to the two ends costs at most $m/(2b)$ times the sum of squared differences of the path edges. Multiplying by $W_h/Z$ gives $\E(f(X)-f(S))^2\le 4(n-1)^2\En_P(f)$ after summation. Now use $f(X)^2\le2(f(X)-f(S))^2+2f(S)^2$ to obtain (6).
+
+\newpage
+\hh{Appendix A\quad Local signed moves}
+\textbf{Two-row channels.} We recall the chord description [5]. Freeze $n-2$ proper rows. The available column--symbol graph is a union of even cycles. Choose one cycle of $2q$ edges, $q\ge2$, and fix the alternating colorings of the others by the two row names. This defines a channel with two proper ends. In an improper state pair the negative row with either row positive at that column--symbol pair. Canceling the negative and its mate leaves a coloring of the available graph. Alternation fails only at the chord ends, where the two incident edges have the negative row's color. They lie on the same cycle, since each even cycle has an even number of failures. The chord joins opposite types of vertex and is not an available edge.
+
+Relative to one proper end the swapped edges are a single odd arc of length $2j+1$, $1\le j\le q-2$. Conversely each such arc specifies an improper state by adding the signed chord to repair the line sums. There are $b=2q$ starts per level $j$, using a fixed traversal direction. Keep the two proper ends at $j=0,q-1$. In a move fixing the row pair, one chooses one of the two incident edges at each chord end. The rectangle on these edges and the chord toggles their row assignments, removes the chord and creates the opposite chord unless it cancels an existing edge. These four choices shrink or extend the arc at both ends, or translate it by one edge in either direction. At a proper end each length-three arc can be reversed by one move. For $q=2$ the four choices all flip the cycle. Thus the consecutive levels are joined by $b$ disjoint edges except at the ends, where paths share their endpoint. This gives $b$ edge-disjoint paths of length $q-1$ covering each interior level once. Two neighboring length-three arcs and the first proper end give the claimed triangle for $q\ge3$.
+
+A move specifies the row pair, and its column--symbol edges identify the cycle after cancellation, so the edge sets partition the moves including parallel copies. Interior degree is four per channel and each improper state is in two channels. The endpoints have local degree $b$, giving the volume in Section 8. In particular a two-row repair or cycle flip takes at most $n$ moves.
+
+\textbf{Moving the defect.} We give details for the three-row step of [3]. Use $R,U,V,j,h,s,t$ from Section 6 with $U\ne V$. The exceptional cell $U(j)$ is $a+b-s$ in formal symbol notation. In the two ordinary columns where $U$ has $s$, start two walks. From a column read its $V$ symbol. Stop on $a,b$ or $s$, and otherwise move to the unique column where $U$ carries that symbol. The paths cannot meet or revisit columns since $V$ is injective and entry to either starting column would require passing through a stop. At most one stops on $s$, namely at $h$. Select another path, interchanging $a,b$ so that it stops on $b$.
+
+\newpage
+Write its columns as $c_1,\ldots,c_r$. They avoid $j,h$, and
+\[
+ U(c_1)=s,\qquad V(c_i)=U(c_{i+1})\ (i<r),\qquad V(c_r)=b.
+\]
+Write $c=R(c_1)$. A move on $U,R$ at $j,c_1$ using $s,b$ gives
+\[
+ \begin{array}{c|cc}
+     &j&c_1\\\hline
+ U&a&b\\
+ R&b&c+s-b
+ \end{array}
+\]
+and the two rows $U,V$ now have a cycle on the indicated path columns if $r>1$. If $r=1$, $V(c_1)=b$ already. For $r>1$ flip that cycle as follows. If $R$ is improper, a second positive $b$ at $c_1$ occurs in a row $W$ distinct from $U,R,V$ since $V(c_1)\ne b$. Resolve $R,W$, flip the $U,V$ cycle and undo the resolution. The signed moves in reverse remain legal since the $R,W$ entries are unchanged by the cycle flip and the flip ends proper. If $R$ is proper just flip. Either way $V(c_1)=b$ and $R$ has the displayed entries.
+
+Now use $R,V$ at $j,c_1$ with symbols $b,s$. This restores the initial $R$, puts $s$ at $V(c_1)$, and changes $V(j)$ to $V(j)+b-s$. It is also a legal move when $c=b$ and the preceding state was proper. We have transferred the defect to $V$. The final move on $R,V$ at $j,h$ swaps $s,t$ in $R$ and leaves at most a negative $t$ in $V(j)$. This is the same direct move used when $U=V$ initially.
+
+\hh{Checks and limits}
+The accompanying \texttt{transfer\_check.py} independently implements the two-palette operation in Section 4, with the natural single-color convention for small palettes. It tries all ordered source colorings of simple regular supports, all nontrivial splits by initial color labels and all target subgraphs through order four. It also tests seeded examples through order twenty. The transcript records 90,792 cases, 322,593 exchanges and 184,552 nontrivial observation repairs. No consecutive observations changed more than four colors. These checks test local feasibility. The inverse multiplicities and large-order estimates rest on the proof.
+
+Equation (6) removes all non-invariant modes from the polynomial question. It gives no bound on general functions of the isotopy class. The counting estimate (2), records in Section 3 and accumulated inverse multiplicities in Section 4 all permit superpolynomial losses. Even a fixed polynomial loss at every depth of the binary recursion could yield only a quasipolynomial bound. A polynomial proof needs tighter control over the combined cost.
+\newpage
+% BEGIN BODY
+\hh{Appendix B\quad An obstruction to two-square path encodings}
+
+Put $N=n^2$ and fix any labeled Latin square $X$. Draw $Y$ uniformly from
+all labeled squares. With probability at least
+$1-\exp[-(c-o(1))N]$, where
+\[
+ c=3/14-\log(7\sqrt{2}/8)>0.0012,
+\]
+\emph{every} signed Jacobson--Matthews path from $X$ to $Y$ visits an
+array $Z$ with more than $N/18$ ordinary cells whose symbol belongs to
+neither input at that cell. The error is uniform in $X$. In particular,
+the usual complementary array $X+Y-Z$ in incidence notation then has more
+than $N/18$ negative entries. This rules out encodings that require this
+array to have only a bounded number of defects. It places no such
+restriction on other encodings.
+
+\paragraph{A necessary near agreement.}
+Call a cell ordinary if its symbol line is a unit vector. At most one
+cell in a signed state is exceptional. For a sign vector
+$u\in\{-1,1\}^N$, color all three pair projections of each triple
+$(i,j,X_{ij})$ by $u_{ij}$. A triple is compatible if its three pair
+colors agree. We shall bound the probability that some $u$ with
+$|\sum u_{ij}|\le 8$ has at most $N/6+3$ incompatible triples in $Y$.
+
+Indeed, let $S$ be the cells at which an intermediate $Z$ agrees with
+$X$, and color $S$ positive and the complement negative. Suppose that
+outside $S$, at most $b$ cells fail to agree with $Y$. Then at most $b$
+negative cells contribute incompatible triples of $Y$. Among positive
+cells, at most $b$ triples of $Y$ have negative row--symbol color, since
+the total number of negative row--symbol pairs in $Y$ is $N-|S|$, and at
+least $N-|S|-b$ are already used in negative cells. The same holds for
+column--symbol pairs. This gives at most $3b$ incompatible triples.
+Along a path each move alters at most four cells, so if $X,Y$ agree in at
+most $N/2$ cells, some state has $||S|-N/2|\le4$. Under failure of the
+claim take $b\le N/18+1$. If $X,Y$ agree in more than $N/2$ cells, just
+choose $\lfloor N/2\rfloor$ of their agreement cells as the negative
+cells. All three pair colors then agree on every triple of $Y$.
+
+\paragraph{Counting with soft weights.}
+Using an entropy argument in the spirit of [7], for fixed $u$ give compatible triples weight 1 and others weight $1/8$.
+Write $B_{ij}$ for the sum of weights over possible symbols at $(i,j)$,
+$\overline B=N^{-1}\sum B_{ij}$, and $Z_u$ for the sum over Latin squares
+of their products of weights. Then
+\[
+ \log Z_u\le N\int_0^1\log(1+t^2\overline B)\,dt
+ =N(\log\overline B-2+o(1)).
+\]
+Indeed draw a square with probability proportional to weight. Its entropy
+plus its expected log weight equals $\log Z_u$. Reveal cells by decreasing
+independent uniform priorities. At each step the conditional entropy
+plus expected log weight of the selected entry is bounded by the log sum
+of weights of currently available symbols, by nonnegativity of relative
+entropy. For a fixed full square and priority $t$ of the cell, its true
+symbol is available and each alternative survives the row and column
+tests with probability $t^2$, since the two blockers are distinct.
+Jensen's inequality over the order and the cells gives the bound. The
+error is uniform since $\overline B\ge n/8$.
+
+Let $P$ be orthogonal projection in $\mathbb R^N$ onto the span of
+the indicators of rows, columns and symbol classes in $X$. Put
+$\theta=\|Pu\|^2/N$ and $m=N^{-1}\sum u_{ij}$. The three centered
+indicator spaces are pairwise orthogonal since each pair of classes
+from different partitions meets once. Thus the sum of the squares of
+the $3n$ class sign totals equals $nN(\theta+2m^2)$. By summing the
+compatibility indicator $(1+ab+bc+ca)/4$ for pair colors $a,b,c$ over
+all triples we obtain
+\[
+ \overline B/n=\tfrac18+\tfrac7{32}(1+\theta+2m^2),\qquad
+ \log(2\overline B/n)\le\log(7/8)-3/14+\theta/2+m^2 .
+\]
+The last inequality is the tangent bound at $\theta+2m^2=3/7$.
+For independent fair signs $U$,
+$\mathbb E\exp(\|PU\|^2/2)\le e^{o(N)}$.
+Indeed, for $a=1-1/n$ and a standard Gaussian $G$ on the range of $P$,
+\[
+ \mathbb E e^{a\|PU\|^2/2}
+ =\mathbb E e^{\sqrt a\langle G,U\rangle}
+ \le\mathbb E e^{a\|G\|^2/2}
+ =n^{\operatorname{rank}(P)/2}.
+\]
+Here $\cosh x\le e^{x^2/2}$, the rank is at most $3n$, and replacing $a$
+by one costs at most $e^{N/(2n)}$.
+
+Finally the number of squares is at least $(n!)^{2n}/n^{n^2}$ by the
+van der Waerden permanent bound on successive residual boards. Dividing
+$8^{N/6+3}\sum_{|\sum u|\le8}Z_u$ by this lower bound gives at most
+\[
+ \exp\{N[(\log 8)/6+\log(7/8)-3/14+o(1)]\}
+ =\exp[-(c-o(1))N],
+\]
+as asserted.\hfill$\square$
+
+\paragraph{Isotopy quotient.}
+The same obstruction holds with $N/20$ in place of $N/18$ even if the
+representatives of \emph{both} endpoints and of the intermediate state
+may be chosen afresh at each step. More precisely, with probability
+$1-o(1)$ every path between the two orbits in the quotient by independent
+row, column and symbol permutations visits an orbit whose every member
+has more than $N/20$ ordinary cells outside the union of any two endpoint
+representatives.
+
+To see this, the probability of $r=\lceil N/\sqrt{\log n}\rceil$
+or more agreements between some two endpoint representatives is at most
+\[
+ (n!)^6\,2^N n^{N-r}\big/( (n!)^{2n}/n^{n^2})=o(1)
+\]
+by specifying the agreeing cells and dropping all constraints elsewhere.
+The maximum number of ordinary agreements with a representative of $X$
+is invariant on orbits and changes by at most four per step. It therefore
+passes through $N/2+O(1)$. At this time every member of the orbit agrees
+with each representative of $Y$ on at most $N/2+o(N)$ cells, since the
+sum of the two maxima is at most $N+r$.
+
+If some representatives covered all but at most $N/20$ ordinary cells,
+color by agreement with the chosen representative of $X$. The positive
+count is then between $0.45N-o(N)$ and $0.5N+O(1)$, and the number of
+incompatible triples in the chosen representative of $Y$ is at most
+$0.15N+3$. Repeat the preceding estimate with $m^2\le0.01+o(1)$.
+The log probability divided by $N$ is at most
+\[
+ 0.15\log 8+\log(7/8)-3/14+0.01+o(1)<-0.025
+\]
+for all sufficiently large $n$, including the union bound over the
+$(n!)^6$ pairs of endpoint relabelings. This proves the quotient claim.
+\hfill$\square$
+% END BODY
+
+\newpage
+\input{permanent.tex}
+\newpage
+\input{local-switch.tex}
+\newpage
+\hh{References}
+\small
+[1] M. T. Jacobson and P. Matthews, \emph{Generating uniformly distributed random Latin squares}, Journal of Combinatorial Designs \textbf{4} (1996), 405--437.
+
+[2] British Combinatorial Conference, \href{https://maths.qmul.ac.uk/~pjc/bcc/allprobs.pdf}{\emph{Problems from the BCC}}, Problem BCC18.8, p.~51.
+
+[3] M. Aryapoor and E. S. Mahmoodian, \href{https://arxiv.org/abs/1005.0121}{\emph{On uniformly generating Latin squares}}, arXiv:1005.0121, Lemmas 1--3 and Theorem 1.
+
+[4] M. Kwan and B. Sudakov, \href{https://people.math.ethz.ch/~sudakovb/random-latin-squares.pdf}{\emph{Intercalates and discrepancy in random Latin squares}}, Random Structures \& Algorithms \textbf{52} (2018), 181--196, Proposition 15 and its proof.
+
+[5] I. Beltran Ferreiro, \href{https://upcommons.upc.edu/server/api/core/bitstreams/aa93d1b5-a6f3-4b67-bc14-e883aecf61f3/content}{\emph{A Markov chain algorithm for sampling 1-factorizations of complete graphs}}, master's thesis, Universitat Polit\`ecnica de Catalunya, 2025, Chapter 3.
+
+[6] P. Diaconis and M. Shahshahani, \emph{Generating a random permutation with random transpositions}, Zeitschrift f\"ur Wahrscheinlichkeitstheorie und Verwandte Gebiete \textbf{57} (1981), 159--179. The convention of sampling with replacement gives gap $2/n$. Removing the hold rescales this by $n/(n-1)$.
+
+[7] N. Linial and Z. Luria, \href{https://arxiv.org/abs/1106.0649}{\emph{An upper bound on the number of high-dimensional permutations}}, arXiv:1106.0649.
+
+[8] M. Ledoux, \href{https://perso.math.univ-toulouse.fr/ledoux/files/2023/12/GB-integrability-v1.pdf}{\emph{Integrability of norms of Gaussian random vectors and processes}}, The Gaussian Blog, December 2023, Section 2.
+
+[9] L. Hong and I. Mikl\'os, \href{https://arxiv.org/abs/2103.11990}{\emph{A Markov chain on the solution space of edge-colorings of bipartite graphs}}, arXiv:2103.11990.
+
+\hh{Further context}
+\normalsize
+Hong and Mikl\'os [9] use temporary color defects to establish irreducibility and diameter bounds for a related edge-coloring chain. Sections 3--5 need control of the number of paths using an edge, in addition to the existence of short paths.
+
+The recent preprint \href{https://hexagonmath.org/2612.02237}{\emph{Counting and exact uniform generation of labeled Latin squares}} (Hexagon 2612.02237v1, 14 December 2026) explicitly distinguishes exact generation from the mixing question. The bounds above are independent of its results.
+
+\textbf{Reproduction.} Run \texttt{pdflatex jm-upper.tex} twice with both included TeX files in the same directory. The two Python scripts run independently under Python 3.10 or later with assertions enabled and require only the standard library. Text transcripts are included for both. The finite checks do not certify the asymptotic inequalities.
+\end{document}

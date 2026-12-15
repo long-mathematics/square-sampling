@@ -1,0 +1,258 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{sea}{HTML}{096660}\definecolor{ink}{HTML}{173151}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Partial transversals and diagonal observations}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} COMBINATORICS \enspace / \enspace PROBABILITY}
+\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace 15 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Partial transversals and diagonal observations}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hh}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\smallskip\noindent}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\X}{\mathcal X}
+\raggedbottom\setlength{\emergencystretch}{2em}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\aaA}{\mathcal A}
+\newcommand{\bbB}{\mathcal B}
+\newcommand{\ccC}{\mathcal C}
+\newcommand{\ddD}{\mathcal D}
+\newcommand{\U}{\mathsf U}
+\newcommand{\abs}[1]{\left|#1\right|}
+{\raggedright\color{ink}\sffamily\bfseries\LARGE Partial transversals in every Latin square at small positive densities\par}
+\medskip
+\noindent\textbf{Research draft for independent audit.} We compare collision probabilities in an orthogonal array and in an independent product. A two-sample correction accounts for the leading discrepancy. The logarithmic error is uniform over the array. We give a separate application to observing the symbols along a random partial diagonal. Neither result assumes an asymptotic formula for the number of Latin squares.
+
+\hh{1\quad Main results}
+Let $(n)_k=n(n-1)\cdots(n-k+1)$ and let $T_k(L)$ count unordered sets of $k$ cells in a Latin square $L$ of order $n$ with distinct rows, columns and symbols. Put
+\[
+ A_{n,k}=\frac{(n)_k^3}{k!\, n^k}.
+\]
+\begin{theorem}\label{latin}
+Uniformly over all $L$ and $0\le k\le n/12$,
+\[
+ \boxed{\displaystyle T_k(L)= A_{n,k}\exp\left(-\frac{\binom k2}{(n-1)^2}
+             +O\left(\frac{k^3}{n^4}\right)\right).}
+\]
+In particular if $k/n\to\alpha\le1/12$ in this range, the ratio tends to $e^{-\alpha^2/2}$.
+\end{theorem}
+We use asymptotic notation as $n\to\infty$. Tang and Zhao [1, Theorem 1.3] give an error $O(k^3/n^2)$ in the logarithm for $k\le n/3$ and sublinear logarithmic errors at positive densities. Their near-spanning theorems and Lee's estimate for the sum over sizes [2] concern regimes outside our proof. The present argument concerns a short initial interval of positive densities. It gives no estimate at $k=n$. For results on full transversals under quasirandomness see [3].
+
+For a second application, choose $k$ distinct rows and $k$ distinct columns in independent uniform orders and read the $k$ symbols in corresponding positions. Repetitions of symbols are allowed. Let $P_L$ denote this word law on $[n]^k$, and let $U$ denote the uniform product law.
+\begin{theorem}\label{diag}
+For $0\le k\le n/16$ and any two squares $L,M$ of order $n$,
+\[
+ n^k\sum_w P_L(w)P_M(w)
+ =\exp\left(\frac{\binom k2}{(n-1)^3}+O(k^3/n^6)\right).
+\]
+Thus $\|P_L-U\|_{\rm TV}=O(k/n^{3/2})$ and $\|P_L-P_M\|_{\rm TV}=O(k^{3/2}/n^3)$.
+\end{theorem}
+
+\newpage
+\hh{2\quad The array estimate}
+Fix an integer $r\ge3$. Let $\mathcal A\subset[n]^r$ project bijectively onto any $r-1$ coordinates. A sample from $\mathcal A$ has uniform independent coordinates on every proper subset. Let $p_k$ be the probability that $k$ independent samples from $\mathcal A$ are distinct down each of the $r$ coordinates, and put $u_k=((n)_k/n^k)^r$ for the analogous probability with independent uniform entries. Write $p_0=u_0=1$.
+\begin{theorem}\label{array}
+For $0\le k\le n/(4r)$,
+\[
+ \log(p_k/u_k)=c_r\binom k2+O_r(k^3/n^{2r-2}),
+ \qquad c_r=\frac{(-1)^r}{(n-1)^{r-1}}.                       \tag{1}
+\]
+The same proof works up to $k\le\alpha n$ for any fixed $0<\alpha<1$ with $er\alpha/(1-\alpha)^r<1$, with constants also depending on $\alpha$.
+\end{theorem}
+For $r=3$ use the triples $(i,j,L(i,j))$. Then $T_k(L)=n^{2k}p_k/k!$, proving Theorem~\ref{latin}. For $r=4$ take
+\[
+ \mathcal A=\{(i,j,a,b): L(i,j)=M(a,b)\}.
+\]
+Any three entries determine the fourth uniquely. For two independent samples of $k$ ordered cells, each with replacement, the probability that corresponding symbols agree is $n^{-k}$. Conditional on agreement, the $k$ quadruples are independent uniform array samples. Conditioning instead on distinctness within each coordinate gives the two word laws. Thus $p_k/u_k=n^k\sum_w P_L(w)P_M(w)$. Subtract the two cross terms from the two self terms to bound $n^k\sum_w(P_L(w)-P_M(w))^2$ by $O(k^3/n^6)$. The self term minus one is $O(k^2/n^3)$. Cauchy--Schwarz proves both assertions in Theorem~\ref{diag}.
+
+\textbf{Outline of the proof of (1).} On $s$ samples place an edge of color $a$ between $i,j$ when entries $i,j$ agree in coordinate $a$. The logarithm of the exponential generating function selects connected collections of such equalities. In a connected collection, equality tests beyond a tree must close several independent constraints before the array law can differ from the product law. Up to a precise cutoff the only possible discrepancy is a pair forced equal in every coordinate. We subtract its contribution before estimating the rest.
+
+\newpage
+\hh{3\quad Equalities and a signed correction}
+For $s$ samples let $\U$ denote the independent entry law and $\PP_A$ the independent array sample law. Define the signed measure $\ddD$ by its density relative to $\U$,
+\[
+ D=\frac1{(n-1)^{r-1}}\sum_{i<j}\prod_{a=1}^r
+          (n\mathbf1_{X_{ia}=X_{ja}}-1).
+\]
+For a specified set of equalities $E$, form one partition per color by transitive closure. Its rank $b$ is the sum of the $r$ quantities $s-\#\text{blocks}$. Let $l$ be the number of connected components after combining all colors, including isolated samples. Define the excess $q=b-s+l$. One may use a spanning tree in each block of each color to represent its equalities, so $q\ge0$ is the ordinary cycle rank of this representing multigraph. Then
+\[
+ \U(E)=n^{-b},\qquad \ddD(E)=(n-1)N(E)n^{-b},                \tag{2}
+\]
+where $N(E)$ counts pairs in the same block in every color. Indeed, conditional on $E$ in the product model each block receives an independent uniform entry. A pair term vanishes in mean unless the pair is forced equal in every coordinate.
+
+\begin{lemma}\label{core}
+Put $Q=2r-3$. When $q<Q$ we have $\PP_A(E)=\U(E)+\ddD(E)$. For $q=Q$,
+\[
+ |\PP_A(E)-\U(E)-\ddD(E)|\le(2+s^2)n^{1-b}.
+\]
+\end{lemma}
+\begin{proof}
+Peel any sample belonging to nonsingleton blocks in only $j<r$ colors. Its removal drops the rank by $j$, and its conditional probability of meeting those prescribed entries is $n^{-j}$ in either law. The restrictions of the partitions retain all remaining equalities. The removed point cannot belong to an all-color pair. Excess cannot increase, since in each of its $j$ blocks we can represent the removed vertex as a leaf and thus simply delete its $j$ edges.
+
+In a remaining core of $v>0$ points every color has all blocks of size at least two. Its rank is at least $rv/2$ so $q\ge (r-2)v/2+1$. For $q\le Q$ this gives $v\le4$. If $v=3$, every color identifies all three, giving excess $2r-2>Q$. At $v=2$ the array probability is $n^{-(r-1)}$, exactly (2) summed over the product law and its correction. An empty core also gives equality.
+
+\newpage
+At $v=4$ necessarily $q=Q$, the core is connected and every color consists of two pairs. Remove one sample. Given the rest, matching all $r$ entries has probability at most $n^{-(r-1)}$, losing at most a factor $n$ relative to the product law. The remaining three samples peel completely. Otherwise two would be paired in every color, contradicting connectedness of the original four-point core. Hence $\PP_A(E)\le n^{1-b}$ in this last case. Equation (2) completes the bound.
+\end{proof}
+
+\hh{4\quad Connected sums}
+Use formal power series with
+\[
+ P(z)=\sum_{s\ge0} p_s z^s/s!,\quad U(z)=\sum_{s\ge0}u_s z^s/s!,
+ \quad B(z)=\frac{c_r z^2 U''(z)}{2U(z)}.
+\]
+Coefficients above $n$ in $P,U$ vanish. Define
+\[
+ A(z)=\log P(z)-\log U(z)-B(z).
+\]
+We prove for a constant $C_r$ and an integer $m_r$ depending only on $r$, for $s\ge2$,
+\begin{align}
+ s!\,|[z^s]A|&\le C_r s^{m_r}r^{s-1}s^{s-2}n^{-(s-1)-(2r-4)},\label{bounda}\\
+ s!\,|[z^s]B|&\le C_r s^{m_r}r^{s-1}s^{s-2}n^{-(s-1)-(r-2)}.\label{boundb}
+\end{align}
+Also $A$ starts in degree at least three and $B$ starts in degree two.
+
+For each law take the alternating sum over connected sets of colored equalities on $s$ labeled samples, with sign $(-1)^{\#\text{edges}}$. For the two probability laws these are $s!$ times the coefficients of $\log P$ and $\log U$. This follows by expanding the probability of no equality by inclusion-exclusion and partitioning the labels into connected components. For the signed measure $\ddD$ the corresponding connected sum gives $s![z^s]B$. Indeed a pair in different components contributes zero by (2). Within a component it gives the signed contribution there, multiplied by product-law probabilities on all other components. On the no-equality event the density $D$ equals $c_r\binom s2$, so the full signed generating function is $c_r z^2U''/2$. Dividing by $U$ selects the marked connected component. For two samples (2) or Lemma~\ref{core} gives exact agreement with this correction.
+
+\newpage
+\textbf{A tree bound without exponential losses in the excess.}
+Totally order all possible colored edges. Group connected edge sets by the spanning tree returned by Kruskal's greedy rule in that order. For a given tree $T$, the permissible extra edges are precisely those later than every edge of their tree path. Each subset of these edges is allowed, by the greedy rule. Summing with alternating signs therefore gives, up to $(-1)^{s-1}$, the measure of the event that the tree equalities hold and all permissible extra equalities fail. This argument is linear and applies to the signed measures too. The number of trees is $s^{s-2}r^{s-1}$ by the labeled tree formula and coloring.
+
+For clarity we describe how to expand this last event to a bounded excess. Start with the tree and go through the list of forbidden extra equalities in order. If the next equality is already forced by the same-color partitions, the branch is zero. Otherwise write the indicator of its failure as one minus its indicator. Only the inclusion branch increases $q$, by exactly one, since the selected equalities are connected. Stop a branch as soon as it reaches a specified excess $q_0$. Its term is a signed indicator of selected equalities times any still unprocessed failure indicators. There are at most $(1+rs^2)^{q_0+1}$ terminal terms, by specifying the indices of inclusions. No subtraction of a large uncontrolled remainder is involved.
+
+For $A$ take $q_0=Q$. All finished terms below this threshold vanish by Lemma~\ref{core}. To bound stopped terms we need also
+\[
+ \int_E |D|\,d\U\le 2^r s^2 n^{1-b}.
+\]
+Indeed each forced factor contributes $n-1$ and each unforced one has expected absolute value $2(1-1/n)$. Use coordinate independence in the product law conditional on the equalities. The array probability is at most $n^{1-b}$ by the lemma's proof. Since $b=s-1+Q$ these bounds prove (\ref{bounda}). For $B$ stop at $r-1$. Below this threshold $N(E)=0$, since a forced pair alone has excess $r-1$ and excess cannot increase on restriction. Use the same absolute bound at the threshold to obtain (\ref{boundb}).
+
+\hh{5\quad Extracting the fixed-size count}
+For $2\le k\le\alpha n$ set $x=k/(1-k/n)^r$ and write $\|F\|_x=\sum_{m\ge0}|[z^m]F|x^m$. Since $s!\ge (s/e)^s$ and $er x/n$ is bounded below one, (\ref{bounda})--(\ref{boundb}) give
+\[
+ \|A\|_x=O_r(k^3/n^{2r-2}),\qquad
+ \|B\|_x=O_r(k^2/n^{r-1}).
+\]
+Here and below the constants may depend on the strict margin in $er\alpha/(1-\alpha)^r<1$. At $\alpha=1/(4r)$ the margin is positive since $(1-1/(4r))^r\ge3/4>e/4$. The same bounds hold with each term multiplied by $m^2$ by geometric convergence.
+
+\newpage
+For a power series $F$ define the coefficient functional
+\[
+ \mathcal L(F)=\frac{[z^k](UF)}{[z^k]U},\qquad
+ w_m=\mathcal L(z^m)=(k)_m u_{k-m}/u_k\quad(m\le k)
+\]
+with $w_m=0$ above $k$. Then $0\le w_m\le x^m$, and
+\[
+ 0\le1-w_m/x^m\le C_r m^2/k\qquad (m\ge1).                 \tag{3}
+\]
+For $m\le k$ the ratio is the product for $0\le j<m$ of
+$(1-j/k)((n-k)/(n-k+j+1))^r$. Bound the loss by the sum of the factor losses. For $m>k$ the estimate is immediate.
+
+The contribution of $A$ to $\mathcal L(e^{A+B})$ is at most $\|A\|_x\exp(\|A\|_x+\|B\|_x)$. To handle $B$ one must preserve the linear term exactly, since $\|B\|_x$ need not tend to zero for $r=3$. For positive $m_1,\ldots,m_j$ and $m=\sum_i m_i$, (3) gives
+\[
+ |w_m-\prod_i w_{m_i}|\le 2C_r x^m m^2/k .
+\]
+Expand $e^B$ and compare with $e^{\mathcal L(B)}$. The powers zero and one agree exactly. For $j\ge2$ use $m^2\le j\sum_i m_i^2$ and the weighted norm estimates. With $a=k^2/n^{r-1}=O(1)$ the sum of differences is at most
+\[
+ \frac{C_r}k\sum_{j\ge2}\frac{j^2(C_r a)^j}{j!}
+ =O_r(k^3/n^{2r-2}).
+\]
+By definition $\mathcal L(B)=c_r\binom k2$. As $P=Ue^{A+B}$ this proves
+$p_k/u_k=\exp(c_r\binom k2)+O_r(k^3/n^{2r-2})$. The main term is bounded away from zero and taking logarithms proves (1). The cases $k=0,1$ are immediate. \hfill$\square$
+
+\hh{6\quad Interpreting a diagonal observation}
+Theorem~\ref{diag} compares arbitrary fixed squares. Their symbol probabilities need not be compared to the uniform distribution on Latin squares. For $k$ proportional to $n$ in the stated range, the self inner product exceeds one by order $1/n$, whereas subtracting the common contribution gives squared distance $O(n^{-3})$ between the two densities in $L^2(U)$. The second cancellation is useful for unbounded functions of the observation.
+
+\newpage
+Let $S$ be a uniform labeled Latin square and $D_k=(S_{11},\dots,S_{kk})$. Write $\Pi$ for averaging over independent row and column permutations. If $g$ is any centered real function of $D_k$, then
+\[
+ \|\Pi g\|_2^2\le O(k^{3/2}/n^3)\|g\|_2^2.                    \tag{4}
+\]
+To see this, let $O$ be the orbit under the relabeling group. Conditional on $O$, the observation has law $P_L$ for any representative $L$. The chain from $O$ to an observation and back by conditional resampling is the product of a conditional expectation operator and its adjoint. Its rows have pairwise total variation distance at most $\sup_{L,M}\|P_L-P_M\|_{\rm TV}$ by data processing. It contracts the oscillation of every function by at most this factor. Hence all nonconstant eigenvalues are at most this factor, which also bounds the squared norm of the centered conditional expectation in either direction. This proves (4).
+
+For any function $f$ of a square, centered or otherwise, orthogonality of $\Pi$ and the triangle inequality imply
+\[
+ \sqrt{\Var(\E[f\mid D_k])}
+ \le \|(I-\Pi)f\|_2 + O(k^{3/4}/n^{3/2})\sqrt{\Var f}.
+\]
+Thus if $f$ is invariant under relabeling, the expected conditional variance remaining after revealing the diagonal is at least $(1-O(k^{3/2}/n^3))\Var f$. These bounds hold equally for any fixed list of cells meeting distinct rows and columns. Arbitrary sets of cells are a different question.
+
+\hh{7\quad Uniform overlap at every fixed density below one}
+There is a different argument when only a strict contraction is needed. It uses no expansion. For probability vectors $p,q$ write $\operatorname{ov}(p,q)=\sum_w\min(p(w),q(w))$.
+\begin{theorem}\label{overlap}
+For each fixed $0<\delta<1$, for sufficiently large $n$ and $k\le(1-\delta)n$,
+\[
+ \inf_{L,M}\operatorname{ov}(P_L,P_M)\ge c_\delta>0.
+\]
+Consequently $\|\Pi g\|_2^2\le(1-c_\delta)\|g\|_2^2$ in (4) throughout this range.
+\end{theorem}
+\begin{proof}
+In the ordinary experiment choose a uniform cell in the remaining $m$ by $m$ box, record its symbol and delete its row and column. The conditional symbol probabilities are $p_s=N_s/m^2$ where $N_s$ counts the remaining occurrences. Set $a=m^2/n$ and $v_s=N_s-a$. Start at $m=n$ with $v=0$. Consider the alternative law $R$ that chooses a uniform symbol, then a uniform remaining occurrence of it, until the first time $\|v\|_\infty>a/2$. From that time on follow the ordinary law. Before stopping the likelihood multiplier of a cell with symbol $s$ relative to ordinary sampling is $w_s=a/N_s$.
+
+Under the ordinary law the conditional expected new count of symbol $s$ is $(1-1/m)^2N_s$ because each occurrence avoids the selected row and column with that probability. Hence the new centered conditional mean is $(1-1/m)^2v$. Each count decreases by at most two. Under $R$ before stopping the change in this drift in any coordinate is bounded by
+\[
+ 2\E_{\rm ord}|w_s-1|=\frac{2}{m^2}\sum_j |v_j|
+ \le\frac{2\sqrt n}{m^2}\|v\|_2 ,
+\]
+where $s$ in the expectation is the sampled symbol. This is also at most $2n\|v\|_\infty/m^2$. After stopping the drift change is zero. Thus the total conditional drift of the centered process in either norm $p=2,\infty$ is at most $C_\delta\|v\|_p/n$. The centered martingale differences are uniformly bounded coordinatewise. Azuma's inequality and a union bound over steps and symbols bound the running maximum of the martingale part by $O(\sqrt{n\log n})$ with probability $1-o(1)$. Summing the drift and using the discrete Gronwall inequality costs at most a factor $\exp(C_\delta)$. Since $a\ge\delta^2n$, stopping has probability $o(1)$.
+
+\newpage
+In the Euclidean norm the conditional second moment satisfies
+\[
+ \E_R(\|v_{t+1}\|_2^2\mid\mathcal F_t)
+ \le (1+C'_\delta/n)\|v_t\|_2^2+O(n)
+\]
+by the drift and bounded increments. Hence $\E_R\|v_t\|_2^2=O_\delta(n^2)$ uniformly. Before stopping, the conditional relative entropy of the cell choice under $R$ against the ordinary law is
+\[
+ \frac1n\sum_s-\log(1+v_s/a)
+ \le \frac{C}{na^2}\|v\|_2^2 ,
+\]
+since the deviations sum to zero. Afterwards it vanishes. The chain rule gives a bound $K_\delta$ on the relative entropy of the entire path, so the same bound holds for the induced word law $R_L$ against $P_L$. Also $\|R_L-U\|_{\rm TV}=o(1)$ by coupling the symbol choices to independent uniform symbols until stopping.
+
+For $B_L=\{w:P_L(w)<e^{-b}U(w)\}$ we have $P_L(B_L)\le e^{-b}$. Binary relative entropy gives $R_L(B_L)\le(K_\delta+\log 2)/b$. Choose $b=8(K_\delta+\log 2)$. For large $n$, $U(B_L)\le1/4$ uniformly. Off $B_L\cup B_M$ both densities relative to $U$ are at least $e^{-b}$, giving overlap at least $e^{-b}/2$. The last claim follows as in Section 6.
+\end{proof}
+
+\textbf{Boundary.} This proof supplies a positive overlap constant depending on $\delta$. It does not extend the relative enumeration formula of Theorem~\ref{latin} to long partial transversals. The distinction at full length can be substantial. In a group table of an abelian group, a full diagonal has a prescribed sum of symbols in the group, regardless of the two permutations. Relabeling one symbol alphabet can change which words satisfy that constraint.
+
+\newpage
+\hh{8\quad Pointwise completion and the orbit law}
+Let $H$ be a partial Latin square consisting of $k\le n/12$ prescribed triples with no repetition on any axis. For every law invariant under independent permutations of rows, columns and symbols, including the uniform law on a single isotopy class,
+\[
+ \boxed{\Pr(H\subseteq S)=n^{-k}\exp\left(-\frac{\binom k2}{(n-1)^2}
+                                  +O(k^3/n^4)\right).}
+\]
+Indeed fix any square $L$ before applying three independent uniform permutations. The preimages of the prescribed ordered lists are uniform injections, giving $(n)_k^3$ equally likely choices. Exactly $k!T_k(L)$ choices succeed, so Theorem~\ref{latin} gives the result. In particular, multiplying by the total number of labeled Latin squares gives a completion estimate. It needs no estimate of that total. For a general prior on isotopy classes followed by uniform labeling, Bayes' rule shows that conditioning on these entries multiplies every positive class mass by $1+O(k^3/n^4)$, uniformly even for exponentially rare classes. The condition on three axes is essential to this argument. The two complete rows of Cameron's derangement problem repeat row labels and are outside its scope.
+
+\textbf{Checks.} For $k=2$ the exact ratio to $A_{n,2}$ is $1-1/(n-1)^2$, in agreement with the first term of the formula. The verification code also tests zero-sum arrays on the groups $\mathbb F_2^6$ and $\mathbb F_{67}$. For each tuple of partitions choose one variable for each block. Each sample imposes one zero-sum equation. For $d$ block variables and system rank $b$ over the base field, the number of assignments is $n^{d-b}$. Summing these counts with the partition M\"obius weights $\prod_B (-1)^{|B|-1}(|B|-1)!$ gives the exact ordered matching counts. The checker verifies the rank predictions of Lemma~\ref{core} separately for every partition tuple in its test range. It also compares the cross inner product of two order-four word laws with a direct matching count in their four-coordinate array.
+
+\textbf{Audit notes.} The significant cancellations are the exact signed correction in (2), the bounded-excess truncation in Section 4 and retaining the coefficient of $B$ exactly in Section 5. Finite tests are described in the source archive. No priority claim is made.
+
+\hh{References}
+[1] Y. Tang and Y. Zhao, \href{https://arxiv.org/abs/2609.11006}{\emph{Counting Near-Spanning Matchings in Latin Squares and Steiner Triple Systems}}, arXiv:2609.11006, 2026, Theorem 1.3.
+
+[2] H. Lee, \href{https://arxiv.org/abs/2611.17197}{\emph{Matching statistics in regular hypergraphs and applications}}, arXiv:2611.17197, 2026.
+
+[3] S. Eberhard, F. Manners and R. Mrazovi\'c, \href{https://arxiv.org/abs/2209.02180}{\emph{Transversals in quasirandom latin squares}}, arXiv:2209.02180, 2022.
+\end{document}

@@ -1,0 +1,314 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{sea}{HTML}{096660}\definecolor{ink}{HTML}{173151}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Sampling exponents for Latin and magic squares}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} COMBINATORICS \enspace / \enspace PROBABILITY}
+\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace 15 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Sampling exponents}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hh}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\smallskip\noindent}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+{\raggedright\color{ink}\sffamily\bfseries\LARGE Sampling exponents for Latin and magic squares\par}
+\medskip
+\noindent\textbf{Research supplement.} The Latin-square argument below is conditional on mixing. The magic-square calculation sharpens the accompanying draft [1] and depends on its results, including its proposed enumeration theorem. Both arguments need independent review. All orders refer to expected work, including failures, on labeled objects. We use random access with bit costs and suppress fixed powers of $\log(2n)$ by a tilde. Constants in large-order hypotheses can be hardwired, with exhaustive sampling for finitely many exceptions. No practical crossover is claimed.
+
+\hh{1\quad A conditional quartic Latin-square algorithm}
+Consider the Jacobson--Matthews signed incidence walk [2] with holding probability $1/2$. Each line of its $n^3$ array sums to one. A proper state is a Latin square. An improper state has a single $-1$, with all other entries zero or one. A move chooses a uniform zero in a proper state or the negative entry in an improper state. In each axial direction choose a uniform positive neighbor independently. On the resulting cube add one at the chosen corner and alternate signs by parity of distance from it. A nonholding step has $n^2(n-1)$ equally likely choices on proper states and eight on improper states. The move multigraph counts choices with multiplicity (four different zero corners can implement the same intercalate switch). It is undirected and connected [2,3]. Its degree law $\pi$ is stationary and reversible. Write $A$ for the proper states and $p=\pi(A)$.
+
+\begin{theorem}\label{latin}
+Given a computable polynomial upper bound $t$ for worst-start mixing to total variation $1/4$ of this lazy walk, there is an exact uniform Latin-square sampler of expected cost $\widetilde O(n^2 t)$, assuming the bound is available within that budget. In particular $t=\widetilde O(n^2)$ suffices for $\widetilde O(n^4)$, and any exponent strictly below three beats five on this model.
+\end{theorem}
+
+\textbf{Proper frequency.} In fact $p\sim 1/n$. Let $d$ run through the cycle lengths of the permutation comparing the first two rows of a uniform Latin square. The chord double count of [3, Lemma 3.20], retaining cycle lengths, gives
+\[
+ 4 I/L=\binom n2\,\E\sum_d 2d(d-2),\qquad
+ p^{-1}=1+\frac{8I}{n^2(n-1)L}
+        =1+\frac2n\E\sum_d d(d-2)
+\]
+for the numbers $I,L$ of improper and proper squares. A cycle of $2d$ edges offers $2d$ choices of chord origin and $d-2$ possible nonadjacent endpoints of the opposite type. Each improper state has two possible repair row pairs with two resolutions each. The first two rows theorem of Kopfov\'a, Kwan, Montgomery and Petrova [4] permits replacing their permutation by a uniform derangement at cost $o(1)$ in the expectation of $\sum d^2/n^2$, which lies in $[0,1]$. For a uniform derangement the length of the cycle containing 1 equals $j\ge2$ with probability $D_{n-j}/(nD_n)$, where $D_m=\sum_{a=0}^m(-1)^a/a!$. Its mean divided by $n$ tends to $1/2$, by summation. This equals the expected normalized sum of squares by size bias. Thus $1/2\le np\le2$ for large orders.
+
+\newpage
+\hh{2\quad Conditioning an exact stationary path}
+\begin{proof}[Proof of Theorem~\ref{latin}]
+First obtain a single exact unconstrained stationary state by the rare correction of G\"obel, Liu, Manurangsi and Pappik [5, Theorem 6]. Here are implementation details to specify the cost. A state is encoded by its at most $n^2+1$ positive triples and the optional negative triple. The number of states and $1/\min\pi$ are each at most $\exp(O(n^2\log n))$. Put $\epsilon=2^{-1000 n^2\lceil\log_2(2n)\rceil}$. Run from the cyclic square for $O(t n^2\log n)$ steps, choosing the constant so that its law $q$ satisfies $q\le (1+\epsilon)\pi$. Indeed the maximal pairwise total variation distance after $t$ steps is at most $1/2$, and this distance is submultiplicative by contraction of signed measures of mass zero. Use the run with probability $1/(1+\epsilon)$. Otherwise sample from $((1+\epsilon)\pi-q)/\epsilon$ by exhaustive propagation.
+
+For detail, one may list states by trying at most $(n^3+1)^{n^2+2}$ encodings and retaining only sorted valid lists. Propagate integer masses with common one-step denominator $16n^2(n-1)$, even using linear search for neighbors. The bit lengths are polynomial and the number of operations is at most the square of the encoding bound times a polynomial, absorbed by $\epsilon$. The initial branch coin also has polynomial bit length $O(n^2\log n)$. Ordinary simulation stores the positive indices on each line and the negative triple, so a step takes expected polylogarithmic bit work. Initialization costs $\widetilde O(n^2)$.
+
+Now observe $m=n$ states including this stationary start, spaced $s=O(t\log n)$ steps apart so that $\sup_x|P^s(x,A)-p|\le1/n$. Let $C$ count proper observations, including multiplicities. Restart if $C=0$. Otherwise choose one of them uniformly. Its unconditional mass at $x\in A$ is
+\[
+    m\pi(x) f_x,\qquad
+    f_x=\frac1m\sum_{i=1}^m \E[1/C\mid X_i=x].
+\]
+For an $f_x$-coin, pick $i$ uniformly, place $x$ there, simulate both sides independently using the same kernel by reversibility, and use a $1/C$-coin. For every $i$ the conditional mean of $C$ is at most $1+(m-1)(p+1/n)\le4$. Hence $f_x\ge1/4$ by Jensen. Accept with probability $1/(64 f_x)$. The remaining mass is $m\pi(x)/64$ per proper state and total success is at least $1/128$. This removes the cost of repeatedly drawing fresh exact stationary states until a proper one appears.
+
+For completeness the inverse coin uses [1, Section 9]. Start at height one and multiplier $D=1$. In stage $l\ge0$ race $D/64$ against $f_x$ by fair side selection until success, going down one if the first side wins and up one otherwise. Accept at zero. At height $h=32\cdot2^l$ continue with probability $a^{-h}$ for $a=1+2^{-l-2}$, multiplying $D$ by $a$ and advancing a stage. Otherwise reject. The bounded martingale $(D/(64 f_x))^{\rm height}$, zero on rejection, proves the bias. Indeed $D<2$, the upward drift is bounded below, and continuation probability is at most $e^{-6}$. Thus expected race count is bounded and stage arithmetic has bounded expected overhead. Each reverse path costs $\widetilde O(nt)$.
+\end{proof}
+
+\newpage
+\hh{3\quad Evidence for the exponent and its limits}
+Write $F$ for the signed cube as a vector. Symmetry gives $\E_\pi F=\mathbf 1/n$ and $\E_\pi\|F-\E_\pi F\|^2=n^2+2(1-p)-n$. The sum over coordinates of the Dirichlet energies is $\tfrac12\E_\pi\|F_1-F_0\|^2=2$, since a nonholding move changes eight entries. Taking a coordinate with ratio no greater than the aggregate ratio yields
+\[
+   \operatorname{gap}(P)\le\frac{2}{n^2-n+2(1-p)}.
+\]
+Thus mixing requires $\Omega(n^2)$ steps by testing a second eigenfunction from a maximum absolute value state. This obstruction concerns this chain. A separate lower bound for generating a square is the output entropy $\log_2 L=\Theta(n^2\log n)$ from the classical counting bounds recalled in [6].
+
+\textbf{Proposed conjecture.} The lazy signed walk has $t_{\rm mix}(1/4)=\widetilde O(n^2)$. The heuristic is that the moving defect refreshes a bounded number of entries per step. If dependencies decay fast enough, refreshing the whole square should take roughly $n^2\log n$ steps. The general rapid mixing question is longstanding [2,3]. The exponent here is our working hypothesis. The cubic default in GAP's LOOPS package [7] is a simulation convention. Graph diameter alone gives no such mixing estimate.
+
+\textbf{Diagnostic.} The companion program starts at the cyclic square, discards $50n^2$ steps and uses consecutive blocks of length $4n^2$. With $F_0$ reset at each block boundary it averages
+\[
+    R(c)=\frac{\langle F_0,F_{\lfloor cn^2\rfloor}\rangle-n}
+                     {\|F_0\|^2-n}.
+\]
+The proper fraction uses every retained step. Each run uses one pseudorandom seed per order. These are descriptive statistics. The blocks are dependent.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & Blocks & $n\widehat p$ & $R(1/2)$ & $R(1)$ & $R(2)$ & $R(4)$\\
+\midrule
+8&62500&1.016&.641&.432&.197&.040\\
+16&15625&1.001&.723&.530&.284&.082\\
+32&3906&1.000&.752&.568&.324&.106\\
+64&976&1.000&.764&.583&.341&.116\\
+96&434&1.001&.767&.588&.346&.120\\
+128&400&1.000&.768&.590&.348&.122\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The overlap is consistent with a quadratic relaxation scale for this observable. Rare bottlenecks and other slow modes remain possible. Neither the experiment nor the row-pair theorem bounds worst-start mixing. Even a sharp gap estimate alone would require a further argument to yield the total variation hypothesis used here. Mira [6] claims an unconditional $\widetilde O(n^5)$ expected bit bound by a different method. No unconditional improvement for Latin squares is proved here.
+
+\newpage
+\hh{4\quad An explicit exponent for the magic-square proposal}
+We now use the notation and lemmas of Sections 1 and 4--9 of [1]. A normal square uses $1,\ldots,N=n^2$ once. Write $\sigma^2=(N^2-1)/12$, $\tau^2=N(N+1)/12$, and
+\[
+ A_n=\log N!+\log n-(n-1)\log(2\pi n\tau^2).
+\]
+\begin{theorem}\label{magic}
+Subject to the enumeration and proposal lemmas of [1], the modified sampler below uses $\widetilde O(n^{23})$ expected bit operations for semimagic squares and $\widetilde O(n^{28})$ for magic squares with both diagonals.
+\end{theorem}
+We give the calculation with some slack. Take integer $K=3\log n+O(1)$ by rounding a unit-accuracy natural logarithm, $B=2K(K-1)$, and use the same early marks and terminal swaps as in [1]. Our aim is $\sup_s\E_{R_s}\log T\le A_n+(16-o(1))\log n$ with a strict margin below 16. The ratio $T$ is reverse history mass divided by successful proposal mass. The only estimate of [1] that requires special care when shrinking $K$ is the high frequency bound in the subset lemma.
+
+In a middle step of length $k$ the fixed standardized target $X$ is observed on independent uniform remaining row and column sets $I,J$ of sizes $r=k+\delta,k$ with $\delta\in\{0,1\}$. The next row $i$ is uniform in $I$. Use
+\[
+ a_i=\av_J x_{ij},\quad y_j=\av_I x_{ij},\quad
+ \mu=\av_{I\times J} x,\quad d=a_i-\mu,\quad B_2=\av_{I\times J}x^2.
+\]
+Let $v,u,w$ be the second, third and fourth centered rectangle moments. Write $V_i=\av_{j\le n}x_{ij}^2$, $W_j=\av_{i\le n}x_{ij}^2$ and $R_i,C_j$ for the analogous raw third moments. Denote global moments by $m_l$. Thus $m_4\to9/5$, $m_6\to27/7$. Orthogonal projection onto row and column effects gives
+\[
+ D=\av_i(V_i-1)^2+\av_j(W_j-1)^2\le m_4-1,\qquad
+ \av_i R_i^2+\av_j C_j^2\le m_6-m_4^2 .
+\]
+For the latter project $x^3-m_4x$, using the zero line means. We will use
+$c_*=\frac12\sqrt{(27/7-81/25)(4/5)}<0.352$.
+
+\textbf{Summation convention.} Leading coefficients of $1/k$ are computed along $k\to\infty,\ k/n\to0$ uniformly over targets. Errors bounded by $O(1/k)$ everywhere and $o(1/k)$ in that regime sum to $o(\log n)$ by splitting at $\eta n$ and then taking $\eta\downarrow0$. For ordering estimates without swaps this follows from [1, Section 8], and for subset estimates from the argument below. Separately charged swap terms are retained even at $k$ close to $K$.
+
+\newpage
+\hh{5\quad Rectangle moments used in the calculation}
+For each fixed finite $q$, write $O_q$ for an $L^q$ bound. Sample means of centered bounded populations are $O_q(k^{-1/2})$ by sampling concentration. An array with zero row and column means has rectangle average $O_q(k^{-1})$. Indeed condition on $I$ and apply the convex comparison of sampling without replacement to independent sampling from the column means, then expand an even moment. Only tuples with no singleton survive, giving $O_q(k^{-1/2})$ times the empirical $L^q$ norm of those means for even $q$. Taking expectations in $I$ proves the claim. Convex comparison here follows by choosing a uniform set of $k$ indices, drawing an independent occupancy pattern of $k$ iid draws from $n$ indices, then assigning its distinct indices uniformly into the set. The resulting mean has conditional expectation equal to the set mean.
+
+For centered bounded populations, the expected product of three sample means is $k^{-2}$ times the population triple product average plus $o(k^{-2})$, by the exact coefficient in [1, Section 6]. For four means it is $k^{-2}$ times the sum of the three products of paired population averages plus $o(k^{-2})$. To see this, in the expansion of the four sums the two-pair patterns give the asserted main term. All-distinct and one-pair patterns each have signed sums $O(n^2)$ by eliminating singleton indices using centering, weighted respectively by $O((k/n)^4)$ and $O((k/n)^3)$. Triple-single and all-equal patterns have sums $O(n)$, so also give lower order terms. The formulas hold with $r$ in place of $k$.
+
+Consequently
+\begin{align*}
+ k\E d^2&=1-k/n-1/k+o(1/k),&
+ k\E(v-1)^2&=D+o(1),\\
+ k^2\E d^4&=3\av_i V_i^2+o(1)\le 5.4+o(1),&
+ k^2\E d^2(v-1)&=D+o(1),\\
+ \E P_2(y)&=1-k/n-(1+\delta)/k+o(1/k),&
+ k\E[(B_2-1)P_2(y)]&=D+o(1),
+\end{align*}
+where $P_l(y)=\sum_{j\in J}(y_j-\mu)^l$. The second moments follow from $\E a_i^2=(n-k)/(k(n-1))$, $\E\mu^2=\E a_i^2(n-r)/(r(n-1))$, and $\E\sum_J y_j^2=k(n-r)/(r(n-1))$. For the variance decompose $B_2-1$ into sampled row and column effects and an $O_q(k^{-1})$ interaction. For the fourth moment replacing $d$ by $a_i$ is harmless.
+
+For the mixed moment, average over $i$ first, replacing $d^2$ by $a_i^2$ in the expectation at error $O(k^{-5/2})$ since the subtracted term is $\mu^2$. Replacing $v$ by $B_2$ costs $O(k^{-3})$. Conditional on $I,i$, apply the three-mean formula in $J$ to $a_i^2(B_2-\av_I V_i)$. Its coefficient after averaging is $\av_j W_j(W_j-1)+o(1)$ since $\av_I x_{ij}^2=W_j+O_2(k^{-1/2})$. The remaining coefficient is $\av_i(V_i-1)^2$ by the sample variance of $\av_I V_i$. Transposing gives the last identity, with centering again costing $O(k^{-3/2})$ there.
+
+
+\newpage
+\hh{6\quad Two signed cubic terms}
+Let $u_i$ denote the centered third moment of the $i$th row on $J$, and $U=\av_I u_i$. We need
+\[
+ \frac{k^2}6|\E u d^3|\le c_*+o(1),\qquad
+ \frac{k}6|\E U P_3(y)|\le c_*+o(1).
+\]
+For the first, $u=\av_I R_i+\av_J C_j+O_q(k^{-1})$, by the interaction estimate and $\mu=O_q(k^{-1})$. Replace $d$ by $a_i$ at cost $O(k^{-5/2})$ in the product. The row part is $O(k^{-5/2})$ by taking the signed third moment in $J$ first. Applying the four-mean formula in $J$ gives
+\[
+ k^2\E u d^3=3\av_j C_j\,\Big(\av_i (V_i-1)x_{ij}\Big)+o(1).
+\]
+Here and below the outer average applies to the full product. The subtracted one uses zero column sums. Cauchy--Schwarz gives the asserted bound since the mean square of the parenthesized term is at most $\av_i(V_i-1)^2$ by the global second moment.
+
+For the second, expand the row centering exactly to obtain
+\[
+ U=\av_I R_i+\av_J\big(C_j-3\av_i V_i x_{ij}\big)+O_q(k^{-1}),
+\]
+where the inner average is over all rows. Indeed replacing the sample row second moment by $V_i$ in the centering product costs $O_q(k^{-1})$. The interaction estimate applies also to $V_i x_{ij}$ after subtraction of its column effects. Moreover $P_3(y)=\sum_J y_j^3+O_q(k^{-1})$ by centering and $\|P_3(y)\|_q=O(k^{-1/2})$. The $J$-only term times the sum contributes $O(k^{-3/2})$ by taking signed third moments in $I$ first. Applying the four-mean formula in $I$ gives
+\[
+ k\E U P_3(y)=3\av_i R_i\,\Big(\av_j(W_j-1)x_{ij}\Big)+o(1).
+\]
+This gives the second bound by the same projection argument.
+
+\hh{7\quad Subset probabilities with a shorter terminal block}
+Use the Bernoulli tilt of [1, Section 6] with $p_0=1/r$, centered labels $z=x-\mu$, tilt $\lambda=d/v$ and odds multiplied by $\exp(\lambda z)$. Let $q_a$ be the tilted biases at raw labels $a$. Restrict to $|v-1|,|d|,|u|,|w-m_4|\le k^{-1/4}$, losing $O(e^{-c\sqrt k})$ in probability by concentration. Since $\log n=O(k)$ and $\log p_{\rm sub}\le0$ for a feasible target subset, discarding this event's complement costs $o(1/k)$ in the upper expectation after extending the polynomial terms. We bound the Fourier tails in expectation, so a simultaneous nonresonance test on $N$ frequencies is unnecessary.
+
+\newpage
+For frequencies $(s,t)\in[-\pi,\pi]^2$ the joint modulus is bounded by
+\[
+ \exp\{-\alpha k\av_{I\times J}(1-\cos(s+ta))\},
+ \qquad \alpha=1-O(k^{-1/4})\le1,
+\]
+since $q_a(1-q_a)\ge\alpha/r$. For $k\le n^{1/3}$ Jensen bounds its expectation by the expectation using a uniform matching of $k$ positions in the rectangle. Unconditionally these are $k$ iid uniform cells conditioned on distinct rows and distinct columns, an event of probability $1-O(k^2/n)$. Thus a bound is
+\[
+ (1+O(k^2/n))\left[\av_{1\le a\le N}
+     \exp\{-\alpha(1-\cos(s+ta))\}\right]^k .
+\]
+Outside the intervals $\dist(t,\pi\mathbb Z)<10000/N$ the first two harmonics have modulus at most $0.001$ by the geometric sum formula. Use $e^x\le1+x+(e-2)x^2$ on $[-1,1]$ to bound the bracket by $e^{-1}(1+.001+(e-2)\cdot .501)+o(1)<e^{-.68}$. Thus even after multiplication by $\sigma k$ the integrated contribution is $o(1/k)$, since $k\ge3\log n+O(1)$.
+
+The exceptional intervals have total length $O(1/N)$. Outside the central box $|t|\le\rho/\sigma$, $|s+t((N+1)/2+\sigma\mu)|\le8\rho$ modulo $2\pi$ for small fixed $\rho$, their contribution is $O(e^{-c_\rho k}/N)$. Indeed above the $t$ cutoff use the full-label sinc gap and $1-e^{-\alpha x}\ge c x$ on $[0,2]$ in the bracket. Below it, outside the shifted size cutoff, every phase is separated from zero. For $k>n^{1/3}$ the original grid estimate of [1] applies with failure $O(N e^{-ck})$, adequate for all the tails.
+
+In the central box put $V=\sum_a q_a(1-q_a)(1,z_a)^T(1,z_a)$. The integrated upper bound including inversion factors is
+\[
+ \frac{1+(0.6+o(1))/k}{2\pi\sigma\sqrt{\det V}}.
+\]
+Indeed the log modulus is bounded above by the Gaussian quadratic plus $\sum q_a(1-q_a)h_a^4/24$ for the shifted phases $h_a=b+\sigma t z_a$. Under scaling by $\sqrt k$, $V/k\to\mathrm{Id}$, and the quartic correction multiplied by $k$ integrates relative to the Gaussian as $3(1+2+9/5)/24=0.6$. The exponential remainder integrates to $O(k^{-2})$ relatively by taking $\rho$ small so the quartic is at most half the quadratic magnitude, then using the Gaussian eighth moment. The tail estimates add $o(1/k)$ in expected log by $\log(1+x)\le x$ relative to this positive central bound.
+
+
+\newpage
+\hh{8\quad The cost per middle line}
+The log tilt factor in [1, Section 6] equals, up to $o(1/k)$ in absolute expectation on the good event,
+\[
+ -\frac{k d^2}{2v}+\frac{k u d^3}6+\frac{k m_4 d^4}{24}
+ -\frac{k p_0 d^2}2 .
+\]
+Expand $\log(1+p_0(e^{\lambda z}-1))$ through its second power in $p_0$ and the first power term through fourth order in $\lambda$. The fifth order contributes $O(k\E|d|^5)$ and replacing $v$ by one in the last three terms costs $O(k^{-3/2})$ by the moment bounds. In the first term use $1/v\ge1-(v-1)$. Section 5 and the first signed cubic bound give the upper expectation
+\[
+ -\tfrac12(1-k/n)
+ +k^{-1}\big(\tfrac12+D/2+c_*+1.8\cdot5.4/24-\tfrac12+o(1)\big).
+\]
+Also
+\[
+ \log\det(V/k)=\log v-2p_0+d u+\tfrac12(m_4-1)d^2+o_{L^1}(1/k).
+\]
+Indeed $q_a(1-q_a)/p_0=1+\lambda z_a+\lambda^2z_a^2/2-p_0+
+ O(|\lambda|^3+p_0|\lambda|+p_0^2)$. Multiply the diagonal entries and subtract the squared off-diagonal entry $\lambda^2v^2$ to this order. The $du$ term averages to zero as $\E_i d=0$. Further $\E(v-1)=-\E\mu^2=O(k^{-2})$, so the negative half log determinant contributes $(D/4+1-0.2+o(1))/k$ after polynomial extension off the good event. Stirling gives
+\[
+ -\log\PP(\mathrm{Bin}(rk,1/r)=k)=\tfrac12\log(2\pi k)+(-1/2+1/12+o(1))/k .
+\]
+Combining with Section 7 yields
+\[
+ \E\log p_{\rm sub}\le-\log(\sigma\sqrt{2\pi k})-\tfrac12(1-k/n)
+ + (2.35+o(1))/k ,
+\]
+since $.4+.352+.405+.2+1-.2+.6-.5+1/12<2.35$. All these error terms remain $O(1/k)$ about the two leading terms for $k$ comparable to $n$, by the same centered moment bounds and the exact sample variances.
+
+\textbf{Ordering.} First consider the true fields $y$. In the log gain of [1, Section 8] the expected linear term is $\E P_2(y)$ and the quadratic cost is at most $k\E B_2 P_2(y)/(2(k-1))$. By Section 5 this leaves a gain at least
+\[
+ \tfrac12(1-k/n)-\big((1+\delta)/2+(1+D)/2+o(1)\big)/k.
+\]
+The cubic costs at most $(c_*+o(1))/k$ by Section 6. The fourth cumulant of the permutation statistic, averaged over $i$, has positive part of expectation at most $o(1/k)$ as detailed next.
+
+\newpage
+Write $v_i,w_i$ for centered second and fourth moments on $J$. Before averaging, the expansion by equality patterns in [1, Section 1] gives for centered fields $b^\circ$ with $P_l(b)=\sum(b_j^\circ)^l$
+\[
+ (w_i-3v_i^2+O(1/k))P_4(b)
+ +\left(3(v_i^2-w_i)/k+O(k^{-2})\right)P_2(b)^2.
+\]
+The second leading coefficient is nonpositive. The first, averaged over $I$, is at most $1.8-3+o_{L^2}(1)$ in the sense of an upper bound, since $\av_I w_i=1.8+o_{L^2}(1)$ and $\av_I v_i\to1$ in $L^4$. These facts follow by rectangle concentration and $a_i=O_q(k^{-1/2})$. Both true and provisional fields satisfy $\|P_4(b)\|_2=O(1/k)$ and $\|P_2(b)\|_4=O(1)$. The fields are fixed under the conditional averaging over $i$ in [1]. This proves the claim. The fifth and higher terms cost $o(1/k)$ by the analytic bound $O(P_2(b)\max|b_j^\circ|^3)$ and, for example, $\|\max|b_j|\|_{12}=O(k^{-1/2+1/12})$. The fallback probability decays faster than any inverse power of $k$. The rational implementation in [1] incurs $O(k^{-2})$ log error.
+
+\textbf{Provisional fields.} Put $e=b-y=\Delta/r$. At most $K$ entries change, each $O_q(\sqrt K/k)$. For the linear minus quadratic terms the change after averaging over $i$ equals
+\[
+ -\tfrac12\|e^\circ\|^2+
+ \tfrac12\Big(1-\frac{k}{k-1}\av_I v_i\Big)(P_2(b)-P_2(y)).
+\]
+The second term costs $O(k^{-1/2}(K^{3/2}/k^{3/2}+K^2/k^2))$ in expectation by H\"older, summing to $O(\sqrt K)$. For the cubic change, $\|U\|_2=O(k^{-1/2})$ and
+$\|P_3(b)-P_3(y)\|_2=O(K^{3/2}/k^2)$ by expanding the difference, using $\sum_j\|e_j^\circ\|_6=O(K^{3/2}/k)$ and the field bounds. This sums to $O(1)$ after multiplication by $\|U\|_2$.
+
+For a terminal column each incident pair contributes a fair bit times a difference with population mean zero over early row choices. Averaged over the random endpoints the mean squared difference is $2n/(n-1)$. Cross terms between distinct early rows are $O(1/n)$ by sampling without replacement, even for different endpoint pairs. Summing the two endpoints of each of $K(K-1)$ pairs gives
+\[
+ \E\|\Delta\|^2\le 2K(K-1)n/(n-1)+O(K^3/n).
+\]
+The transposed step has the same bound. Thus the total swap charge is at most $2K+o(K)$ by summing $1/k^2$ twice. The average ordering loss coefficient over $\delta=0,1$ before swaps is at most $0.75+0.9+0.352=2.002$.
+
+
+\newpage
+\hh{9\quad Adding up the costs}
+The early mark count of [1] satisfies
+\[
+ Z/(2^K N^{2K})=(1+o(1))/(\sigma\sqrt{2\pi K}).
+\]
+Indeed conditional on $s$ active pairs the characteristic function is the $2s$th power of the modulus of the uniform label characteristic function. For $s\to\infty$ the return probability is $(1+o(1))/(\sigma\sqrt{4\pi s})$ by scaling $t$ by $1/(\sigma\sqrt{2s})$ and applying the Gaussian and power bounds in [1, Lemma 1, the early mark estimate]. For $s\ge1$ it is at most $1/N$ by conditioning on one label. Average over $s\sim\mathrm{Bin}(K,1/2)$, using concentration and $2^{-K}=o(1/(N\sqrt K))$ for the empty mask.
+
+Put $C_0=\sigma\sqrt{2\pi}$ and $F(k)=-\log(C_0\sqrt k)-(1-k/n)$. The full alternating sum in [1, Section 9] including $\log N!$ equals $A_n-\log C_0-2\log n+O(1)$ by Stirling. The missing $2K-1$ lines have lengths $K$ once and $1$ through $K-1$ twice. Replacing their contributions by $(2K-2)\log(Z/(2^KN^{2K}))$ adds
+\[
+ \log C_0 +\log((K-1)!)+\tfrac12\log K-(K-1)\log K+2K-1+o(K)
+ =\log C_0+K+o(K).
+\]
+The early-line error and label collision correction are $o(1)$, and the mark multiplicities cancel in mean for each target by [1, Section 5]. The remaining costs therefore satisfy
+\[
+ \sup_s\E_{R_s}\log T
+ \le A_n+\left(-2+3\cdot3+2(2.35+2.002)+o(1)\right)\log n
+ = A_n+(15.704+o(1))\log n .
+\]
+Choose a positive rational $H$ within a factor two of $\exp(A_n)n^{16}$, as in [1] with the new power. For large $n$ the mean of $\log(H/T)$ is positive, and $\log(H/T)\le n^4$ pointwise by the reverse atom bound of [1]. Mira's multiscale rejection lemma [6, Lemma 6.1] now gives expected time $\widetilde O((1+H/U_0)W)$ for target count $U_0$ and uniform expected forward and reverse cost $W$ including soft coins. The two coins have biases $T/(T+a)$ and $a/(T+a)$ at dyadic scales $a=H/2^j$, so only exact rational arithmetic is required. The proposed enumeration in [1] gives $H/U_0=O(n^{16})$ for semimagic and $O(n^{21})$ for magic squares.
+
+\newpage
+\hh{10\quad Cost of one history}
+The univariate signed mask tables and early marks take $\widetilde O(N^3)$ bit work or less by [1], since $K=O(\log n)$. For each correct-sum subset query with $m\le n^2$ labels and required cardinality $k\le n$, build a balanced product tree for
+\[
+       \prod_{a}(1+z w^a)
+\]
+truncated above $z$-degree $k$. At a node with $t$ leaves set $h=\min(t,k)$. The $w$-degree is at most $hN$. There are $O(h^2 N)$ coefficients with $O(h\log n)$ bits each since each counts subsets of size at most $h$. Encode by Kronecker substitution with stride $2hN+1$ in the $z$ direction and digit width $O(h\log n)$ allowing for degrees up to $2h$ during multiplication. One fast integer product and unpacking cost $\widetilde O(h^3 N)$ bit operations. At each level the sum is $\widetilde O(m k^2N)$, at most $\widetilde O(n^6)$. Trace back by splitting the cardinality and sum in proportion to the products of the corresponding child coefficients. Only splits inside child supports need be examined, at most $O(h^2N)$ per node. These bounds include storing the tree and exact random ranks by fair-bit rejection.
+
+For the order law in [1, Section 7] each candidate log weight uses a fixed set of power sums through degree eleven with common denominators of polynomial size in $n$ for the rational products. Update them by subtracting a candidate, using the partition formula and recentering by the binomial theorem. The log weights have magnitude $O(n)$, by bounded fields on the tilted branch and the uniform approximation there. Their exponentials can be computed with relative error $k^{-3}$ as dyadics with $O(n+\log n)$ bits. For example use $O(\log n)$ halvings, a Taylor sum to absolute error $n^{-10}$ at bounded argument, and exact squaring with a dyadic initial approximation of $O(\log n)$ bits using a sufficiently large constant. This takes $\widetilde O(n)$ per candidate. Normalize by integer summation. There are $O(n^3)$ candidates in a history and $O(n^2)$ selected ratios of $\widetilde O(n)$ bits each. Even schoolbook multiplication of the final $O(n^3\log n)$ bits by balanced products costs $\widetilde O(n^6)$. All soft coins use these actual rational weights. There are $O(n)$ subset queries, giving $W=\widetilde O(n^7)$ and proving Theorem~\ref{magic}.
+
+\hh{Scope}
+The magic-square bound is a proof calculation for the modified construction. It inherits the analytic and counting dependencies of the original draft, and its integer exponents are upper bounds. The Latin-square theorem is independent of that enumeration. Its missing ingredient is a subcubic worst-start mixing estimate. The numerical data address only overlap decay.
+
+\newpage
+\hh{Sources and reproduction}
+\small
+[1] \emph{Counting normal magic squares and sampling them exactly in polynomial expected time}, accompanying research draft, December 15, 2026. The source archive includes the version used here.
+
+[2] M. T. Jacobson and P. Matthews, \emph{Generating uniformly distributed random Latin squares}, Journal of Combinatorial Designs \textbf{4} (1996), 405--437.
+
+[3] I. Beltran Ferreiro, \href{https://upcommons.upc.edu/server/api/core/bitstreams/aa93d1b5-a6f3-4b67-bc14-e883aecf61f3/content}{\emph{A markov chain algorithm for sampling 1-factorizations of complete graphs}}, master's thesis, Universitat Polit\`ecnica de Catalunya, 2025, Section 3, especially Lemma 3.20. We retain the cycle sum before its final upper bound.
+
+[4] L. Kopfov\'a, M. Kwan, R. Montgomery and K. Petrova, \href{https://arxiv.org/abs/2611.24564}{\emph{Asymptotic probabilities in random Latin squares}}, arXiv:2611.24564 (2026), first two rows theorem.
+
+[5] A. G\"obel, J. Liu, P. Manurangsi and M. Pappik, \href{https://arxiv.org/abs/2410.00882}{\emph{Perfect sampling from rapidly mixing Markov chains}}, arXiv:2410.00882v2 (2024), Theorem 6.
+
+[6] Mira, \href{https://hexagonmath.org/pdf/2612.02237v1}{\emph{Counting and exact uniform generation of labeled Latin squares}}, Hexagon 2612.02237v1 (2026), Theorem 1.1 and Lemma 6.1.
+
+[7] \href{https://www.cs.du.edu/~petr/loops/doc/manual.pdf}{\emph{The LOOPS Package}}, Section 4.9.1, default iteration count for RandomQuasigroup.
+
+\medskip
+\hh{Reproducing the diagnostic}
+Compile \texttt{jm\_probe.cpp} with \texttt{g++ -O3 -std=c++17 jm\_probe.cpp -o jm\_probe} and run \texttt{./jm\_probe}. The original run appears in \texttt{jm\_probe.txt}. Exact pseudorandom trajectories can vary with the standard library. The diagnostic stores a dense incidence array for convenience. The analytic cost in Theorem~\ref{latin} uses sparse lines. The program is a simulation of the lazy chain and does not implement the exact sampler.
+
+\medskip
+\hh{Exhaustive small orders}
+Run \texttt{python3 check\_jm.py}. The program builds the state multigraph, checks reverse multiplicities and the chord identity, and enumerates all paths of $n$ consecutive stationary observations at orders $2,3,4$. Separately it computes the two-sided conditional visit counts by dynamic programming. At order four there are $7488$ states, including $576$ proper ones. Before correction, selecting a uniform proper visit gives mass $3173/2985984$ to each of $432$ squares and $163/248832$ to each of the other $144$ squares. After correction every square has mass $1/27648$ per trial. Spacing one here tests the identity, which holds at every spacing. Larger spacing in the theorem bounds the cost.
+
+\medskip
+\hh{Proof checks to prioritize}
+\begin{enumerate}
+\item Verify the chord count and the stationary conditional path identity separately from the mixing conjecture.
+\item Check the uniformity of the Fourier tail bound over fixed standardized targets, especially near the second harmonic.
+\item Check the signed mixed moments before any absolute value estimates. Taking absolute values too early changes the exponent.
+\item Audit the enumeration lower bound in [1] independently. It enters the restart cost through $H/U_0$.
+\end{enumerate}
+\end{document}

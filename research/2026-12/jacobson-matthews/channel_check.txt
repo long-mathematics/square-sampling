@@ -1,0 +1,3 @@
+n 2 states 2 swaps 0 indirect 0 max distance 0
+n 3 states 66 swaps 216 indirect 0 max distance 1
+n 4 states 7488 swaps 27648 indirect 13824 max distance 2

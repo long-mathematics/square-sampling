@@ -1,4 +1,15 @@
-# Sampling magic, semimagic and orthogonal Latin squares
+# Sampling magic, semimagic, Latin and orthogonal Latin squares
+
+## December 2026 research
+
+The [December research index](research/2026-12/README.md) links the manuscripts, verification programs and audit notes. These are research drafts. **Polynomial mixing for the unrestricted Jacobson–Matthews walk remains open here.**
+
+- [Partial transversals in every Latin square](research/2026-12/diagonals/partial-transversals.pdf) gives a relative counting estimate for sizes up to one twelfth of the order. [Diagonal observations and a pinned walk](research/2026-12/diagonals/jm-diagonal.pdf) applies the counting and overlap estimates to the signed chain.
+- [Cameron’s derangement question](research/2026-12/rectangles/cameron-completion.pdf) has a proposed qualitative solution conditional on enumeration estimates. [Long cycle flips](research/2026-12/rectangles/long-cycles.pdf) treats a separate rectangle chain and identifies the extra assumptions needed for full squares.
+- [The Jacobson–Matthews program](research/2026-12/README.md#jacobsonmatthews-walk) includes the entropy lower bound, cycle reductions and an exponential upper bound.
+- [Normal magic squares](research/2026-12/magic/README.md) covers enumeration and a proposed exact sampler in polynomial expected time. [Sampling exponents](research/2026-12/exponents/square-exponents.pdf) records the computational models and hypotheses.
+
+## Earlier work
 
 * [Magic-square sampling](magic_square_sampling_lab/magic_square_sampling_research.pdf) gives a trade-rigidity lower bound for an explicit prime-order family. The laboratory includes the manuscript source, small-board enumeration, move generators and proof checks.
 * [Enlarged semimagic chain](semimagic_enlarged_chain_certificates/README.md) gives an order-four connectivity and congestion certificate. Its scope is the specified finite state space.

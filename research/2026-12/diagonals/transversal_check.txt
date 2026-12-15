@@ -1,0 +1,18 @@
+r,k,n 3 2 64 tuples 8 exact ratio 3968/3969 scaled log error -0.066575
+r,k,n 3 2 67 tuples 8 exact ratio 4355/4356 scaled log error -0.066385
+r,k,n 3 3 64 tuples 125 exact ratio 3811328/3814209 scaled log error 0.148477
+r,k,n 3 3 67 tuples 125 exact ratio 18391433/18404100 scaled log error 0.147565
+r,k,n 3 4 64 tuples 3375 exact ratio 864446185472/865752973029 scaled log error 0.302081
+r,k,n 3 4 67 tuples 3375 exact ratio 4893167685103/4899907584000 scaled log error 0.298509
+r,k,n 3 5 64 tuples 140608 exact ratio 194304840564736/194794418931525 scaled log error 0.409994
+r,k,n 3 5 67 tuples 140608 exact ratio 3880637411187871/3889546640179200 scaled log error 0.402957
+r,k,n 4 2 64 tuples 16 exact ratio 250048/250047 scaled log error -0.068694
+r,k,n 4 2 67 tuples 16 exact ratio 287497/287496 scaled log error -0.0684
+r,k,n 4 3 64 tuples 625 exact ratio 7449239552/7449150177 scaled log error 0.500154
+r,k,n 4 3 67 tuples 625 exact ratio 78954412891/78953589000 scaled log error 0.496533
+r,k,n 4 4 64 tuples 50625 exact ratio 103142223941992448/103139748935863857 scaled log error 0.913399
+r,k,n 4 4 67 tuples 50625 exact ratio 1345346704013202419/1345318626263040000 scaled log error 0.894835
+cross 4 1 ordered matches 64 TV 0
+cross 4 2 ordered matches 1344 TV 0
+cross 4 3 ordered matches 6144 TV 0
+cross 4 4 ordered matches 3072 TV 2/3

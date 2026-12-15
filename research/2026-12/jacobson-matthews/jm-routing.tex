@@ -1,0 +1,533 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{sea}{HTML}{096660}\definecolor{ink}{HTML}{173151}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Spectral routing for Latin squares}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} COMBINATORICS \enspace / \enspace PROBABILITY}
+\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace 15 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Latin squares and mixing}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hh}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\smallskip\noindent}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+
+\newcommand{\En}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal F}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\op}{\rm op}
+\newcommand{\Sfour}[1]{\left\|#1\right\|_{S_4}}
+{\raggedright\color{ink}\sffamily\bfseries\LARGE Spectral control of alternating circuits and a mixing bound for Latin squares\par}
+\medskip
+\noindent\textbf{Research draft for independent audit.} We bound the mixing time of the Jacobson--Matthews walk [1,2] at fixed accuracy by $\exp(O(n))$. The proof uses random subsets of a fixed factorization, random orderings of alternating circuits, a two-block entropy cancellation, and a Gaussian permanent bound with coefficient $1/2$ on the squared Frobenius norm. The bound falls short of polynomial mixing.
+
+\begin{theorem}\label{main}
+For the half-lazy signed Latin square walk of order $n\ge3$ and $0<\varepsilon<1/2$,
+\[
+ t_{\rm mix}(\varepsilon)\le \exp(O(n))\log(1/\varepsilon).
+\]
+This also holds for the nonlazy walk.
+\end{theorem}
+
+\hh{1\quad The recursive inequality}
+Represent a square by an ordered factorization of $K_{n,n}$, with rows as colors on the column--symbol graph. For a simple $d$-regular bipartite graph $G$ with $n$ vertices per side let $\OO(G)$ be its proper edge colorings by $d$ labels. Write $F(G)=|\OO(G)|$. Use the uniform law and define
+\[
+ \DD_G(f)=\frac1{2F(G)}\sum_{x\in\OO(G)}
+ \sum_{y:\,\text{at most eight matchings differ}}(f(x)-f(y))^2.
+\]
+We will show at the root
+\[
+ \Var f\le \exp(O(n))\DD_{K_{n,n}}(f).                  \tag{1}
+\]
+We split the colors nearly in half. A recursion losing $\exp(O(n))$ at every level would introduce an extra logarithm. Our per-level loss is bounded by
+\[
+ B_d=\exp\big(O(n d^{-\gamma}+ d\log(en/d))\big).
+\]
+Here $\gamma=1/1024$. The logarithm of $B_d$ sums to $O(n)$ down any branch. Throughout, a fixed number of powers and products of bounds denoted by $B_d$ may change the absolute constant. The main issue is that the recursion uses a restricted class of supports. A route between two admissible splits must allow the induction hypothesis at \emph{every intermediate split}.
+
+\hh{Guide to the proof}
+Sections 2--6 control the variance on proper squares. The counting estimate (3) has two ingredients. A Gaussian integral bounds permanent errors in the middle of an ordered factorization. A second moment counts two factorizations of the same small subgraph, absorbing the cost of both ends of the ordering. Sections 7--8 transfer the variance bound to the signed walk. The law on signed states is proportional to the number of move choices. Conditional on a proper square it is uniform. Section 9 gives a connected example with exponentially unequal split weights. Section 10 proves polynomial mixing for uniform splits of dense boards.
+
+\newpage
+\hh{2\quad Which splits to use}
+Identify a graph with its bipartite incidence matrix. Write $J$ for the matrix with every entry $1/n$ and $\Sfour{T}=(\tr((TT^*)^2))^{1/4}$. Call $G$ admissible if
+\[
+ \Sfour{G/d-J}\le L n^{1/4}d^{-5/16},                        \tag{2}
+\]
+where $L$ is a sufficiently large absolute constant fixed below. The root is admissible. For an admissible graph, Appendices B--D prove, with $b_d=(d!)^2/d^d$,
+\[
+ \log F(G)=n\log b_d+\tfrac12\log(d!)+O_L(nd^{-\gamma}+d\log(en/d)).\tag{3}
+\]
+The lower bound with error $O(d)$ holds on every support by Gurvits [9]. Only the upper bound requires (2).
+
+Let $d>8$, $k=\lfloor d/2\rfloor$, $l=d-k$. For a fixed red palette of size $k$, the red support $H$ is a spanning $k$-factor. Its complement in $G$ is blue. Call the split admissible when both children satisfy (2) at their respective degrees. We use a narrower set of endpoint splits,
+\[
+ \Sfour{H-(k/d)G}\le C_0 n^{1/4}\sqrt d.                    \tag{4}
+\]
+For \emph{every} fixed coloring, a uniform choice of red labels satisfies (4) with probability at least $7/8$, for a suitable absolute $C_0$. Indeed write $H-(k/d)G=\sum_i a_i P_i$ with $P_i$ the matching matrices and $(a_i)$ a random permutation of $k$ copies of $1-k/d$ and $l$ copies of $-k/d$. In the fourth trace expansion each matrix product has trace at most $n$ in absolute value. The coefficient moments with at most two distinct indices are bounded by one. With three distinct indices they are $O(1/d)$, by conditioning on the repeated index and summing over the two remaining distinct indices using $\sum a_i=0$. With four distinct indices they are $O(1/d^2)$ since the fourth elementary symmetric sum is $(\sum a_i^2)^2/8-\sum a_i^4/4$. Thus the expectation of the fourth power is $O(nd^2)$ and the claim follows by Markov's inequality.
+
+The core routing assertion proved next is that for any two endpoints $U,V$ satisfying (4), a random path between them stays within
+\[
+ \Sfour{H-(k/d)G}\le C_1 n^{1/4}d^{5/8}\log^{1/8}(2d)       \tag{5}
+\]
+with probability at least $1/2$. Here $C_1$ is independent of $L$. This implies admissibility of both children. Indeed for $r=k,l$, divide (5) by $r$ and add (2). The increment is at most $L n^{1/4}(r^{-5/16}-d^{-5/16})$ for large enough fixed $L$, since $r/d\in[4/9,5/9]$ and $d^{-1/16}\log^{1/8}(2d)$ is bounded. Enlarge $C_1$ to cover (4).
+
+\newpage
+\hh{3\quad Routing by random alternating circuits}
+Put $A=U\setminus V$, $B=V\setminus U$, with the edges of $A$ directed left to right and those of $B$ right to left. This directed graph is balanced. At each vertex $v$ pair the $r_v$ incoming edges bijectively to the outgoing edges, uniformly and independently. The resulting circuits can revisit vertices. Pick a uniform unused edge, travel its entire circuit starting at that edge in the directed orientation, and repeat until all circuits are exhausted. The circuit order is size-biased, as in a Luce order with rates equal to the circuit lengths [7]. Toggle edges in traversal order from $U$ to $V$. Write $W$ for any intermediate binary set before rounding.
+
+\textbf{Equivalent exploration.} Each vertex can be given an independent uniform list of its outgoing edges in advance. Reveal these lists in order. A new circuit starts at a vertex chosen in proportion to the number of its unused outgoing edges, and takes the next edge on its list. On arriving at a vertex, the image of that incoming edge under its pairing is uniform among unpaired outgoing edges. These are the unused ones, together with the current circuit's first edge if at the starting vertex. In the latter case allow closure with probability one divided by the number of options. Otherwise take the next unused edge in the list. This sequential exposure has the required law because no previously used circuit leaves a pairing open. In particular the traversed outgoing edges form a prefix at every vertex, even when the lengths of the prefixes depend on all lists.
+
+\begin{lemma}\label{lists}
+Let $A$ be a binary matrix with row and column sums at most $d$. In each row order the ones independently and uniformly. Take any prefix in each row, write $p_i$ for the fraction taken (zero on empty rows), and put $E=A_{\rm taken}-\operatorname{diag}(p)A$. With probability at least $7/8$ the following bounds hold simultaneously for all choices of lengths.
+\[
+ \Sfour E^4\le C n d^2\log(2d),\qquad
+ \|E^\top\mathbf1\|_1\le Cn\sqrt{d\log(2d)}.                 \tag{6}
+\]
+\end{lemma}
+\begin{proof}
+For two distinct rows with overlap $c$, the inner product of their centered prefixes has mean zero at fixed lengths. It is zero for $c=0$. Otherwise expose the membership indicators at the $c$ common positions in each row. Each conditional martingale increment is bounded by two. Indeed completions for opposite outcomes can be coupled by exchanging the revealed position with one unexposed position, changing at most two summands by one each. Azuma's inequality and a union bound over at most $(d+1)^2$ length pairs show the expected maximum squared inner product is $O(c\log(2d))$.
+
+\newpage
+Sum over row pairs using $\sum c\le nd^2$, and include at most $nd^2$ for the diagonal. Markov's inequality bounds the first failure probability by $1/16$. For the second bound fix lengths and a column sign vector $\epsilon$. Exposing each row's sampled subset as above bounds
+\[
+ \PP\{|\mathbf1^\top E\epsilon|>t\}\le 2\exp(-t^2/(8nd)).
+\]
+Here one exchange changes the signed sum by at most two. Union over $2^n(d+1)^n$ choices gives the other failure probability at most $1/16$ for suitable $C$.
+\end{proof}
+
+\textbf{Why a partially traversed circuit remains admissible.} Let $P,Q$ be diagonal matrices of fractions $p_i,q_j$ traversed at left and right vertices respectively. On the event of (6) for $A$ and $B^\top$ write
+\[
+ A_{\rm taken}=PA+E,\qquad B_{\rm taken}=BQ+F.
+\]
+The deviations in the left and right degrees of $W$ from regularity have total absolute value at most two, since only a single trail is open. If $r_i,s_j$ are the respective left and right degrees in $A$ (also in $B$), this gives
+\[
+ \sum_i |r_i p_i-(Bq)_i|+\sum_j |s_j q_j-(A^\top p)_j|
+ \le 2+\|F\mathbf1\|_1+\|E^\top\mathbf1\|_1.
+\]
+Multiply the two signed discrepancies by $2p_i,2q_j$ respectively and add. Then
+\[
+ \sum_{ij}(A+B)_{ij}(p_i-q_j)^2\le O(n\sqrt{d\log(2d)}).
+ \tag{7}
+\]
+Thus $BQ-PB$ has squared Frobenius norm bounded by (7) and operator norm at most $2d$. Its fourth Schatten power is at most $O(nd^{5/2}\sqrt{\log(2d)})$. The identity
+\[
+ W=(I-P)U+PV+(BQ-PB)+F-E
+\]
+now proves (5) before rounding by the triangle inequality. In the first two terms subtract $(k/d)G$ inside each weighted summand and use (4). This argument controls all times simultaneously without assuming an independent stopping rule for the row lists. The joint success probability is at least $3/4$.
+
+\newpage
+\hh{4\quad Short rounding paths and the load bound}
+Orient all of $G$ left to right on $W$, and right to left off it. Give such arcs weights $l$ and $k$ respectively. A regular split is balanced in weighted degree. Otherwise one vertex has divergence $d$ and one has divergence $-d$. A directed path from the positive vertex to the negative exists by summing divergence over the reachable set.
+
+\textbf{Length.} In the breadth-first layers from the positive vertex, write $s_i$ for layer sizes and $h$ for the distance to the negative vertex. At every cut between layers $i$ and $i+1$ for $i<h$, outgoing arcs number at most $s_i s_{i+1}$. Incoming arcs number at most twice this, by the nonnegative net flow and $l/k\le2$. Unreachable vertices are on the far side. For $1\le i<h$ count incidences over the entire layer. Internal edges contribute at most $s_i(s_i-1)$ incidences and every external edge crosses one adjacent cut. Hence
+\[
+ ds_i\le s_i(s_i-1)+3s_{i-1}s_i+3s_i s_{i+1}.
+\]
+Divide by $s_i$ and sum, using $\sum_i s_i\le 2n$, to get $(h-1)d\le14n$. Thus $h\le15n/d=:t$. Toggle a deterministically chosen shortest path. Since each reversed edge changes its weight to the complementary weight, the change in divergence at each end is exactly $d$ in magnitude, restoring balance. Call the regular result $H$ and leave already regular sets unchanged. The change matrix has operator norm at most two by the absolute row and column sums, and squared Frobenius norm at most $t$. Thus its fourth Schatten power is at most $4t$. This is absorbed in (5). Consecutive rounded sets differ by at most $2t+1$ edges, written $H\sim H'$.
+
+\textbf{Encoding.} Let $m$ be the number of all $k$-factors. Sum expected visits at a fixed $H$ over ordered endpoint pairs satisfying (4). At a visit the unrounded $W$ is specified by at most $t$ changes. Its complement on the difference, $W'=W\triangle(U\triangle V)$, has opposite degree errors and can be specified by a regular factor and another list of length at most $t$. This costs at most $m\exp(O(t\log(2d)))$ possibilities and determines the difference and $r_v$. Indeed a set of $O(t)$ changes among $nd$ edges can be specified in $O(t\log(2d))$ bits by the binomial bound, as $nd/t=O(d^2)$. This cost and any polynomial in $n$ are absorbed into $B_d$.
+
+Before traversal all incident pairs in the pairing system have opposite membership in $U$. At a prefix, at most two pairs fail this test with $W$, at the ends of the open trail. Specify these pairs in polynomially many ways. The remaining pairs match opposite memberships with at most $\prod_v r_v!$ possibilities, canceled by the pairing probability. It is essential also to account for the random order and starts.
+
+\newpage
+For a fixed unoriented pairing the ordered circuits and their first edges have total probability one, independently of the original directions. Indeed given the pairing, each unused edge is equally likely to start the next circuit. Record the current circuit index, direction on that circuit and prefix length, or a boundary index, in polynomially many ways. For each such record and ordered list of circuits with their first edges, the toggled edge set is known. This recovers $U$ and $V$ without needing directions of completed circuits. Thus the order probabilities sum out. Conditioning on simultaneous success of (6) costs at most a fixed factor, even if the auxiliary lists were only partially exposed.
+
+We have proved that the routes supported on admissible splits have expected total visits at a given node at most $mB_d$. Since their length is at most $nd$, Cauchy--Schwarz gives, for real values $a_H$ on the admissible nodes,
+\[
+ \sum_{U,V\text{ satisfying (4)}}(a_U-a_V)^2
+ \le mB_d\sum_{H,H'\ {\rm admissible},\,H\sim H'}(a_H-a_{H'})^2.
+ \tag{8}
+\]
+All pairs are ordered. The route analysis uses no statement about a typical coloring drawn at stationarity.
+
+\hh{5\quad Lifting one short change}
+We recall the two-palette construction from our earlier upper bound, tracking the shorter radius. The fiber of a split $H$ has size $w_H=F(H)F(G-H)$. For fixed $H\sim H'$ every coloring in the first fiber can be mapped to a coloring in the second by $O(t+1)$ steps, each changing at most four matchings. At each step the map from the initial coloring to its current observation has at most $n^{O(1)}\exp(O((t+1)\log(2d)))$ preimages.
+
+Decompose the difference into simple alternating cycles independently of the coloring. On a cycle $b_0,a_1,b_1,\ldots,a_s,b_s=b_0$ with $a_i$ on the left, transfer $a_i b_{i-1}$ from red to blue and $a_i b_i$ from blue to red, in order. Between exchanges keep a temporary coloring with every left vertex proper. At $b_0$ one red color $c$ is missing and one blue $e$ doubled, and at the tip $b_i$ the same $c$ is doubled and $e$ missing. Other vertices are proper. The names of these colors can change.
+
+For each palette select two colors, including the color of the edge about to leave it and its defective color if present. Fill unused slots deterministically. Swap the two outgoing edge colors across palettes at $a_i$.
+
+\newpage
+The selected red subgraph has degree two everywhere except degree one at $b_0$ and three at $b_i$ if the cycle remains open. Split the latter into degree one and degree two. There are even cycles and one even path. Alternate the selected colors on affected components. The two path ends have opposite colors, so after identification the duplicated color is precisely the missing one at $b_0$. Handle blue with the roles reversed. At closure there are only even cycles. Leave unchanged components avoiding $a_i$, the start and the old and new tips, including split copies. All choices can be made deterministically.
+
+Given the resulting temporary coloring and the selected colors, the old two supports of the selected pairs are recovered by reversing the exchange. Only components meeting a named vertex could have changed. Deleting those vertices in the old supports leaves only constantly many paths in the affected components since all degrees are at most three. Their old colors alternate, and deleted incidences have constantly many possibilities. The named vertices are fixed by the route and step index. This costs $O(d^4)$ choices per exchange including color selection, hence $\exp(O((t+1)\log(2d)))$ choices in total.
+
+For observation only, repair each temporary state by flipping colors $c,e$ on one arc between the defective vertices in their union. This graph is 2-regular, and both failures of alternation are on the same cycle by parity. The repair has polynomial inverse multiplicity given the two colors, the two vertices and the arc choice. It changes at most $2n$ edges. The algorithm continues from the unrepaired state. Both consecutive repairs involve only the colors selected in the intervening step. This proves the four-matching assertion.
+
+\textbf{An important accounting detail.} The repair could be much longer than $t$. When given an observed coloring, first undo the observation repair with polynomial advice. Only then list the at most $2t+1$ changes between the temporary red set and its source. This bounds the possible sources by $B_d$. Recording the whole repair as a list of arbitrary edges would lose the improvement.
+
+Put $\mu_H=w_H/F(G)$, and write $a_H,V_H$ for the conditional mean and variance of $f$. For a fixed neighbor pair and its observed path $x_0=x,\ldots,x_T$, Cauchy--Schwarz gives
+\[
+ w_H(a_H-a_{H'})^2\le (T+2)\sum_{x\in H}\left[
+ (a_H-f(x))^2+\sum_{i<T}(f(x_i)-f(x_{i+1}))^2+
+ (f(x_T)-a_{H'})^2\right],
+\]
+where $x\in H$ denotes fiber membership. Summing, using the preimage bound for the last term, the source count for the middle term and at most $B_d$ neighbors per split, gives
+\[
+ \sum_{H,H'\ {\rm admissible},\,H\sim H'}\mu_H(a_H-a_{H'})^2
+ \le B_d\left(\DD_G(f)+\sum_{H\ {\rm admissible}}\mu_H V_H\right).
+ \tag{9}
+\]
+
+\newpage
+\hh{6\quad Closing the induction}
+By (3) there is a lower bound $w_0$ on all fiber sizes such that every admissible size is at most $B_d w_0$. Hence $F(G)\ge mw_0$. Also for any fixed palette at least $7/8$ of all colorings lie in endpoint fibers by (4) and exchangeability of the color labels. Thus $F(G)\le (8/7)m B_d w_0$. Consequently
+\[
+ \frac1{mB_d}\le\mu_H\le\frac{B_d}m\qquad(H\ {\rm admissible}).
+\]
+For any two colorings $x,y$, a common uniform choice of red labels makes both splits endpoints with probability at least $3/4$. In the independent-pair formula for variance, restrict to these successes and average over the palette, paying a factor $4/3$. For each palette insert $a_U,a_V$ between $f(x),f(y)$, and bound the square by three times the sum of squares. It follows that
+\[
+ \Var f\le O(1)\,\E_{\rm palette}\left[
+ \sum_{H\ {\rm admissible}}\mu_H V_H+
+ \frac{B_d}{m^2}\sum_{U,V\text{ satisfying (4)}}(a_U-a_V)^2\right].
+\]
+The palette is chosen independently of the pair before restricting the sum. This avoids placing any bound on the size of $f$ on excluded fibers. Apply (8), the lower bound on admissible $\mu_H$ and (9). We get
+\[
+ \Var f\le B_d\left[\DD_G(f)+
+ \E_{\rm palette}\sum_{H\ {\rm admissible}}\mu_H V_H\right].
+\]
+Conditional on a split, red and blue are independent uniform factorizations. Tensorization bounds the sum for any fixed palette by $\max(A_k,A_l)\DD_G(f)$, where $A_r$ is a valid constant in the variance inequality with the local form for all admissible degree-$r$ supports at this $n$. Indeed the two conditional forms, after multiplying by $\mu_H$, appear with their exact coefficients in the full form. The admissible restriction only removes nonnegative terms. We may therefore take
+\[
+ A_d=\exp\{C(nd^{-\gamma}+d\log(en/d))\}
+       (1+\max(A_k,A_l)).
+\]
+Take $A_r=1$ for $r\le8$ since the local form then contains all pairs. On a branch the degrees decrease geometrically, so $\sum d\log(en/d)=O(n)$ and $\sum d^{-\gamma}=O(1)$. This proves (1).
+
+\newpage
+\hh{7\quad Comparison to signed Latin-square paths}
+Use the original walk [1]. In an incidence array every axis-parallel line sums to one and the entries are zero or one, except for a single $-1$ in an improper state. A nonholding step from a proper incidence array selects a uniform zero. From an improper one it uses the unique negative entry. Independently choose one positive neighbor on each of the three lines through this corner and update the eight corners by alternating signs, adding one at the selected corner. Reversing a cube pairs directed choices. The undirected move multigraph has degree $D=n^2(n-1)$ on proper states $A$ and eight on improper states $I$. Let $Z=D|A|+8|I|$ and let $\pi$ be the degree law. For $P$ half-lazy,
+\[
+ \En_P(f)=\frac{1}{2Z}\sum_{\{x,y\}\text{ move}}(f(x)-f(y))^2,
+\]
+with multiplicity in the undirected sum.
+
+\begin{lemma}
+Two proper squares differing on at most eight rows can be joined by a polynomial length signed path, with all but at most one additional row outside the eight unchanged at every time. The additional row may vary with time.
+\end{lemma}
+\begin{proof}
+We spell out the locality needed from the row alignment proof of Aryapoor and Mahmoodian [3, Lemmas 1--3 and Theorem 1]. Put the common rows first. Align each remaining row $R$ to its target permutation, keeping a pivot column $j$ during each discrepancy cycle. If its current pivot symbol is $s$, take the column $h$ where $s$ belongs in the target. Let $t$ be the present symbol at $h$. The donor row $V$ currently carrying $s$ at $h$ is outside the previously aligned rows, by the target column constraint. Starting proper, a cube move swaps $s,t$ in $R$ and either stays proper or leaves a negative $t$ in the donor at $j$.
+
+When starting a swap with a negative $s$ at $(U,j)$, the positive $s$ in $(R,j)$ makes $R,U$ a resolving pair. Lemma 3 of [3] performs the desired swap in $R$ with net changes confined to $R,U,V$ and any remaining negative is $-t$ at column $j$ in $U$ or $V$. When $U=V$ use a path in one two-row channel, as detailed in Appendix A. In the distinct case the construction in [3, pp.~6--8] temporarily puts the defect in $R$, resolves it using a fourth row, performs a cycle flip on $U,V$, and undoes the temporary resolution before finishing. If the intermediate state is proper, no temporary repair is needed. The fourth row may already have been aligned, but it is restored within this swap. Appendix A gives the local construction to make this point explicit.
+
+Each swap fixes the target at $h$ and never breaks an earlier agreement in $R$. When the pivot agrees, any residual negative there has a second positive mate outside the aligned rows and $R$, by the target constraint. Resolve using that pair by [3, Lemma 1]. Each swap or repair costs $O(n)$ moves. At most $n$ swaps per row and at most eight rows suffice.
+\end{proof}
+
+\newpage
+\hh{8\quad From local paths to the mixing bound}
+In this section $B=\exp(O(n))$. For each improper $x$ select a proper resolution $r(x)$ by a two-row path of length at most $n$ (Appendix A), and take $r(x)=x$ when proper. With all but a fixed number of rows frozen there are at most $B$ signed states, as follows. For $h=O(1)$ free rows, specify the exceptional cell and its signed triple in polynomially many ways if it occurs. In each column, the ordinary free entries are a prescribed multiset by the line sums and have at most $h!$ arrangements. Hence $Z/|A|\le B$ by counting preimages of resolutions. A fixed move lies on the resolution paths of at most $B$ starts, by specifying the pair of rows and using the same count with the other rows fixed. Cauchy--Schwarz on these paths, allowing polynomial factors for lengths, degrees and repeated visits, gives
+\[
+ \E_\pi(f(x)-f(r(x)))^2\le B\En_P(f).
+\]
+Center at the uniform proper mean and use the same preimage bound to conclude
+\[
+ \Var_\pi f\le B\big(\En_P(f)+\Var_A f\big).
+\]
+For $G=K_{n,n}$ route each ordered pair in $\DD_G$ via the preceding lemma. At a fixed traversed move the two endpoints agree with its starting state outside at most nine rows. There are $O(n^9)$ choices of the exceptional rows. Given the other rows, each column has at most $9!$ completions on those rows in a proper endpoint. This gives at most $O(n^9)(9!)^{2n}$ possible ordered pairs. Applying Cauchy--Schwarz again with $Z/|A|\le B$ gives $\DD_G(f|_A)\le B\En_P(f)$. Inserting (1) proves the desired bound on inverse gap.
+
+\textbf{Nonlazy walk.} Write $P_0=2P-\mathrm{Id}$. Every proper square with a row-pair cycle on $q\ge3$ columns is on a triangle by Appendix A. Otherwise flip an intercalate in two rows at columns $a,b$. In the first of these rows relative to a third row, $a,b$ were on different 2-cycles, since the second row already occupied the opposite symbols. This transposition merges the cycles into a 4-cycle. So every state has an odd closed walk of length $O(n)$ obtained by resolving, going at most one step to a triangle, traversing it and retracing the approach. It changes only a bounded number of rows. For such a walk $x=x_0,\ldots,x_L=x$,
+\[
+ 2f(x)=\sum_{j<L}(-1)^j(f(x_j)+f(x_{j+1})).
+\]
+Each state belongs to $O(n^3)$ channels of size $O(n^2)$, and each walk uses a bounded number of channels. Thus polynomially many starts can use a move, by tracing these channels backwards. By Cauchy--Schwarz, $\|f\|_\pi^2\le n^{O(1)}\langle f,(\mathrm{Id}+P_0)f\rangle_\pi$, using the sum of squared edge sums divided by $Z$. This controls negative eigenvalues. Finally $\log(1/\pi_{\min})=O(n^2\log(2n))$ by counting cells. The reversible spectral bound $d_{\rm TV}(t)\le \pi_{\min}^{-1/2}\lambda_*^t/2$, with $\lambda_*$ the largest absolute nonconstant eigenvalue, proves Theorem~\ref{main} for both walks. \hfill$\square$
+
+\newpage
+\hh{9\quad A precise obstruction to uniform comparison}
+Even for connected admissible supports, the ratio used in Section 6 can be exponential. Take $d=10$, $k=l=5$ and $n=10m$. We may take $C_0,L\ge4$ throughout. At these degrees all splits satisfy (2) and (4). Indeed $\Sfour{G/d-J}^4\le n/d$ by the operator and Frobenius bounds. For (4) use $\|H-G/2\|_{\rm op}\le 5$ by absolute line sums and $\|H-G/2\|_F^2=10n/4$.
+
+Start with $m$ copies of $K_{10,10}$. Inside each copy label each side by pairs $(i,b)$ with $1\le i\le5$ and $b\in\{0,1\}$. In the first split $H_0$ use as red all edges $(i,b)(j,b)$. For $H_1$ replace the two edges at $i=j=1$ by $(1,b)(1,1-b)$ for $b=0,1$. In either case the blue graph is isomorphic to the red one by reversing the right bit. Put $f=F(K_{5,5})$. In a single copy
+\[
+ F(H_0)=f^2,\qquad F(H_1)=f^2/5.
+\]
+Indeed the two crossing edges must have the same color, since each color has equally many crossings in both directions between the two halves. Restoring their old positions then gives two independent factorizations subject to equality at one prescribed edge. Exactly a fifth satisfy it by color symmetry.
+
+For $m\ge2$, delete the common blue edge $(2,0)(2,1)$ in each copy and reconnect its left endpoint to the corresponding right endpoint in the next copy cyclically. The resulting $G$ is connected and 10-regular. Red counts are unchanged. All new blue edges must have the same color by the same balance argument in each copy. Thus both blue counts are multiplied by $5^{1-m}$. On this common board
+\[
+ \boxed{\displaystyle\frac{w_{H_0}}{w_{H_1}}=25^m=25^{n/10}.}
+\]
+Both splits even differ on just four edges per copy. For a comparison with $1/m'$ where $m'$ is the total number of splits, any two-sided multiplicative constant must be at least $5^{n/10}$. This disproves a uniform polynomial replacement of the fiber ratio bound on the current induction class. It says nothing about small conductance of these examples. A weighted flow could exploit the small probability assigned to an atypical endpoint. Such a flow would also have to avoid charging all possible colorings of the active rows in Section 8.
+\newpage
+\hh{10\quad Polynomial mixing for the unweighted dense split}
+The same routing does prove polynomial mixing for an auxiliary walk on the supports themselves. The comparison through nearly regular graphs has a precedent in work on strongly stable degree sequences [12]. Here the host is fixed and the update radius depends on its degree.
+
+\begin{theorem}
+Let $G$ be any simple $d$-regular bipartite graph on $n+n$ vertices with $d>8$, and $k=\lfloor d/2\rfloor$. Take $R=\lceil 34n/d+1\rceil$. On its spanning $k$-factors, hold with probability $1/2$. Otherwise choose a uniform subset of at most $R$ edges of $G$ and toggle them if the result is a $k$-factor. This walk has uniform stationary law and
+\[
+ t_{\rm mix}(\varepsilon)\le
+ \exp\big(O((n/d)\log(2d))\big)\log(1/\varepsilon),\qquad 0<\varepsilon<1/2.
+\]
+In particular the bound is polynomial for $d\ge c n$ with any fixed $c>0$.
+\end{theorem}
+\begin{proof}
+The transition probabilities are symmetric. Use the construction of Sections 3--4 for \emph{all} ordered pairs, without the endpoint restrictions, the spectral test or any conditioning. No estimate on the spectrum of the board is needed. Summing the layer inequality of Section 4 after division by $s_i$ gives $(h-1)d\le14n$ when a repair is needed. Hence a repair uses at most $15n/d$ edges, and consecutive rounded factors differ on at most $R$ edges.
+
+Write $N=\sum_{i=0}^{\min(R,nd)}\binom{nd}{i}$. The binomial bound gives $\log N=O((n/d)\log(2d))$. Each fixed node has total expected visits at most $mN^2 n^{O(1)}$ by the encoding in Section 4, using one subset for each of $W,W'$. The paths have length at most $nd$. Divide the resulting squared-difference inequality by $2m^2$. Each nontrivial neighbor transition has probability $1/(2N)$, so the inverse gap is at most $N^3 n^{O(1)}$. The spectral bound finishes the proof since $\log m\le nd\log 2$ and $\log n=O((n/d)\log(2d))$.
+\end{proof}
+
+The uniform law here gives equal mass to each support. The pushforward of the uniform factorization law gives mass proportional to $F(H)F(G-H)$. Even though nearby supports in a dense board admit transfers of polynomial multiplicity by Section 5, repeated multiplication along a long route gives no polynomial bound on its total congestion.
+\newpage
+\hh{Appendix A\quad Local signed moves}
+\textbf{Two-row channels.} We recall the chord description [5]. Freeze $n-2$ proper rows. The available column--symbol graph is a union of even cycles. Choose one cycle of $2q$ edges, $q\ge2$, and fix the alternating colorings of the others by the two row names. This defines a channel with two proper ends. In an improper state pair the negative row with either row positive at that column--symbol pair. Canceling the negative and its mate leaves a coloring of the available graph. Alternation fails only at the chord ends, where the two incident edges have the negative row's color. They lie on the same cycle, since each even cycle has an even number of failures. The chord joins opposite types of vertex and is not an available edge.
+
+Relative to one proper end the swapped edges are a single odd arc of length $2j+1$, $1\le j\le q-2$. Conversely each such arc specifies an improper state by adding the signed chord to repair the line sums. There are $b=2q$ starts per level $j$, using a fixed traversal direction. Keep the two proper ends at $j=0,q-1$. In a move fixing the row pair, one chooses one of the two incident edges at each chord end. The rectangle on these edges and the chord toggles their row assignments, removes the chord and creates the opposite chord unless it cancels an existing edge. These four choices shrink or extend the arc at both ends, or translate it by one edge in either direction. At a proper end each length-three arc can be reversed by one move. For $q=2$ the four choices all flip the cycle. Thus the consecutive levels are joined by $b$ disjoint edges except at the ends, where paths share their endpoint. This gives $b$ edge-disjoint paths of length $q-1$ covering each interior level once. Two neighboring length-three arcs and the first proper end give the claimed triangle for $q\ge3$.
+
+A move specifies the row pair, and its column--symbol edges identify the cycle after cancellation, so the edge sets partition the moves including parallel copies. Interior degree is four per channel and each improper state is in two channels. The endpoints have local degree $b$. In particular a two-row repair or cycle flip takes at most $n$ moves.
+
+\textbf{Moving the defect.} We give details for the three-row step of [3]. Use $R,U,V,j,h,s,t$ from Section 7 with $U\ne V$. The exceptional cell $U(j)$ is $a+b-s$ in formal symbol notation. In the two ordinary columns where $U$ has $s$, start two walks. From a column read its $V$ symbol. Stop on $a,b$ or $s$, and otherwise move to the unique column where $U$ carries that symbol. The paths cannot meet or revisit columns since $V$ is injective and entry to either starting column would require passing through a stop. At most one stops on $s$, namely at $h$. Select another path, interchanging $a,b$ so that it stops on $b$.
+
+\newpage
+Write its columns as $c_1,\ldots,c_r$. They avoid $j,h$, and
+\[
+ U(c_1)=s,\qquad V(c_i)=U(c_{i+1})\ (i<r),\qquad V(c_r)=b.
+\]
+Write $c=R(c_1)$. A move on $U,R$ at $j,c_1$ using $s,b$ gives
+\[
+ \begin{array}{c|cc}
+     &j&c_1\\\hline
+ U&a&b\\
+ R&b&c+s-b
+ \end{array}
+\]
+and the two rows $U,V$ now have a cycle on the indicated path columns if $r>1$. If $r=1$, $V(c_1)=b$ already. For $r>1$ flip that cycle as follows. If $R$ is improper, a second positive $b$ at $c_1$ occurs in a row $W$ distinct from $U,R,V$ since $V(c_1)\ne b$. Resolve $R,W$, flip the $U,V$ cycle and undo the resolution. The signed moves in reverse remain legal since the $R,W$ entries are unchanged by the cycle flip and the flip ends proper. If $R$ is proper just flip. Either way $V(c_1)=b$ and $R$ has the displayed entries.
+
+Now use $R,V$ at $j,c_1$ with symbols $b,s$. This restores the initial $R$, puts $s$ at $V(c_1)$, and changes $V(j)$ to $V(j)+b-s$. It is also a legal move when $c=b$ and the preceding state was proper. We have transferred the defect to $V$. We are now in the same case as when the donor and the defective row agree initially.
+
+\textbf{When the donor is the defective row.} Write $U$ for that row, with $U(j)=a+b-s$, $U(h)=s$. The desired endpoint has
+\[
+ R(j)=t,\qquad R(h)=s,\qquad U(j)=a+b-t,\qquad U(h)=t .
+\]
+These changes preserve all line sums. If $t=a$ or $b$ the endpoint is proper. Otherwise it is improper with a positive mate in $R$. A single cube step from the negative corner need not be available, since it would require a positive $t$ at $U(j)$. Instead freeze all rows except $R,U$. In the available graph the old chord ends $j,s$ lie on one cycle. The edges $(h,s),(h,t)$ belong to it, so $t$ is on it as well. All other cycles keep their assignments, and the new chord, if present, has ends $j,t$. Thus both states belong to the same channel. Go through a common proper end in at most $2n$ moves.
+
+\newpage
+\hh{Appendix B\quad The coefficient in the permanent bound}
+For the upper bound in (3) we first bound a single permanent. The coefficient $1/2$ in the next estimate matches the first correction in Schrijver's lower bound. Keeping this coefficient is necessary for the present recursion. Let $M$ be the normalized adjacency matrix of a simple $r$-regular bipartite graph, $r\ge2$, and $s_1=1,s_2,\ldots,s_n$ its singular values in decreasing order. We claim
+\[
+ \log\per M\le -n+\frac{n}{2r}
+ +\tfrac12\log n+O\left(\frac{n}{r^{1+1/64}}+1+
+              r^{3/32}\log(2r)\sum_{i>1}s_i^4\right).       \tag{10}
+\]
+Only one singular value is removed in the sum, even for disconnected graphs. We first give the Gaussian estimate used to prove this.
+
+\textbf{An exponential estimate for the remainder.} If $g$ is a standard real Gaussian vector and $h$ is smooth with Hessian of uniformly sufficiently small operator norm $\eta$, then
+\[
+ \log\E\exp(h-\E h)\le C(\E\|\nabla h\|^2+\eta^2).           \tag{11}
+\]
+For clarity, the rotation argument [6] gives
+$\E e^{h-\E h}\le\E e^{a\|\nabla h\|^2}$ with $a=\pi^2/8$. Subtract an independent copy, integrate the derivative on the quarter circle $g\sin t+g'\cos t$, and apply Jensen first to the copy and then to the uniform angle. At each angle the velocity is independent standard Gaussian, giving the asserted inequality by its moment generating function. Applied to a scalar $\eta$-Lipschitz function $W$ multiplied by any real parameter, this gives $\PP(|W-\E W|>u)\le2e^{-u^2/(4a\eta^2)}$, using smooth approximation if needed. Take $W=\|\nabla h\|$. Integrating this tail gives $\E e^{2a(W-\E W)^2}\le1+O(\eta^2)$ for small $\eta$. The inequality $W^2\le2(\E W)^2+2(W-\E W)^2$ proves (11).
+
+\textbf{A smooth majorant.} Identify $\mathbb C$ with the real plane and put $u(z)=||z|-1|$. Fix a smooth radial function $F$ equal to $\log|z|^2$ when $|z|\ge 3/4$ and satisfying
+\[
+ \log|z|^2\le F(z)\le |z|^2-1-\tfrac12 u(z)^2.
+\]
+The next page gives one explicit choice. Making the majorant harmonic in a neighborhood of the circle removes a fourth-order term from the Gaussian mean.
+
+\newpage
+Put $t=|z|^2$ and take
+\[
+ G(z)=t-1-\frac{3(t-1)^2}{2(1+2t)} .
+\]
+Interpolate by $\chi(|z|)\log |z|^2+(1-\chi(|z|))G(z)$ with $\chi=0$ on $[0,1/2]$ and $\chi=1$ on $[3/4,\infty)$, smooth and between zero and one. The derivative of $G-\log t$ in $t$ is $(t-1)^3/(t(1+2t)^2)$ and $G\le t-1-3u(z)^2/4$. All real derivatives of $F$ of orders two to six are bounded, and $\Delta F,\Delta^2F=O(u^2)$ by harmonicity near the unit circle.
+
+\textbf{Small covariance.} Let $Y$ be a centered circular complex Gaussian with covariance $C$ of operator norm at most $\delta$, where $\delta>0$ is sufficiently small, and take $Cx=0$. Write $Y=Tg$ in real coordinates, so $TT^\top$ is the realification of $C/2$. Put $D_x=\sum u(x_i)^2$ and $h=\sum F(x_i+Y_i)$. Taylor expansion through order five and the Gaussian second and fourth moments give
+\[
+ \E h=\sum_i\left(F(x_i)+\frac{C_{ii}}4\Delta F(x_i)
+        +\frac{C_{ii}^2}{32}\Delta^2F(x_i)+O(C_{ii}^3)\right)
+ \le \|x\|^2-n-(1/2-O(\delta))D_x+O(\delta\tr C^2).
+\]
+For each $x_i$ choose a nearest point $z_i$ of the unit circle. Let $J_0$ have diagonal blocks $\nabla^2 F(z_i)$ and $A=T^\top J_0 T$. Each block has eigenvalues $2,-2$. Thus $\|A\|_{\op}\le\delta$ and
+\[
+ \tr A^2\le 4\tr((TT^\top)^2)=2\tr C^2
+\]
+by Frobenius Cauchy--Schwarz. Subtract the centered quadratic $Q=(g^\top A g-\tr A)/2$ and put $R=h-\E h-Q$. Then
+\[
+ \|\nabla^2R\|_{\op}=O(\delta),\qquad
+ \E\|\nabla R\|^2=O(\delta)(D_x+\tr C^2).
+\]
+Indeed $T^\top x=0$, so before applying $T^\top$ the $i$th gradient remainder is $\nabla F(x_i+Y_i)-2x_i-\nabla^2 F(z_i)Y_i$. Comparison to $z_i+Y_i$ and Taylor's formula bound its magnitude by $O(u(x_i)+|Y_i|^2)$.
+
+\newpage
+Use H\"older with conjugate exponents $p=1+\sqrt\delta$ and $q=p/(p-1)$. Equation (11) applied to $qR$ implies
+\[
+ q^{-1}\log \E e^{qR}\le O(\sqrt\delta)(D_x+\tr C^2+1).
+\]
+For the quadratic part the exact Gaussian integral, expanded using $p\|A\|_{\op}<1/2$, gives
+\[
+ p^{-1}\log\E e^{pQ}
+ =\frac{-\log\det(I-pA)-p\tr A}{2p}
+ \le \big(\tfrac14+O(\sqrt\delta)\big)\tr A^2.
+\]
+The negative term in $D_x$ absorbs the remainder. Since $F$ majorizes the logarithm, we get
+\[
+ \log\E\prod_i|x_i+Y_i|^2
+ \le\|x\|^2-n-\tfrac14 D_x+\big(\tfrac12+O(\sqrt\delta)\big)\tr C^2
+       +O(\sqrt\delta).                                      \tag{12}
+\]
+
+\textbf{Singular values.} Write $M=U\Sigma V^*$ and take $\alpha=1-r^{-2}$ and $\delta=c r^{-1/32}$ for a sufficiently small absolute $c$. For a standard circular Gaussian $z$ let $L=U\sqrt{\alpha\Sigma}\,z$, $R'=V\sqrt{\alpha\Sigma}\,z$. Expansion and $\E z_i^a\overline{z_i}^{\,b}=\mathbf1_{a=b}a!$ give
+\[
+ \per(\alpha M)=\E\prod_i L_i\overline{R'_i}.
+\]
+By Cauchy--Schwarz it suffices to bound each squared product moment. Decompose the vector in each factor into independent high and low covariance parts $X+Y$ according as $\alpha s_i>\delta$ or not. They have orthogonal supports. Apply (12) conditional on $X$. Here $\tr C^2\le\sum s_i^2=n/r$ since $M$ has $nr$ entries equal to $1/r$. For the large part retain the radial penalty $D_X\ge(\|X\|-\sqrt n)^2$. Given the other modes with squared norm $v$, the first mode contributes $\alpha t$ to the squared norm, with $t$ of density $e^{-t}$ on $[0,\infty)$. Thus
+\[
+ \int_0^\infty e^{-(1-\alpha)t-(\sqrt{\alpha t+v}-\sqrt n)^2/4}\,dt
+ \le\frac{2}{\alpha}\int_0^\infty u e^{-(u-\sqrt n)^2/4}\,du=O(\sqrt n).
+\]
+The remaining cost in log is $\sum_{i>1:\alpha s_i>\delta}-\log(1-\alpha s_i)\le 2\delta^{-3}\log r\sum_{i>1}s_i^4$ by convexity. Taking the geometric mean and paying $-n\log\alpha=O(n/r^2)$ proves (10).
+
+\newpage
+\hh{Appendix C\quad A second moment on every regular board}
+Set $a=\lfloor d^{1/16}\rfloor$. For all sufficiently large $d$ we prove
+\[
+ \log Z_a(G):=\log\sum_{H\subset G:\,\deg H\equiv a}F(H)^2
+ \le na(\log d-1)+n\log b_a+O(nd^{-1/128}).                 \tag{13}
+\]
+The sum is over spanning subgraphs. No hypothesis on singular values is used. A uniform object counted here is a subgraph with two ordered factorizations. At each vertex $v$ record the permutation $\sigma_v\in S_a$ taking the first color of an incident edge to its second color. Let $\sigma$ denote the whole array. Conditional on it, each color pair $(i,j)$ gives a matching between the vertices on each side where $\sigma_v(i)=j$. Dropping edge disjointness can only increase the count.
+
+Write $\mathsf H$ for Shannon entropy in nats. For a possible array put
+\[
+ p_{vi}(j)=d^{-1}\sum_{w\sim v}\mathbf 1_{\sigma_w(i)=j}.
+\]
+At $v$ the number of candidate neighbors for first color $i$ is $m=dp_{vi}(\sigma_v(i))\ge1$. Br\'egman's inequality [11] for each matching matrix, averaged with the transpose bound, gives
+\[
+ \log Z_a(G)\le \mathsf H(\sigma)+na(\log d-1)
+ +\tfrac12\sum_{v,i}\E\log(p_{vi}(\sigma_v(i))+\rho),        \tag{14}
+\]
+where $\rho=d^{-9/64}$. Indeed $(m!)^{1/m}\le (m+C\log(2d))/e$ by Stirling, and $d\rho\ge C\log(2d)$ for large $d$. The sum runs over all $2n$ vertices.
+
+\textbf{Conditioning to reduce correlation.} There is a fixed list of at most $T=\lceil 2n/\sqrt d\rceil$ vertices whose array of permutation values $S$ satisfies
+\[
+ \frac1{2nd}\sum_v\sum_{w\sim v} I(\sigma_v;\sigma_w\mid S)
+ \le\frac{2n\log(a!)}{dT}.
+\]
+Indeed reveal independent uniform vertex indices with replacement and their permutations. At each step the expected drop in mean one-site entropy, given the previous indices and values, is the mean conditional mutual information over all ordered pairs. The drops sum to at most $\log(a!)$. Nonnegativity bounds the mean over directed edges by $2n/d$ times the all-pairs mean. Average over the first $T$ steps and fix a prefix of indices attaining the bound.
+
+\newpage
+Given $S$, let $q_{vi}$ be the conditional distribution of $\sigma_v(i)$ and put $\bar p_{vi}=d^{-1}\sum_{w\sim v}q_{wi}$. Jensen conditional on $S,\sigma_v(i)$ followed by the $1/\rho$ Lipschitz bound for $\log(x+\rho)$ yields
+\[
+ \E\log(p_{vi}(\sigma_v(i))+\rho)
+ \le\E\sum_j q_{vi}(j)\log(\bar p_{vi}(j)+\rho)
+ +\frac1{\rho d}\sum_{w\sim v}\sqrt{I(\sigma_v;\sigma_w\mid S)/2}.
+\]
+Indeed, at each fixed pair of conditioned values the difference between the conditional and marginal probabilities of a specified neighbor symbol is at most their total variation distance. Average and use Pinsker and data processing. The first term is at most $-\E\mathsf H(q_{vi})+\log(1+a\rho)$ by normalizing the smoothed vector and applying relative entropy.
+
+For any random permutation $\tau$ of $a$ letters with marginals $q_i$, Carlen--Lieb--Loss [10] gives
+\[
+ \mathsf H(\tau)\le \log(a!)-\tfrac a2\log a+
+                         \tfrac12\sum_i\mathsf H(q_i).
+\]
+Indeed compare its law by relative entropy with the weights $\prod_i\sqrt{q_i(\tau(i))}$. Their sum is a permanent of a matrix of unit Euclidean row norms, at most $a!a^{-a/2}$ by [10].
+
+Now $\mathsf H(\sigma)\le T\log(a!)+\sum_v\mathsf H(\sigma_v\mid S)$. Apply the permutation inequality conditionally. All marginal entropies cancel in (14). The constant terms for $2n$ sites give $n\log b_a$. By Cauchy--Schwarz the total error is
+\[
+ O\left(T\log(a!)+na^2\rho+
+ \frac{na}{\rho}\sqrt{\frac{\log(a!)}{\sqrt d}}\right)
+ =O(nd^{-1/128}),
+\]
+since $a\le d^{1/16}$ and the last two terms are $O(nd^{-1/64}\sqrt{\log(2d)})$. This proves (13).
+
+The coefficient $1/2$ is important in two distinct places. Here it balances the use of both sides of the bipartite graph. In Appendix B it matches the leading correction to the regular permanent lower bound.
+
+\newpage
+\hh{Appendix D\quad Combining the two ends of a factorization}
+Choose a uniform ordered factorization and reveal its matchings in order. Write $A_r$ for the board left with $r$ colors remaining. Suppose $d$ is sufficiently large that $2a<d$. Let $X$ be the first $a$ matchings, with union $H_X$. By symmetry $A_a$ has the same law as $H_X$. The last $a$ matchings, conditional on the earlier ones, have entropy $\E\log F(A_a)$. Therefore
+\[
+ \mathsf H(X)+\E\log F(A_a)=\mathsf H(X)+\E\log F(H_X)
+ \le\log Z_a(G).
+\]
+One can append to $X$ a conditionally uniform second factorization of its union. The entropy on the left is exactly that of this pair. Thus the chain rule gives
+\[
+ \log F(G)\le\log Z_a(G)+\sum_{r=a+1}^{d-a}\E\log\per A_r.  \tag{15}
+\]
+
+Conditional on the unordered factorization, $A_r$ consists of a uniform $r$-subset of its colors. For every such fixed factorization,
+\[
+ \E\Sfour{A_r/r-J}^4\le \Sfour{G/d-J}^4+4n/r^2.             \tag{16}
+\]
+Count closed walks $i,j,i',j',i$ from the left contributing to $\tr((A_r A_r^\top)^2)$. Those with a repeated vertex among the first four contribute $2nr^2-nr$. For walks on four vertices a repeated color is on opposite edges. Choose the opposite pair, its first edge and the next edge. The repeated color forces the third edge. There are at most $2nd(d-1)$ choices, each using at least two colors, so their expected count is at most $2nr(r-1)$. For rainbow walks the probability is at most $(r/d)^4$, so their contribution after normalization is at most $\Sfour{G/d}^4$. Subtract the leading singular contribution one from both sides. This proves (16).
+
+Put $g_1=1$ and $g_r=(1-1/r)^{r-1}$ for $r\ge2$. The identities
+\[
+ \prod_{r=1}^d r g_r=b_d,\qquad
+ \log g_r=-1+1/(2r)+O(1/r^2)
+\]
+follow by telescoping and Taylor expansion.
+
+\newpage
+For the middle block apply (10) to $A_r/r$ and add $n\log r$. Relative to the sum of $n\log(rg_r)+\tfrac12\log n$ the total upper error is, by (16),
+\[
+ O\left(d+n a^{-1/64}
+ + n a^{-29/32}\log(2a)
+ +d^{1+3/32}\log(2d)\Sfour{G/d-J}^4\right).
+\]
+The tails sum $r^{-1-1/64}$ and $r^{-2+3/32}\log(2r)$. By (2) the last term is $O_L(nd^{-5/32}\log(2d))$. For the first block,
+\[
+ na(\log d-1)=n\sum_{r=d-a+1}^d\log(rg_r)+O(na^2/d).
+\]
+The last block is covered exactly by $n\log b_a$ in (13). Using (15) and $\gamma=1/1024$ proves
+\[
+ \log F(G)\le n\log b_d+\tfrac d2\log n+O_L(d+nd^{-\gamma}).
+\]
+
+\textbf{Lower bound.} On every $r$-regular residual board the degree-sensitive capacity bound of Gurvits [9] gives
+\[
+ \per A_r\ge r^n\prod_{j=1}^n g_{\min(j,r)}
+ = (rg_r)^n \frac{r!}{r^r g_r^r}.
+\]
+Indeed the product of the row linear forms of $A_r/r$ is stable with capacity one by weighted AM--GM and equality at the all-ones vector. Each variable has degree $r$. The extra factor beyond Schrijver's bound [4] has logarithm $\tfrac12\log r+O(1)$ by Stirling. Multiplying these bounds on the available choices gives
+\[
+ \log F(G)\ge n\log b_d+\tfrac12\log(d!)-O(d).
+\]
+Since $d\log n-\log(d!)\le d\log(en/d)$, this establishes (3). Bounded values of $d$ are covered by enlarging the constants, using $1\le F(G)\le(d!)^n$.
+
+In particular at $G=K_{n,n}$ this argument gives $\log F(G)=(2n+\tfrac12)\log(n!)-n^2\log n+O(n)$. The recursion needs the estimate for many other boards as well.
+\newpage
+\hh{References}
+\small
+[1] M. T. Jacobson and P. Matthews, \emph{Generating uniformly distributed random Latin squares}, Journal of Combinatorial Designs \textbf{4} (1996), 405--437.
+
+[2] British Combinatorial Conference, \href{https://maths.qmul.ac.uk/~pjc/bcc/allprobs.pdf}{\emph{Problems from the BCC}}, Problem BCC18.8, p.~51.
+
+[3] M. Aryapoor and E. S. Mahmoodian, \href{https://arxiv.org/abs/1005.0121}{\emph{On uniformly generating Latin squares}}, arXiv:1005.0121, Lemmas 1--3 and Theorem 1.
+
+[4] A. Schrijver, \href{https://ir.cwi.nl/pub/2154/2154D.pdf}{\emph{Counting 1-factors in regular bipartite graphs}}, Journal of Combinatorial Theory, Series B \textbf{72} (1998), 122--135.
+
+[5] I. Beltran Ferreiro, \href{https://upcommons.upc.edu/server/api/core/bitstreams/aa93d1b5-a6f3-4b67-bc14-e883aecf61f3/content}{\emph{A Markov chain algorithm for sampling 1-factorizations of complete graphs}}, master's thesis, Universitat Polit\`ecnica de Catalunya, 2025, Chapter 3.
+
+[6] M. Ledoux, \href{https://perso.math.univ-toulouse.fr/ledoux/files/2023/12/GB-integrability-v1.pdf}{\emph{Integrability of norms of Gaussian random vectors and processes}}, The Gaussian Blog, December 2023, Section 2.
+
+[7] C. D. Long, \href{https://github.com/long-mathematics/luce-tsetlin-permutations}{\emph{Luce/Tsetlin Permutations}}, research collection. Section 3 uses the elementary size-biased order on a fixed list of circuit lengths.
+
+[8] M. Kwan and B. Sudakov, \href{https://people.math.ethz.ch/~sudakovb/random-latin-squares.pdf}{\emph{Intercalates and discrepancy in random Latin squares}}, Random Structures \& Algorithms \textbf{52} (2018), 181--196, Proposition 15.
+
+[9] L. Gurvits, \href{https://arxiv.org/abs/0711.3496}{\emph{Van der Waerden/Schrijver--Valiant like conjectures and stable (aka hyperbolic) homogeneous polynomials}}, Electronic Journal of Combinatorics \textbf{15} (2008), R66.
+
+[10] E. Carlen, E. H. Lieb and M. Loss, \href{https://arxiv.org/abs/math/0508096}{\emph{An inequality of Hadamard type for permanents}}, Methods and Applications of Analysis \textbf{13} (2006), 1--18.
+
+[11] J. Radhakrishnan, \href{https://doi.org/10.1006/jcta.1996.2727}{\emph{An entropy proof of Bregman's theorem}}, Journal of Combinatorial Theory, Series A \textbf{77} (1997), 161--164.
+
+[12] G. Amanatidis and P. Kleer, \href{https://doi.org/10.1137/1.9781611975482.60}{\emph{Rapid mixing of the switch Markov chain for strongly stable degree sequences and 2-class joint degree matrices}}, SODA (2019), 966--985.
+
+\hh{Context and verification}
+\normalsize
+The general-purpose comparison of completion counts in [8] motivates the use of a red support and its complement. An earlier draft in this research series gave a mixing exponent $O(n\log^2(2n))$. Sections 2--6 and Appendices B--D replace its uniform comparison and unrestricted routing. Sections 7--8 and Appendix A give the signed comparison with the corrected same-donor path.
+
+The recent \href{https://hexagonmath.org/pdf/2612.02237v1}{\emph{Counting and exact uniform generation of labeled Latin squares}} also exploits random orderings of a fixed factorization. The present argument does not require the enumeration formula or a sampling oracle. The random-order retention idea in \href{https://hexagonmath.org/pdf/2612.00325v2}{\emph{A proof of Jerrum's conjecture on rapid mixing for graph colorings}} motivates using the same random palette for two endpoints. Its coloring hypothesis does not hold for Latin squares viewed as vertex colorings of the rook graph.
+
+The accompanying programs check finite instances of the argument. At order four the same-donor test finds 13,824 of 27,648 swaps require more than one step, all reachable in two. The routing test examines 4,400,704 traversal prefixes for two representative sources and all 90 targets at order four. These checks do not certify the asymptotic estimates.
+
+\end{document}

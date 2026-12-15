@@ -1,0 +1,190 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{sea}{HTML}{096660}\definecolor{ink}{HTML}{173151}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Long cycles and Latin rectangles}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} COMBINATORICS \enspace / \enspace PROBABILITY}
+\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace 15 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Long cycles and Latin rectangles}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hh}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\smallskip\noindent}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\X}{\mathcal X}
+\raggedbottom\setlength{\emergencystretch}{2em}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\sgn}{\operatorname{sgn}}
+{\raggedright\color{ink}\sffamily\bfseries\LARGE Long cycle flips on Latin rectangles and restricted spectral bounds for the Jacobson--Matthews walk\par}
+\medskip
+\noindent\textbf{Research draft for audit.} Sections 1--4 are independent of any asymptotic Latin-square enumeration. Section 5 states the precise pointwise estimates needed for its transfer to squares. A bound on all functions of the square remains open.
+
+\hh{1\quad The spare row}
+Write $\rho_h$ for the uniform distribution on labeled $h\times n$ Latin rectangles, viewed as ordered lists of edge-disjoint matchings between columns and symbols. For $1\le h\le3\log n$, consider this update on $h$ rows.
+\begin{enumerate}
+\item Choose a uniform row $i$ and draw a uniform additional permutation disjoint from all $h$ rows.
+\item Choose a uniform column. In the relative permutation of row $i$ and the additional row, take the cycle through that column. If its length $d$ is even and $n/5\le d\le n/4$, interchange the two rows on that cycle. Discard the additional row.
+\end{enumerate}
+Let $D_h$ denote the kernel and $\lambda_h$ the law of the first $h$ rows under $\rho_{h+1}$. This distinction matters because the number of choices for the additional row can depend on the rectangle.
+\begin{theorem}
+Uniformly for $1\le h\le3\log n$, $D_h$ is reversible for $\lambda_h$ and for all sufficiently large $n$,
+\[
+ \frac{1}{100000h}\le\gap(D_h)\le \frac2h.
+\]
+The half-lazy Metropolis correction targeting $\rho_h$ has gap of order $1/h$ as well. Here a gap means $1-\lambda_2$. The Metropolis comparison is a statement about the kernel, with no oracle cost bound.
+\end{theorem}
+The stationary pair consisting of the rectangle and its extra row is uniform. For a fixed row and marked column the switch on this pair is an involution, proving reversibility after projection. The upper bound follows from a nonconstant function of one row, since only its selection can change the function. Sections 2--4 prove the lower bound. Section 5 transfers the inequality to observables of proper squares using the marks of the proper chain in [1].
+
+\newpage
+\hh{2\quad Two elementary dense matching bounds}
+On a board of side $m$ with at most $a=O(\log m)$ forbidden entries in each line, let $b$ be the total number forbidden. Then
+\[
+ \log(\#\text{allowed permutations}/m!)=-b/m+O((a+1)^2/m). \tag{1}
+\]
+Indeed forbid the edges successively. In any current board an allowed edge occurs with probability at most $1/(m-2a)$ by swapping its image with another row, with unique inverse. Two minors deleting the same row and different columns have counts within ratio $1+O(a/m)$, since redirecting the owner of one column to the other fails with probability at most $a/(m-1-2a)$ by the same bound. Existence follows from the minimum degree condition and Hall's theorem. Expansion along the row now gives individual allowed edge probabilities $(1+O(a/m))/m$. Multiplication proves (1).
+
+For two boards differing by a single entry, each with at most $a$ forbidden entries per line, their uniform legal permutations can be coupled with expected Hamming distance at most $8/m$. Couple identically unless the more permissive sample uses the extra edge. In that branch draw the image of its row in the stricter law from the ordinary marginal of that law. The remaining minors now differ only by a single column. Couple partners of the distinctive columns maximally. At side $s\ge m/2$ the two partner laws each have atoms at most $1/(s-2a)$, so their total variation is at most $s/(s-2a)-1<1/2$. Agreement gives identical residual problems. Disagreement gives minors differing by one row, and we repeat with shores exchanged. Each exposure fixes one edge in each sample, including when the partners disagree. The expected number exposed in this branch is at most $1+\sum_{j\ge0}2^{-j}+m2^{-\lfloor m/2\rfloor+1}\le4$, finishing arbitrarily below side $m/2$. The initial exceptional probability is at most $1/(m-2a)$.
+
+For the uniform $h$-row law let $V_i(f)$ be expected conditional variance given all rows but $i$. If two rectangles differ in $D$ entries, of which $d_i$ lie in row $i$, their resampling boards for $i$ differ by at most $2(D-d_i)$ entries. Interpolate through their intersection and glue the couplings, with $a\le2h$. Updating the same uniform row contracts expected distance by a factor at most $1-1/h+16(h-1)/(nh)$. Thus
+\[
+ \sum_{i=1}^h V_i(f)\ge(1-o(1))\Var_{\rho_h}f.               \tag{2}
+\]
+Indeed contraction in a metric contracts the Lipschitz seminorm, hence bounds each nonconstant eigenvalue in modulus. The random row heat bath has energy $h^{-1}\sum V_i$. Also (1) gives $\lambda_h/\rho_h=1+O((h+1)^2/n)$ uniformly, since every spare row board has exactly $nh$ forbidden entries.
+
+\newpage
+\hh{3\quad Refreshing a fraction of a permutation}
+Fix $r=h-1$ other rows. Let $\Omega$ be the permutations avoiding them, with uniform law $\nu$. For a uniform $d$-set $S$ of columns resample the permutation inside $S$ given the outside, and denote this heat bath averaged over $S$ by $B_d$. We claim
+\[
+ \gap(B_d)\ge \frac{d(d-1)}{n(n-1)}-O((r+1)/d),
+ \qquad n/5\le d\le n/4.                                    \tag{3}
+\]
+Use the unrestricted transposition distance on permutations, restricted as a metric to $\Omega$. For inputs $x,y$ set $\sigma=yx^{-1}$ on symbols and $k=n-\#\text{cycles}(\sigma)$, counting fixed points. Retain the arrows $x(j)\mapsto y(j)$ for $j\notin S$. Complete each directed path to a cycle, including isolated vertices as fixed points. The resulting permutation $R$ sends $x(S)$ onto $y(S)$. On a cycle of length $l$ with $m$ deleted arrows the decrease in transposition length is $(m-1)_+$. For example if all arrows are removed the cycle becomes $l$ fixed points. Designate one arrow of each original cycle. Count the other removed arrows when the designated arrow is removed too. This is a lower bound on the decrease, of expectation $k d(d-1)/(n(n-1))$.
+
+First sample the new $x'$ and propose $Rx'$ for the new $y$. Outside the block it already equals $y$. Inside the block the image law is uniform on the transported board. This board and the target board have different forbidden lists only at moved symbols of $R$, at most $2k$ symbols. Thus at most $4rk$ entries differ. Interpolating through the intersection costs expected Hamming distance at most $32rk/d$ by Section 2. The transposition distance is bounded by Hamming distance. Gluing gives contraction as claimed. All uses of (3) below concern the average over $S$.
+
+\textbf{A second estimate.} Take a fiber $\Omega_0$ given the outside of $S$. Its allowed images are a fixed set of $d$ symbols. Write $b_S$ for the number of forbidden incidences between the positions and images of the block, and $\nu_0$ for the uniform fiber law. If $\gamma$ is a uniform full cycle on $S$ and $x\in\Omega_0$, then
+\[
+ \Pr(x\gamma\in\Omega_0)\ge\exp(-b_S/d-O((r+1)^2/d)).          \tag{4}
+\]
+In coordinates identified by $x$, the forbidden arcs are off the diagonal. Add them one by one. Among cycles avoiding earlier arcs, a particular new arc $i\to j$ has probability at most $1/(d-4r-6)$. In a cycle containing it, exchange the positions of $j$ and a third vertex $v$ in cyclic order. Exclude $i,j$ and their cyclic neighbors. Each of the four new arcs excludes at most $r$ further candidates, since predecessors and successors are bijections. The new successor of $i$ recovers $v$, giving a unique inverse. Multiplication proves (4).
+
+\newpage
+\hh{4\quad From a full cycle to a spare row}
+Let $d$ be even in the stated interval. Extend a centered function on $\Omega_0$ by zero to all $d!$ permutations of the block. Convolution with the uniform full cycle has eigenvalue $-1$ on sign. On the complement of constants and sign its eigenvalues have absolute value at most $1/(d-1)$. Indeed the central eigenvalues are character ratios. By the Murnaghan--Nakayama rule only hooks contribute on a full cycle, with values $(-1)^j$ and dimensions $\binom{d-1}j$ by the hook length formula [3]. It follows from (4), by expanding the square and using symmetry of the move, that
+\[
+ \frac12\E_{x\sim\nu_0,\gamma}\mathbf1_{x\gamma\in\Omega_0}
+ (f(x)-f(x\gamma))^2
+ \ge \left(e^{-b_S/d-O((r+1)^2/d)}-\frac1{d-1}\right)\Var_{\nu_0}f. \tag{5}
+\]
+The common fiber density cancels when the inner product on all permutations is divided by $|\Omega_0|/d!$. Centering is within the fiber. Even lengths allow us to discard the sign contribution.
+
+Fix $x\in\Omega$. Use $x$ to label the symbols by column indices. The $r$ forbidden rows form a directed loopless graph with $r$ incoming and $r$ outgoing arcs per vertex. Write $s=n-d$, $T=S^c$, and define $b_T$ analogously to $b_S$. Call a fiber good when
+\[
+ |b_S/d-rd/n|+|b_T/s-rs/n|\le n^{-1/4}.                       \tag{6}
+\]
+Both counts only use the two image sets, hence are constant on the fiber. For every $x$ the probability over $S$ of failure is $o(1)$ uniformly. Indeed $\E b_S=rd(d-1)/(n-1)$ and similarly for $T$. Exchanging two elements of the underlying random ordering changes either count by at most $4r$. The permutation exposure martingale therefore has variance $O(nr^2)$ for each count, which suffices by Chebyshev. The loss on discarding bad fibers from the average conditional variance is at most $o(1)\Var_\nu f$, by bounding each variance by the conditional second moment around the global mean. This step applies even to unbounded sequences of tests.
+
+For a good fiber $b_S/d\le(3/4)\log n+o(1)$, so the subtraction in (5) is negligible relative to the first term. A uniform legal spare row $y$ must avoid $x$ and the $r$ fixed rows. Its number of choices is $n!\exp(-r-1+o(1))$ by (1). For a specified cycle $\gamma$ on $S$ with $x\gamma$ legal, imposing $y|_S=(x\gamma)|_S$ leaves $s!\exp(-1-b_T/s+o(1))$ choices, again by (1). The ratio of these counts is uniform over that fiber up to relative error $o(1)$.
+
+\newpage
+Write $x^c$ for the permutation obtained by swapping $x,y$ on one cycle $c$ of $x^{-1}y$. For $x\sim\nu$ followed by its uniform legal spare row, put
+\[
+ A_d(f)=\frac12\E_{x,y}\sum_{c:\,|c|=d}(f(x)-f(x^c))^2.
+\]
+Sum first over $\binom nd$ possible $S$, then over $(d-1)!$ full cycles on each. The prefactor $\binom nd(d-1)!s!/n!$ is $1/d$. On good fibers, (5) supplies the factor $e^{-b_S/d}(1-o(1))$. The spare row count supplies $e^{r-b_T/s}(1+o(1))$. Their product tends uniformly to one by (6). Using (3) and the discarded variance estimate yields
+\[
+ A_d(f)\ge \frac1d\left(\frac{d(d-1)}{n(n-1)}-o(1)\right)\Var_\nu f. \tag{7}
+\]
+Under the uniform law on $h+1$ rows the first $h$ rows have density $1+o(1)$ relative to $\rho_h$, uniformly. Therefore (7) applies after averaging over the other $h-1$ rows with a relative loss $1+o(1)$ on the nonnegative energy. Summing with marking probability $d/n$ gives for each $i$
+\[
+ \frac12\E_{\rho_{h+1}}\sum_{c\text{ eligible}}\frac{|c|}n
+      (f(x)-f(x^{i,c}))^2
+ \ge (1/1000-o(1)) V_i(f),                                  \tag{8}
+\]
+where $x^{i,c}$ replaces row $i$ using the spare row. There are $n/40+O(1)$ eligible lengths and $(d/n)^2\ge1/25$. Average over $i$ and apply (2). The density ratio also compares variances by minimization over constants. This proves the lower bound of Theorem 1 with room to spare. For Metropolis correction, the minimum of the two stationary edge flows differs by a uniform factor $1+o(1)$ from the original flow before adding laziness. This proves the last assertion.
+
+\textbf{Scope.} This proof uses the spare row, which is discarded. Ordinary cycle flips between two retained rows preserve their union. In particular Theorem 1 does not assert that a walk using just those flips is irreducible on squares.
+
+\hh{5\quad Transfer to full squares}
+Let $\rho$ be uniform on labeled Latin squares, $L$ their number and $f(x)=g(x_1,\ldots,x_h)$ on these squares. Assume that for every legal ordered tuple $u$ of $h+1$ rows and $v$ of $h$ rows,
+\[
+ \Pr_\rho(x_{[h+1]}=u)\ge a\rho_{h+1}(u),\qquad
+ \Pr_\rho(x_{[h]}=v)\le b\rho_h(v)                           \tag{9}
+\]
+for positive $a\le1\le b$. For $h+1\le(2-\eta)\log_2 n$, the companion draft [2] gives $a,b=1+o(1)$ subject to its counting hypotheses.
+
+\newpage
+\begin{theorem}
+For $1\le h\le3\log n$ and all sufficiently large $n$, under (9) the proper chain $C$ of [1], the half-lazy signed Jacobson--Matthews chain $P$ of [4] and its trace $P_A$ on proper squares satisfy, with absolute implied constants,
+\[
+ \EE_C(f)\gtrsim\frac{a}{bn}\Var_\rho f,\qquad
+ \EE_{P_A}(f)\gtrsim\frac{a}{bn^2}\Var_\rho f,\qquad
+ \EE_P(F)\gtrsim\frac{a}{bn^3}\Var_\pi F
+\]
+for every extension $F$ of $f$ to signed states. The energy is half the stationary expected squared increment, and $\pi$ is the signed stationary law. The bounds hold for any prescribed row set. The signed walk and trace also admit the two other axes by symmetry. The proper chain can be defined on the corresponding axis.
+\end{theorem}
+\begin{proof}
+For an unordered pair of rows, one observed and one unobserved, take half the expected sum over eligible cycles of $d/n$ times the squared change. Summing this quantity over such pairs gives $J$. By (8), (9), exchangeability, (2) and the variance comparison,
+\[
+ J\ge (n-h)(1/1000-o(1))(a/b)\Var_\rho f.                    \tag{10}
+\]
+We give the transition normalization explicitly. A channel fixes a pair of rows, all other rows, one alternating cycle of length $2d$ in the available bipartite graph, and the orientations of its other cycles. Its two proper endpoints interchange that cycle. Given a proper square, $C$ selects a uniform pair and uniform column and accepts the resulting channel with probability $(2d-3)/(2n-3)$. On acceptance it picks a proper endpoint with total probability $1/(2d-3)$, otherwise a uniform interior configuration. From an interior configuration it chooses a uniform one of the two incident channels and a fair endpoint. From a proper configuration it chooses a fresh uniform pair and column and then a fair endpoint. Rejection holds. These are the conditionals of the stationary channel incidence weights described below, with the acceptance correction, as in [1]. In particular given the original mark the probability of a direct flip via the same interior channel is at least $(2d-4)/(4(2n-3))$, uniformly bounded below on eligible lengths. Hence $\EE_C(f)\gtrsim J/\binom n2$.
+
+For the signed walk write $D=n^2(n-1)$ and $Z$ for total move degree. At each nonholding step choose a zero uniformly if proper and the unique negative otherwise. Choose one incident positive on each line independently and uniformly, then add the alternating cube with plus at the chosen corner. Move degrees are $D$ and eight. Each undirected move contributes its squared difference divided by $2Z$, with multiplicity. Reversal gives $\pi(x)=\deg(x)/Z$.
+
+\newpage
+Each channel has $2d$ moves at each endpoint and four at each interior vertex. To see the geometry, pair the negative row with either positive mate in the same column and symbol. Cancel that pair of entries. In the union of the available cycles the row colors alternate except for two failures, both in the negative row color. These are on one cycle by parity. Relative to a chosen endpoint the coloring reverses one arc of odd length $2j+1$, $1\le j\le d-2$. Its ends are connected by the canceled chord. Conversely every such arc gives one interior state by inserting the signed chord in the color determined by the failures. For each $j$ there are $2d$ choices of starting edge in a fixed direction. The two binary choices at the chord ends shrink the arc, extend it, or translate it by one edge either way. At lengths one and $2d-1$ the chord cancels to a proper endpoint. Thus successive levels give $2d$ edge-disjoint paths of length $d-1$ between the endpoints, covering all interior vertices. For $d=2$ there are four parallel moves. The two changed rows specify the channel together with the affected cycle, so moves partition by channel.
+
+Write $\Delta$ for the difference of proper endpoint values. Cauchy--Schwarz on the paths gives
+\[
+ \EE_P(F)\ge\frac1{2Z}\sum_{\rm channels}\frac{2d}{d-1}\Delta^2
+ \ge\frac LZ J.
+\]
+The trace form equals $Z/(DL)$ times the minimum energy over extensions, by harmonic extension off the proper set. Indeed the harmonic extension has zero $(I-P)$ outside that set and applying $(I-P)$ on it gives the difference from the expected next proper value. This proves the trace bound.
+
+For the last bound sample a channel proportional to its volume $4d(2d-3)$, then $X$ proportional to its local degrees and $S$ independently a fair endpoint in that channel. Then $X\sim\pi$ and $\Pr(S=s)\le D(2n-3)/Z$. These same weights give the conditional draws for $C$, since at an endpoint each incident channel has local degree $2d$ and the endpoint marginal before correction is proportional to the sum of $2d(2d-3)$ over incident channels. Conditional on a level we may generate $X$ from a uniform one of the paths. The two distances to the endpoints sum to $d-1$. Path Cauchy--Schwarz, averaged over paths and endpoints, costs at most $(d-1)/(4d)$ times the sum of squared path increments. Multiplying by the channel probabilities gives $\E(F(X)-f(S))^2\le4n^2\EE_P(F)$. Center at the proper mean to obtain
+\[
+ \Var_\pi F\le8n^2\EE_P(F)+2D(2n-3)(L/Z)\Var_\rho f .
+\]
+Insert (10) and $\EE_P(F)\ge(L/Z)J$ to finish.
+\end{proof}
+
+\newpage
+\hh{6\quad What the comparison leaves open}
+The extra row is sampled from the conditional distribution associated with the tested rows. In a trajectory of the full walk it can retain information about the previous steps. Theorem 2 bounds Rayleigh quotients on a subspace. It does not assert that this subspace is invariant. The $1/n$ order for $C$ cannot improve on that subspace, since a single-row test is included and at most four rows change. More explicitly, conditional on a particular value of one row its probability of change is constant by symbol symmetry, and at most $4/n$ by row symmetry. Use reversibility and $(u-v)^2\le2u^2+2v^2$ after centering to get an upper bound $8\Var_\rho f/n$ for this test.
+
+For a concrete warning, condition a uniform square on even first-column parity. Every prescribed set of at most $n-2$ rows has its original marginal, since two unobserved rows can be exchanged. Yet the full conditional law is at total variation distance $1/2$ from uniform. This example illustrates a limitation of marginal tests and gives no evidence that parity is itself slow.
+
+\textbf{Audit priorities.} The most sensitive comparisons in the independent part are the use of the unrestricted metric in (3), the sign eigenvalue in (5), and the variance carried by atypical fibers in (6). The additional input in the square application is exactly (9). In particular the long-cycle argument needs no analysis of marked prefixes if another proof of (9) becomes available.
+
+\textbf{Finite checks.} The script \texttt{check\_long\_cycles.py} tests the distance identity for every permutation cycle type and subset through order eight. At order five with two retained rows, it checks the symmetry of 190,080 directed transitions classified by the changed row tuple and cycle length, using all 66,240 ordered triples. It uses all lengths to test the identities because the asymptotic window need not contain an even integer at small orders. The number of available spare rows at that order is 12 or 13. These values illustrate why the stationary measure needs to be specified.
+
+\hh{References and companion drafts}
+[1] \emph{Clocks and flux for the Jacobson--Matthews walk}, research draft, 15 December 2026, Sections 2--5. The transition probabilities used here are given in Section 5 above.
+
+[2] \emph{Cameron's derangement question and pointwise completion of Latin rectangles}, companion research draft, 15 December 2026, Theorem 1. Its analytic dependencies remain subject to independent audit.
+
+[3] B. E. Sagan, \emph{The Symmetric Group. Representations, Combinatorial Algorithms, and Symmetric Functions}, second edition, Graduate Texts in Mathematics 203, Springer, 2001. See the hook length formula and the Murnaghan--Nakayama rule.
+
+[4] M. T. Jacobson and P. Matthews, \emph{Generating uniformly distributed random Latin squares}, Journal of Combinatorial Designs \textbf{4} (1996), 405--437.
+\end{document}
