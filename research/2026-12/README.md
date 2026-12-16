@@ -1,6 +1,6 @@
 # Square sampling research, December 2026
 
-These manuscripts are working drafts for independent audit. The finite checks reproduce counts, transitions and certificates. They cannot establish the asymptotic estimates. The unrestricted Jacobson–Matthews rapid-mixing conjecture remains open in this collection.
+The normal magic square manuscript was submitted to Hexagon. The other manuscripts are working drafts for independent audit. The finite checks reproduce counts, transitions and certificates. They cannot establish the asymptotic estimates. The unrestricted Jacobson–Matthews rapid-mixing conjecture remains open in this collection.
 
 The [publication register](square-publication-register.md) and [diagonal addendum](diagonal-publication-notes.md) distinguish the main claims, analytic dependencies and proposed review order.
 
@@ -46,7 +46,8 @@ The [earlier pointwise argument](rectangles/earlier/jm-pinned.pdf) and [source](
 
 | Draft | Scope |
 |---|---|
-| [Normal magic and semimagic squares](magic/magic-squares-polynomial.pdf) · [source](magic/magic-squares-polynomial.tex) | Proposed enumeration and expected polynomial-time exact sampling. The [small-order code](magic/README.md) implements examples and subroutine checks. |
+| [Normal magic and semimagic squares](magic/magic-squares-polynomial.pdf) · [source](magic/magic-squares-polynomial.tex) | Hexagon submission 2612.02747v1. Asymptotic enumeration and exact sampling in polynomial expected time. [Audit](magic/audit.md) and [code](magic/README.md). |
+| [Reordering classes and diagonal moves](magic/transformations/README.md) | Separate enumeration and component counts for orders four and five. |
 | [Earlier counting draft](magic/magic-squares.pdf) · [source](magic/magic-squares.tex) | Background for the [small sampler](magic/magic_sampler.py) and its original section references. |
 | [Sampling exponents](exponents/square-exponents.pdf) · [source](exponents/square-exponents.tex) | Conditional expected-work bounds for the modified magic-square construction and a conversion from a computable Latin-square mixing bound to exact sampling. |
 

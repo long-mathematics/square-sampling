@@ -1,14 +1,20 @@
 # Sampling magic, semimagic, Latin and orthogonal Latin squares
 
+## Normal magic squares
+
+[Counting normal magic squares and sampling them exactly in polynomial expected time](research/2026-12/magic/magic-squares-polynomial.pdf) was submitted to Hexagon as **2612.02747v1**. [Manuscript, audit and reproducible checks](research/2026-12/magic/README.md). The proof covers labeled normal magic and semimagic squares and includes failed trials in the expected bit complexity.
+
+[Which reorderings connect magic squares?](research/2026-12/magic/transformations/README.md) gives a separate order-five enumeration. Of 90,406,952 classes admitting a magic reordering, 10,992,480 split into multiple components if each move keeps at least one diagonal. The note gives an explicit example and code for expanding a class.
+
 ## December 2026 research
 
-The [December research index](research/2026-12/README.md) links the manuscripts, verification programs and audit notes. These are research drafts. **Polynomial mixing for the unrestricted Jacobson–Matthews walk remains open here.**
+The [December research index](research/2026-12/README.md) links the manuscripts, verification programs and audit notes. Most are research drafts. **Polynomial mixing for the unrestricted Jacobson–Matthews walk remains open here.**
 
 - [Two-row dynamics and a degree-four obstruction](research/2026-12/jacobson-matthews/jm-pivots.pdf) removes a cubic matching cost from the comparison with single-row resampling. The draft gives an exponentially slow example when all but four rows are frozen. The [audit register](research/2026-12/jacobson-matthews/jm-pivots-audit.md) explains which earlier hypotheses this rules out.
 - [Partial transversals in every Latin square](research/2026-12/diagonals/partial-transversals.pdf) gives a relative counting estimate for sizes up to one twelfth of the order. [Diagonal observations and a pinned walk](research/2026-12/diagonals/jm-diagonal.pdf) applies the counting and overlap estimates to the signed chain.
 - [Cameron’s derangement question](research/2026-12/rectangles/cameron-completion.pdf) has a proposed qualitative solution conditional on enumeration estimates. [Long cycle flips](research/2026-12/rectangles/long-cycles.pdf) treats a separate rectangle chain and identifies the extra assumptions needed for full squares.
 - [The Jacobson–Matthews program](research/2026-12/README.md#jacobsonmatthews-walk) includes the entropy lower bound, cycle reductions and an exponential upper bound.
-- [Normal magic squares](research/2026-12/magic/README.md) covers enumeration and a proposed exact sampler in polynomial expected time. [Sampling exponents](research/2026-12/exponents/square-exponents.pdf) records the computational models and hypotheses.
+- [Sampling exponents](research/2026-12/exponents/square-exponents.pdf) records the computational models and hypotheses.
 
 ## Earlier work
 

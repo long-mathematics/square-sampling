@@ -2,6 +2,12 @@
 
 [Paper](magic-squares-polynomial.pdf) · [TeX](magic-squares-polynomial.tex) · [Verification scripts](../../../anc/magic) · [Audit and references](audit.md)
 
+Submitted to Hexagon as **2612.02747v1** on 16 December 2026 UTC under CC BY 4.0. The server completed compilation and reported the submission under review. The [record link](https://hexagonmath.org/abs/2612.02747v1) may remain unavailable until publication.
+
+[Deposited source revision](https://github.com/long-mathematics/square-sampling/tree/d5d975550e387c5f7290290321f001bfba4fb0a7) · [Operations and enumeration](transformations/README.md)
+
+The deposited archive contains the TeX source and two scripts under `anc/magic/`. Its SHA-256 is `87824a13804939bda4d8abd4c0c0187266030cdb72a5fc2b682885ff48179449`. The operations note and histogram are separate follow-up work.
+
 Theorem 1 gives asymptotic counts for labeled normal semimagic and magic squares. Theorem 2 gives exact uniform generation using fair bits in polynomial **expected** time in the order, including failures. No polynomial worst-case time or practical crossover is claimed. Independent proof review remains welcome.
 
 ## Reading the proof
