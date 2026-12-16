@@ -89,7 +89,24 @@ Multiplication by eight gives 142,031,113,581,285,085,056 labeled squares. The o
 
 For **any** column partition, the first diagonal can name the rows in the same way. Fix its partner involution. For each column, histogram all permutations by their entries in five rows and their two diagonal contributions. Convolve columns, matching partial row sums and diagonal sums to 111. The sixth row is forced. Sum over involutions and divide by two. This is an exact unrestricted aggregation rule. A meet-in-the-middle version joins histograms for two triples of columns, in the spirit of [Ripatti’s semimagic calculation](https://arxiv.org/abs/1807.02983v1), §§1.2–1.4. Each column partition determines the jobs. Sum over all column partitions and divide by two for transpose, or use a unique axis rule.
 
-The hard part is table size. Even before compression there are $720^3$ assignments per half per column partition and involution. In the complementary family the five row coordinates disappear identically and the two remaining coordinates have tiny support. A useful next experiment is to group classes with one or two complementary column pairs, keep the unresolved row coordinates only for unmatched columns, and use the maximal number of such pairs on either axis with a deterministic tie break. Measure the number of distinct keys against direct enumeration on identical masks.
+The hard part is table size. Even before compression there are $720^3$ assignments per half per column partition and involution. In the complementary family the five row coordinates disappear identically and the two remaining coordinates have tiny support. At order six, two complementary column pairs already force the third because each row sums to 111. That leaves exactly one pair as the next partial case. With one pair, each row needs 74 from the other four columns. The 720 placements of the paired column can be counted by its two difference tables. Use the side with more complementary pairs, breaking ties by comparing the ordered lists of masks. This gives disjoint jobs. The four unpaired columns still need an efficient search.
+
+### Will unrestricted histogram merging pay?
+
+[profiles.cpp](profiles.cpp) measures the number of distinct keys **before** investing in a full join. Read the first three rows of each input as the first three lines of a half. Name the six positions by the entries of the first line. The other two lines have $720^2$ placements. Sort each six-vector of partial sums. A half can survive only if the other three lines have a complementary sorted profile, after subtracting their sums from 111. If the common profile has multiplicities $m_i$, each pair of anchored halves gives $\prod_i m_i!$ ways to match equal-sum positions. The resulting class counts agree with [the independent exact cover](../cross-class/bench.json).
+
+To measure compression, restore all 720 position orders for each first half. For one fixed reversal, append the two partial diagonal sums from positions 1,2,3 and 6,5,4 respectively. Within each sorted profile the program groups position orders giving the same ordered sums, then counts distinct pairs of diagonal sums. It checks all 373,248,000 assignments per input. This is the case in which every reversal pair crosses the split.
+
+| [Measurements](profiles.txt) | [Six](../cross-class/examples/six) | [Six, Ripatti](../cross-class/examples/six-ripatti) |
+|---|---:|---:|
+| Anchored first halves | 518,400 | 518,400 |
+| Anchored halves with matching profile | 239,162 | 178,731 |
+| Semimagic classes after accounting for ties | 5,656,553 | 518,299 |
+| Distinct ordered sum vectors | 63,544,486 | 186,389,160 |
+| Distinct keys including both diagonals | 344,897,790 | 362,752,954 |
+| Fraction of full keys still distinct | 92.4% | 97.2% |
+
+Eliminating unmatched profiles before introducing diagonal sums discarded 53.9% and 65.5% of anchored halves. These are state counts, not elapsed-time improvements. [All ten splits](splits.txt) reproduce the same exact semimagic count on each input. With the first row on the first side, changing its two partners reduces survivors from 239,162 to 209,826 on Six (rows 1, 4, 6) and from 178,731 to 54,845 on Ripatti (rows 1, 2, 6). The latter is an 89.4% reduction from 518,400. Running ten searches just to choose a split is expensive. The next test is to predict surviving work cheaply, preserve multiplicities of tied sums, then batch compatible diagonal tests on the survivors. Compare against the current exact-cover implementation on the same fixed partitions and a diverse sample of representative masks. Two examples and one reversal pattern cannot establish average-case behavior.
 
 The [order-seven estimate](https://www.trump.de/magic-squares/normal.htm) is about $3.8\times10^{34}$ squares up to the eight symmetries. Even the 24-fold compatible-pair reduction would leave about $1.6\times10^{33}$ units. This estimate is a scale check, not an OEIS term. The [border method](borders.md) can sum some higher-order families exactly.
 

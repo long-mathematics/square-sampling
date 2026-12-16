@@ -1,0 +1,4 @@
+six
+anchored 518400 profiles 102944 matched_profiles 28737 retained_anchored 239162 semimagic 5656553 ordered 373248000 distinct_sums 63544486 distinct_with_diagonals 344897790 retained_with_diagonals 156761794
+six-ripatti
+anchored 518400 profiles 283907 matched_profiles 82771 retained_anchored 178731 semimagic 518299 ordered 373248000 distinct_sums 186389160 distinct_with_diagonals 362752954 retained_with_diagonals 124499602
