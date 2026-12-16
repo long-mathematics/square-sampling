@@ -8,6 +8,8 @@
 
 [Transformations between classes and exact enumeration](research/2026-12/magic/cross-class/README.md) gives the order-five connectivity calculation and its 12 exceptional classes. It includes a counter and a streaming enumerator for fixed row and column sets at orders six through eight, and a separate count of 86,400 classes at order seven.
 
+[Order-six families](research/2026-12/magic/six/README.md) counts 20,124,607,963,272 squares up to geometric symmetry in two overlapping families and reconstructs the published full count separately. [Magic borders](research/2026-12/magic/six/borders.md) gives nine proposed new terms for OEIS A091990 and checks the order-six entry of A391687.
+
 ## December 2026 research
 
 The [December research index](research/2026-12/README.md) links the manuscripts, verification programs and audit notes. Most are research drafts. **Polynomial mixing for the unrestricted Jacobson–Matthews walk remains open here.**

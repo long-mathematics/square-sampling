@@ -49,6 +49,7 @@ The [earlier pointwise argument](rectangles/earlier/jm-pinned.pdf) and [source](
 | [Normal magic and semimagic squares](magic/magic-squares-polynomial.pdf) · [source](magic/magic-squares-polynomial.tex) | Hexagon submission 2612.02747v1. Asymptotic enumeration and exact sampling in polynomial expected time. [Audit](magic/audit.md) and [code](magic/README.md). |
 | [Reordering classes and diagonal moves](magic/transformations/README.md) | Separate enumeration and component counts for orders four and five. |
 | [Transformations between classes](magic/cross-class/README.md) | Sharp four-swap bound for the specified order-five moves, fixed-row enumeration through order eight and a count by digit permutations. |
+| [Order-six families](magic/six/README.md) and [reduced borders](magic/six/borders.md) | Exact counts with overlap removed, 170 independently recomputed subtotals and two border algorithms through order 22. |
 | [Earlier counting draft](magic/magic-squares.pdf) · [source](magic/magic-squares.tex) | Background for the [small sampler](magic/magic_sampler.py) and its original section references. |
 | [Sampling exponents](exponents/square-exponents.pdf) · [source](exponents/square-exponents.tex) | Conditional expected-work bounds for the modified magic-square construction and a conversion from a computable Latin-square mixing bound to exact sampling. |
 

@@ -10,6 +10,8 @@ The deposited archive contains the TeX source and two scripts under `anc/magic/`
 
 [Transformations between classes](cross-class/README.md) continues the enumeration work with the order-five graph, explicit connecting swaps, programs for counting and listing restricted families through order eight, and a prime-order construction. These results are independent of the submitted sampler.
 
+[Counting order-six squares by families](six/README.md) combines a complementary family with an independent recount of 170 published subtotals. [Reduced borders](six/borders.md) extends the computation of a separate border sequence to order 22. Neither claims an unrestricted count beyond order six.
+
 Theorem 1 gives asymptotic counts for labeled normal semimagic and magic squares. Theorem 2 gives exact uniform generation using fair bits in polynomial **expected** time in the order, including failures. No polynomial worst-case time or practical crossover is claimed. Independent proof review remains welcome.
 
 ## Reading the proof

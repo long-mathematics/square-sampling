@@ -1,0 +1,13 @@
+Mask and count SHA-256 f43cbb8b0092e8381a176f988221eac7f207c79054040240bfd6752b6dcd11b1
+Published uncorrected units 739745382904224346 squares 17753889189701384304
+Corrected squares 17753889197660635632 labeled 142031113581285085056
+Recounted bins 170 nonempty 32 semimagic classes modulo transpose 3679598798
+Tail 89776077576 family 20034851650560 intersection 19764864
+Union classes modulo transpose 151850558798 union squares 20124607963272
+Checked canonical order-six borders with a core 80640
+Order 5 with specified central layers 2880
+Order 6 with specified central layers 567705600
+Order 7 with specified central layers 5867304933888000
+Order 8 with specified central layers 2097688195202532978770436096000
+Order 9 with specified central layers 4254167303798889067315200000
+Order 10 with specified central layers 112319062021416157089072295511552813118259200000

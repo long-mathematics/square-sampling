@@ -4,6 +4,8 @@
 
 For larger orders we use the moves to organize exact counts. The [fixed-row program](fiber.cpp) reuses candidate diagonals across many classes. The [digit program](digits.cpp) counts an entire family of 86,400 order-seven classes by combining two small tables. Neither computation requires a connected graph at large orders. The two order-seven counts overlap at least in the seed class.
 
+[The order-six follow-up](../six/README.md) computes an intersection explicitly and sums a family of 148,171,161,600 classes using two diagonal differences per column pair.
+
 This research note and the programs are separate from the [Hexagon submission](../README.md). All counts here distinguish orientations and use every label from 1 to $n^2$ exactly once. The required line sum is $s=n(n^2+1)/2$.
 
 ## What a move changes
