@@ -70,7 +70,9 @@ Run the checks with Python 3.10 or later and assertions enabled. The magic-squar
 (cd jacobson-matthews && python3 check_flux.py --spectrum && python3 check_diamonds.py && python3 cube_bound.py)
 (cd jacobson-matthews && python3 merge_check.py && python3 hamilton.py)
 (cd jacobson-matthews && python3 channel_check.py && python3 routing_check.py && python3 transfer_check.py && python3 obstruction_check.py && python3 switch_check.py)
-(cd magic && python3 audit_polynomial.py && python3 tilt_check.py && python3 check_magic.py)
+python3 ../../anc/magic/audit_polynomial.py
+python3 ../../anc/magic/tilt_check.py
+(cd magic && python3 check_magic.py)
 (cd exponents && python3 check_jm.py && g++ -O3 -std=c++17 jm_probe.cpp -o jm_probe && ./jm_probe)
 ```
 

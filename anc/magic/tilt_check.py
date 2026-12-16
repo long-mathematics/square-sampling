@@ -1,4 +1,4 @@
-"""Rational implementation of the ordering subroutine in the research draft.
+"""Rational implementation of the ordering subroutine in Section 7.
 Supply fields in units of inverse raw labels, e.g. centered residual means
 divided by sigma^2, and values in centered raw units. No floats enter the law.
 """
@@ -134,7 +134,7 @@ if __name__=="__main__":
         true={s:dec(sum(a*b for a,b in zip(s,y))).exp() for s in atoms}
         norm=sum(true.values())
         worst=max(abs((dec(atoms[s])*norm/true[s]).ln()) for s in atoms)
-        assert worst<D('0.001')
+        assert worst<D('0.0000035')
         print("Exact normalization of all 120 positive rational atoms. Largest toy log error %.6g."%worst)
         s,p=order(x,y,variance,draw=Random(5678).randrange)
         assert p==atoms[s]

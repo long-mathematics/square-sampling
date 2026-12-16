@@ -1,4 +1,4 @@
-"""Independent finite tests of the 15 December draft. Python 3.10+ and sympy.
+"""Finite checks for the normal magic square paper. Python 3.10+ and sympy.
 Run with python3 audit_polynomial.py (leave assertions enabled).
 Toy geometries deliberately exercise identities below the analytic cutoff.
 """
@@ -9,6 +9,7 @@ from itertools import combinations, permutations, product
 from math import factorial as fac, perm, comb, prod, log
 from random import Random
 import sympy as sp
+from tilt_check import order as tilt_order
 from sympy.matrices.normalforms import smith_normal_form
 
 def enumeration():
@@ -21,6 +22,15 @@ def enumeration():
     assert sp.cancel(a.subs(u,u0)+6*N**2/(5*(N-1)**2)) == 0
     assert sp.cancel(b.subs(u,u0)+6*N*(2*N+3)/(5*(N-1)**2*(N+1))) == 0
     assert sp.limit((12*a.subs(u,u0)+4*N*b.subs(u,u0))/24,N,sp.oo)==-1
+    # Mathewson, arXiv:2610.38386v2, Prop. 4.3, (17), A = bb^t.
+    # Convert the raw quadratic-form variance to the fourth cumulant.
+    rawvar=(N**2-1)/12
+    varZ=N*(N+1)/12  # coefficient multiplying P2
+    trace2=-N*(N+1)*(2*N+3)/360 + N*(N**2-1)*(5*N+6)/360
+    diag2=-N**2*(N+1)**2/120
+    assert sp.cancel(diag2/rawvar**2-a.subs(u,u0)) == 0
+    assert sp.cancel((trace2-2*varZ**2)/rawvar**2-b.subs(u,u0)) == 0
+    print("Rank-one specialization of Mathewson (17): both coefficients agree.")
     for m in range(4,9):
         x = tuple(2*i-m+1 for i in range(m))
         for y in (x,(m-1,)+(-1,)*(m-1),(1,1,-2)+(0,)*(m-3)):
@@ -151,10 +161,11 @@ def subset_counts(pool,k):
                 F[j][a+v]+=c
     return F[k]
 
-def account():
+def account(actual=False):
+    tilted = uniform = 0
     # n=6,K=2,B=4 has no middle step. n=8 also exercises middle transitions.
     rng=Random(234)
-    for n in (6,8):
+    for n in ((8,) if actual else (6,8)):
         N=n*n; k=2; B=4; h=8; g=2
         root=normal(n); head,tail=groups(n,k)
         Z=normalizer(N,k)
@@ -184,7 +195,33 @@ def account():
                     # An arbitrary positive rational law also obeys the identity.
                     # Use sequential weights x at middle steps, uniform at early steps.
                     order=F(1,fac(l))
-                    if j>=B:
+                    if j>=B and actual:
+                        # Unfilled perpendicular lines have lower index j
+                        # for a row step and j+1 for a column step.
+                        start=j+int(col)
+                        center=F(N+1,2)
+                        variance=F(N*N-1,12)
+                        fields=[]
+                        for t in range(start,n):
+                            cross=p[t] if col else [row[t] for row in p]
+                            assert [v for v in cross if v in pool]==cross[j:]
+                            # Required mean from the already placed entries,
+                            # independently verified by reversing the swaps.
+                            field=(j*center-sum(cross[:j]))/(n-j)/variance
+                            final=a[t] if col else [row[t] for row in a]
+                            delta=sum(final[:j])-sum(cross[:j])
+                            assert delta==0 or t>=n-k
+                            assert field*variance==(F(sum(final[j:])+delta,n-j)-center)
+                            fields.append(field)
+                        x=[v-center for v in vals]
+                        assert len(fields)==l
+                        _,order=tilt_order(sorted(x),fields,variance,forced=x)
+                        if all((b*b*variance)**3*l*l<=1 for b in fields):
+                            tilted+=1
+                        else:
+                            uniform+=1
+                            assert order==F(1,fac(l))
+                    elif j>=B:
                         order=prod(F(v,sum(vals[b:])) for b,v in enumerate(vals))
                     Q*=order/cnt
                     terms*=F(cnt,comb(m,l))/(order*fac(l))
@@ -195,7 +232,40 @@ def account():
             assert R/Q==formula
             for H in (10,10**50):
                 assert Q*min(1,R/Q/H)==R*min(1,H*Q/R)/H
-    print("Forward/reverse ratio and capped atom identity: 50 exact histories passed.")
+    if actual:
+        assert tilted and uniform and tilted+uniform==100
+        print(f"25 additional order-eight histories passed with {tilted} tilted and {uniform} fallback steps.")
+    else:
+        print("Forward/reverse ratio and capped atom identity: 50 exact histories passed.")
+
+def inverse():
+    # For three known coin biases solve the two-barrier recurrence.
+    # Given the exact upper continuation value the stage must return Db/f.
+    for f in (F(1,37), F(2,5), F(1)):
+        b=F(1,16*37)
+        D=F(1)
+        for stage in range(4):
+            m=32*2**stage
+            a=1+F(1,2**(stage+2))
+            down=D*b/(f+D*b)
+            rho=D*b/f
+            top=a**(-m)*(a*rho)**m
+            assert top==rho**m
+            # Start at 1 or at the previous barrier. Solve h[i] =
+            # down*h[i-1] + (1-down)*h[i+1], h[0]=1, h[m]=top.
+            j=m//2 if stage else 1
+            B,C=F(1),F(0)
+            coeff=[]
+            for height in range(1,m):
+                den=1-down*C
+                B,C=down*B/den,(1-down)/den
+                coeff.append((B,C))
+            v=top
+            for B,C in reversed(coeff[j-1:]):
+                v=B+C*v
+            assert v==rho**j
+            D*=a
+    print("Inverse coin: 12 exact two-barrier recurrences passed.")
 
 def cancel():
     root=normal(6)
@@ -223,3 +293,5 @@ if __name__=="__main__":
     path_tests()
     cancel()
     account()
+    account(actual=True)
+    inverse()

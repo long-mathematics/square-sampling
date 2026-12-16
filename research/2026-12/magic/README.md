@@ -1,26 +1,24 @@
-# Normal magic squares, 15 December 2026
+# Counting normal magic squares and sampling them exactly in polynomial expected time
 
-The manuscript is a research draft. Its main results are the sharp asymptotic counts for labeled normal semimagic and magic squares and a proposed expected polynomial-time exact sampler for both classes. The proof uses large absolute constants. Independent review is still needed.
+[Paper](magic-squares-polynomial.pdf) · [TeX](magic-squares-polynomial.tex) · [Verification scripts](../../../anc/magic) · [Audit and references](audit.md)
 
-## Manuscript
+Theorem 1 gives asymptotic counts for labeled normal semimagic and magic squares. Theorem 2 gives exact uniform generation using fair bits in polynomial **expected** time in the order, including failures. No polynomial worst-case time or practical crossover is claimed. Independent proof review remains welcome.
 
-Compile magic-squares-polynomial.tex twice using pdfLaTeX with Latin Modern and the usual AMS, geometry, microtype, booktabs, fancyhdr and hyperref packages. Sections 1–3 give the counting proof. Sections 4–9 give the algorithm and proof of its expected running time. Section 10 gives conservative constants. Section 11 records the audit, including low-order lattice exceptions.
+## Reading the proof
+
+Sections 1–3 compute the central and outer Fourier integrals. Sections 4–5 describe the forward and reverse choices. Sections 6–8 bound their mean log likelihood ratio for each fixed target. Section 9 gives the complete algorithm and the restart analysis. Sections 10–11 give parameter estimates and finite checks. Build with `latexmk -pdf magic-squares-polynomial.tex` in this directory.
 
 ## Reproducing the checks
 
-Use Python 3.10 or later. The audit uses SymPy. Run with assertions enabled.
+Run from the repository root with Python 3.10 or later, SymPy and assertions enabled.
 
-    python3 audit_polynomial.py
-    python3 tilt_check.py
+```sh
+python3 anc/magic/audit_polynomial.py
+python3 anc/magic/tilt_check.py
+```
 
-The expected outputs are in latest_checks.txt and tilt_transcript.txt. The first script checks the enumeration identities and the swap construction. It uses toy block sizes and simple rational ordering laws for the history tests. The second implements the rational permutation subroutine and checks it separately. Neither finite test validates a limiting estimate. No complete large-order implementation is claimed.
+Compare [the audit transcript](latest_checks.txt) and [the ordering transcript](tilt_transcript.txt). The audit uses the ordering module in the same directory. The sample histories use toy sizes below the cutoff, including actual rational order probabilities. The checks do not implement the complete large-order sampler.
 
-## Small examples
+## Earlier small examples
 
-The two older files are included to reproduce small samples and checks. They use the earlier small-order algorithms, distinct from the new polynomial construction. The section references inside these two files refer to the 14 December draft.
-
-    python3 magic_sampler.py 4
-    python3 magic_sampler.py 3 --semi
-    python3 check_magic.py
-
-The last command includes exhaustive enumeration at order four. Do not use the small sampler to estimate the runtime of the new theoretical algorithm.
+In this directory run `python3 magic_sampler.py 4`, `python3 magic_sampler.py 3 --semi` or `python3 check_magic.py`. The last includes exhaustive order-four enumeration. These files refer to the [earlier paper](magic-squares.pdf) and use a different sampler.

@@ -2,12 +2,12 @@
 \usepackage[margin=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs}
 \definecolor{sea}{HTML}{096660}\definecolor{ink}{HTML}{173151}
-\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Counting normal magic squares and sampling them exactly in polynomial expected time}]{hyperref}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,pdftitle={Counting normal magic squares and sampling them exactly in polynomial expected time}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\small\color{sea} COMBINATORICS \enspace / \enspace PROBABILITY}
-\fancyhead[R]{\sffamily\small\color{ink} Research draft \enspace 15 December 2026}
-\fancyfoot[L]{\small\sffamily\color{ink}Normal magic squares}
-\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\fancyhead[L]{\sffamily\small\color{sea} Counting and sampling normal magic squares}
+\fancyhead[R]{\sffamily\small\color{ink} \thepage}
+\fancyfoot[L]{}
+\fancyfoot[R]{}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\E}{\mathbb E}
@@ -17,15 +17,24 @@
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\ii}{\mathrm i}
 \newcommand{\R}{\mathbb R}
-\newcommand{\hh}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\smallskip\noindent}
+\usepackage{titlesec}
+\titleformat{\section}{\large\sffamily\bfseries\color{sea}}{\thesection}{1em}{}
+\raggedbottom
 \setlength{\parskip}{3pt}
 \setlength{\parindent}{1em}
 \allowdisplaybreaks
 \widowpenalty=10000\clubpenalty=10000
 \begin{document}
+\thispagestyle{plain}
 {\raggedright\color{ink}\sffamily\bfseries\LARGE Counting normal magic squares and sampling them exactly in polynomial expected time\par}
-\medskip
-\noindent A normal square uses each integer from $1$ to $N=n^2$ once. A semimagic square has every row and column sum equal to $n(N+1)/2$. A magic square also satisfies both main diagonal conditions. Write $S_n,M_n$ for the respective counts, including all orientations. This research draft includes a proof audit and a proposed polynomial sampling theorem. The constants are very large. The results await independent review.
+\smallskip
+\noindent\textsf{16 December 2026}
+
+\begin{abstract}
+We give an exact uniform sampler for labeled normal magic squares of order $n$. It uses independent fair bits and has polynomial expected bit complexity in $n$, including all restarts. The same construction samples semimagic squares. We first count both classes asymptotically by Fourier inversion for a random permutation. A fourth cumulant contributes a factor $e^{-1}$ to both counts. The fraction of semimagic squares satisfying both diagonal constraints is asymptotic to $6/(\pi n^5)$. To sample, we choose subsets of prescribed sum, bias their order by the remaining line sums, and reserve swaps to repair the final rows and columns. Matching the swaps with marks in earlier rows and columns bounds the mean log probability ratio for every fixed output. A final rejection test removes the bias exactly.
+\end{abstract}
+
+\noindent A normal square uses each integer from $1$ to $N=n^2$ once in an $n\times n$ array. A semimagic square has every row and column sum equal to $n(N+1)/2$. A magic square satisfies the same condition on both main diagonals as well. Write $S_n,M_n$ for the respective counts. Positions are labeled, so rotations and reflections count separately when distinct.
 
 \begin{theorem}[Enumeration]\label{count}
 Let $\tau^2=N(N+1)/12$. As $n\to\infty$,
@@ -36,14 +45,24 @@ Let $\tau^2=N(N+1)/12$. As $n\to\infty$,
 \]
 \end{theorem}
 \begin{theorem}[Sampling]\label{sample}
-There exist fair-bit algorithms sampling exactly uniformly from either class, for every order with nonempty target, in $n^{O(1)}$ expected bit operations, including failures and restarts.
+For either class and every order $n$ for which it is nonempty, a randomized algorithm using independent fair bits terminates almost surely, returns each member with the same probability, and uses $n^{O(1)}$ expected bit operations, including failures and restarts.
 \end{theorem}
 
-\noindent The counting argument uses Fourier inversion on a random permutation. The central integral has a fourth cumulant correction of $-1$ in the logarithm. Away from the center we use independent exchanges of paired entries. In the delicate region with a few exceptional lines we combine exchanges with a sharp conditional Gaussian bound on the remaining cells.
+The complexity parameter is the order $n$. The constants in the proof are very large. In particular, the algorithm gives an asymptotic complexity bound with no practical crossover implied. Once one has a semimagic sampler, testing both diagonals and restarting already suffices for magic squares. By Theorem~\ref{count} the expected number of draws is $(\pi/6+o(1))n^5$. We also analyze both targets directly.
 
-The sampler uses random orders, auxiliary marks and reverse histories as in Mira [1]. Two changes improve the quasipolynomial bound in the earlier draft for magic squares. A rational approximation to a permutation tilt removes a harmonic loss within each line. Reserved swaps along two paths handle the last logarithmically many rows and columns. Early marks cancel their target-dependent multiplicities. A single capped test and an inverse Bernoulli factory then give exact uniformity.
+\paragraph{Previous estimates.}
+Pinn and Wieczerkowski \cite{pinn} used parallel tempering to estimate magic-square counts. Kitajima and Kikuchi \cite[discussion of Fig.~2]{kitajima} suggested from simulation that $-\log(M_n/N!)$ grows like $5n\log n$. Theorem~\ref{count} gives the more precise formula
+\[
+ \frac{M_n}{N!}\sim e^{-1} n (6/\pi)^n n^{-5n}.
+\]
+Indeed $2\pi n\tau^2=(\pi/6)n^5(1+n^{-2})$. In the same normalization, the final probability estimate on page~1 of Trump's note \cite{trump} has coefficient $0.185\,e^{7/10}$ in place of $e^{-1}$. Thus the value corresponding to his experimental $0.185$ is $e^{-17/10}=0.1826835\ldots$.
 
-\hh{1\quad A permutation estimate}
+Quist \cite[Sections 3--4]{quist} studies one line by a two-dimensional integral for the cardinality and sum of a random subset. Section~6 below needs a uniform upper bound of this kind for a changing population. Results on integer matrices with prescribed margins, such as \cite[Theorem 1]{cm}, allow repeated entries. Here the population is fixed and sampled without replacement. Our central integral follows the Gaussian and cumulant approach of \cite[Section 2]{bh}. Mathewson \cite[Sections 4 and 5.1]{mat} studies permutation energies and gives a local Gaussian heuristic for four constraints. We need a local estimate for $2n-2$ or $2n$ constraints. An isolated exceptional line requires a separate estimate, obtained by combining paired exchanges with Gaussian control of the remaining rectangle.
+
+\paragraph{Sampling strategy.}
+We adapt the random orders, early marks and reverse histories of Mira \cite[Sections 3--4]{mira} for Latin squares. The marks compensate in expectation for the number of ways to finish a fixed target. Here the final choices are swaps along two paths. A rational approximation to an exponential tilt on permutations controls the cumulative cost of ordering each subset. The resulting mean log ratio exceeds the log target count by at most $O(\log n)$. Because the actual proposal probabilities are computable rationals, a single cap suffices in place of the several scales of \cite[Lemma 6.1]{mira}. We use the inverse coin from that proof. No Latin-square enumeration or sampling theorem is assumed.
+
+\section{A permutation estimate}
 Put $\sigma^2=(N^2-1)/12$ and $x_a=(a-(N+1)/2)/\sigma$ for $1\le a\le N$. These standardized values have mean zero, variance one and $|x_a|\le2$. Consider more generally a uniform permutation of $m$ numbers $u_i$ of absolute value at most two, with population variance $v$. For real weights $b_i$ of sum zero put $Z=\sum b_i u_{\pi(i)}$, $B=\max |b_i|$, $P_j=\sum b_i^j$.
 For sufficiently small absolute $B$,
 \begin{align}
@@ -52,7 +71,7 @@ For sufficiently small absolute $B$,
 \end{align}
 Here $m\ge2$ and $\kappa_4(Z)=\E Z^4-3(\E Z^2)^2$. Subtracting the mean of arbitrary weights does not change the modulus.
 
-\emph{Proof.} The case $B=0$ is immediate. The function $F(z)=\E e^{zZ}$ is the permanent of $(e^{zb_i u_j})$ divided by $m!$. On $|z|\le c/B$ for a small absolute $c$, Barvinok's Theorem 1.3 [2] makes it zero-free. The branch $L=\log F$ with $L(0)=0$ has $\Re L(z)\le C|z|^2 P_2$. Indeed, expose positions in decreasing order of $|b_i|$. Given the past, the next martingale difference is the selected value minus its conditional mean, times $b_i$ minus the mean of later weights. Its conditional range has length at most $8|b_i|$, and the final difference vanishes. Hoeffding's lemma gives the bound. The real-part coefficient estimate for analytic functions on this disk now gives $|[z^j]L|\le C P_2(B/c)^{j-2}$ for $j\ge2$. This estimate also follows by integrating the nonnegative function $C(c/B)^2P_2-\Re L$ against the $j$th Fourier mode on the boundary. The variance follows from pair covariance $-v/(m-1)$. Only even terms contribute to $\Re L(\ii)$, proving both formulas. \hfill$\square$
+\emph{Proof.} The case $B=0$ is immediate. The function $F(z)=\E e^{zZ}$ is the permanent of $(e^{zb_i u_j})$ divided by $m!$. On $|z|\le c/B$ take $c=1/64$. Each entry differs from one by at most $e^{2c}-1<0.195$, so Barvinok's zero-free theorem \cite[Theorem 1.3]{bar} applies. We use the logarithmic Taylor method of \cite[Section 2]{bar}, with a bound depending on $P_2$. The branch $L=\log F$ with $L(0)=0$ has $\Re L(z)\le C|z|^2 P_2$. Indeed, expose positions in decreasing order of $|b_i|$. Given the past, the next martingale difference is the selected value minus its conditional mean, times $b_i$ minus the mean of later weights. Its conditional range has length at most $8|b_i|$, and the final difference vanishes. Hoeffding's lemma \cite{hoeff} gives the bound, with $C=8$. Indeed, for a centered variable in an interval of length $d$, the log moment generating function on the real axis has second derivative at most $d^2/4$, since this derivative is a variance under exponential tilting. Integrate twice, apply conditionally to each difference with real parameter $\Re z$, and use $|F(z)|\le F(\Re z)$. The real-part coefficient estimate for analytic functions on this disk now gives $|[z^j]L|\le C P_2(B/c)^{j-2}$ for $j\ge2$. This estimate also follows by integrating the nonnegative function $C(c/B)^2P_2-\Re L$ against the $j$th Fourier mode on the boundary. The variance follows from pair covariance $-v/(m-1)$. Only even terms contribute to $\Re L(\ii)$, proving both formulas. \hfill$\square$
 
 For $m=N$ and $u=x$ write $\mu_4=N^{-1}\sum x_i^4=9/5+o(1)$. Then
 \begin{equation}\label{cumul}
@@ -71,9 +90,9 @@ Subtract $3(N/(N-1))^2 P_2^2$. As a check, substituting $\mu_4=(9N^2-21)/(5(N^2-
  \kappa_4=-\frac{6N^2}{5(N-1)^2}P_4
  -\frac{6N(2N+3)}{5(N-1)^2(N+1)}P_2^2\qquad(N\ge4).
 \]
-Thus both contributions are negative for nonzero weights.
+Thus both contributions are negative for nonzero weights. This identity also follows from Mathewson \cite[Proposition 4.3, (17)]{mat}. For $A=bb^T$ the trace invariants $(\operatorname{tr} A)^2$ and $\operatorname{tr}(A^2)$ are both $P_2^2$, while $\sum A_{ii}^2=P_4$. Divide the variance of the raw quadratic form by $\sigma^4$ and subtract $2(\E Z^2)^2$.
 
-\hh{2\quad The central Fourier integral}
+\section{The central Fourier integral}
 Use $n-1$ row and $n-1$ column frequencies $\alpha_i,\beta_j$ on the circle $\R/(2\pi\mathbb Z)$, setting $\alpha_n=\beta_n=0$. Include $q=0$ or $2$ diagonal frequencies $\gamma,\eta$, omitted when $q=0$. Put $p=2n-2+q$ and
 \[
  t_{ij}=\alpha_i+\beta_j+\gamma\mathbf 1_{i=j}+\eta\mathbf 1_{i+j=n+1}.
@@ -98,7 +117,7 @@ Fix a small constant $\delta>0$. On the central box $\max|\theta_i|\le\delta/\si
  P_2/n\to2,\qquad P_4\to12
  \quad\text{in probability}.
 \]
-Indeed $P_2$ is a scaled chi-square with $p$ degrees of freedom. The fourth moment sum has expectation $3(1-1/N)^2\sum_i\Pi_{ii}^2\to12$ and variance $O(n^{-2}\sum_{ij}\Pi_{ij}^2)=O(1/n)$ by Gaussian pairings. Each coordinate of $\sigma\theta$ has variance $O(1/n)$ by inversion of $G$, so the box has Gaussian mass tending to one. Also $\PP(B>s)\le 2N e^{-cns^2}$.
+Indeed $P_2$ is a scaled chi-square with $p$ degrees of freedom. The fourth moment sum has expectation $3(1-1/N)^2\sum_i\Pi_{ii}^2\to12$ and variance $O(n^{-2}\sum_{ij}\Pi_{ij}^2)=O(1/n)$ by Gaussian pairings. In detail, the covariance of the fourth powers of two centered jointly Gaussian variables with variances $v_i,v_j$ and covariance $c_{ij}$ is $72v_iv_j c_{ij}^2+24c_{ij}^4$. Each coordinate of $\sigma\theta$ has variance $O(1/n)$ by inversion of $G$, so the box has Gaussian mass tending to one. Also $\PP(B>s)\le 2N e^{-cns^2}$.
 
 On $B\le n^{-2/5}$, the error in \eqref{four} is uniformly $o(1)$ since $P_2\le NB^2$. By \eqref{cumul} the fourth term tends to
 \[
@@ -106,7 +125,7 @@ On $B\le n^{-2/5}$, the error in \eqref{four} is uniformly $o(1)$ since $P_2\le 
 \]
 Nonpositivity gives bounded convergence of the ratio to the Gaussian on this region. On each remaining shell $s<B\le2s$ in the box, the upper bound from \eqref{four} drops the nonpositive term and weakens the Gaussian precision by a relative $O(s^4)$. Its integral relative to $J_q$ is at most $\exp(Cns^4)2N\exp(-cns^2)$, by rescaling the Gaussian. Choose $\delta$ small and sum dyadically from $n^{-2/5}$ to $8\delta$. The entire central contribution is $(e^{-1}+o(1))J_q$.
 
-\hh{3\quad Control outside the box}
+\section{Control outside the box}
 For a circle coordinate let $|t|_*$ denote distance to zero modulo $2\pi$ and set $d(t)=\min(1,\sigma |t|_*)$. For any prescribed collection of at most $c_0N$ disjoint cell pairs $(a,b)$, with $c_0>0$ sufficiently small, we have
 \begin{equation}\label{pairs}
  |\phi(t)|\le \exp\left(-c_1\sum_{(a,b)}d(t_a-t_b)^2\right).
@@ -117,7 +136,7 @@ Indeed, condition on unordered label pairs. Their independent orientations contr
 \]
 For $N|w|_*$ small use the quadratic expansion, on a compact interval away from zero use the strict sinc bound, and above a large constant use $|\sin(w/2)|\ge |w|_*/\pi$. The squared sine is always at most $C d(w)^2$. Removing at most $2c_0N$ labels therefore preserves a constant lower bound of the same form, and sampling distinct labels can only increase it. Expose the pairs successively and use $|\cos z|\le1-\sin^2 z/2$. The same estimate holds multiplied by any uniform bound for the modulus of the conditional characteristic function on the remaining cells, after the unordered pairs are exposed.
 
-Put $E=\min_z\sum_{ij}d(t_{ij}-z)^2$. A uniformly random set of $\lfloor c_0N\rfloor$ disjoint pairs has expected sum in \eqref{pairs} at least $cE$, by averaging over the first endpoint. Hence $|\phi|\le e^{-c'E}$. As $\log J_q=-5n\log n+O(n)$, the region $E>K n\log n$ is negligible for a sufficiently large fixed $K$.
+Put $E=\min_z\sum_{ij}d(t_{ij}-z)^2$. A uniformly random set of $\lfloor c_0N\rfloor$ disjoint pairs has expected sum in \eqref{pairs} at least $cE$, by averaging over the first endpoint. For each first endpoint $a$, the sum over the others is at least $E$ by taking $z=t_a$ in the minimum. Hence $|\phi|\le e^{-c'E}$. As $\log J_q=-5n\log n+O(n)$, the region $E>K n\log n$ is negligible for a sufficiently large fixed $K$.
 
 Suppose now $E\le K n\log n$. Fix a constant $\epsilon>0$ much smaller than $\delta$, to be chosen below. Except for $O_\epsilon(n\log n)$ off-diagonal cells, $d(t_{ij}-z)\le\epsilon$ at a minimizing $z$. Discard rows and columns with more than $n/4$ exceptions each, leaving index sets $I,J$ of sizes $a,b=n-O_\epsilon(\log n)$, respectively. Any two retained rows share a nonexceptional column off both diagonals, and similarly for columns. Take a finite cover by all possible retained sets and choices of anchors. Within one such chart, change anchors by subtracting a retained row frequency and a retained column frequency from their respective families, with each new anchor set to zero. This preserves Haar measure by an invertible integral change of coordinates and leaves the integrand unchanged since the total centered label sum vanishes. All retained coordinates now have absolute representatives $\le2\epsilon/\sigma$.
 
@@ -141,8 +160,8 @@ With one anchor per side the determinant of $Q$ is $b^{a-1}a^{b-1}/(ab)$. Integr
 \]
 The determinant ratio and missing $O_\epsilon(\log n)$ coordinates cost $\exp(O_\epsilon(\log^2 n))$. The number of choices of discarded indices and anchors has the same bound. The quadratic estimate is independent of which pairs were used. Choosing $\epsilon$ small enough in terms of $\delta$ makes this negligible. This proves Theorem~\ref{count} by Fourier inversion and multiplication by $N!$.
 
-\hh{4\quad How to handle the last lines}
-The target can be either class. We call its size $U$. We test diagonals only when requested, after all rows and columns are complete. Both counts have logarithms within $O(\log n)$ of
+\section{How to handle the last lines}
+The target can be either class. We call its size $U$. We test diagonals only when requested, after all rows and columns are complete. This section defines one proposal. Section~5 gives its likelihood ratio relative to a reverse experiment. Sections~6--8 estimate the two costs per line, and Section~9 specifies when to accept a proposal. Both counts have logarithms within $O(\log n)$ of
 \[
  A_n=\log N!+\log n-(n-1)\log(2\pi n\tau^2).
 \]
@@ -150,9 +169,9 @@ All logarithms are natural unless specified. We use an intentionally conservativ
 \[
  \ell=\lceil\log_2(2n)\rceil,\qquad K=2^{200}\ell,\qquad B=2K(K-1).
 \]
-For $n<K^{10}$ use permutation rejection, treating order one directly and excluding the empty order two. These orders form a finite set. The proof concerns $n\ge K^{10}$. This choice illustrates existence and has no practical crossover. Only $K=\Theta(\log n)$ with sufficiently large coefficient is important.
+For $n<K^{10}$ one may enumerate the permutations of $[N]$ and choose a uniform member of the target list, reporting emptiness if needed. In particular order one is immediate and at order two equality of the first row and first column would force two entries to coincide. These orders form a finite set since $K=O(\log n)$. The proof concerns $n\ge K^{10}$. This choice illustrates existence and has no practical crossover. Only $K=\Theta(\log n)$ with sufficiently large coefficient is important.
 
-Choose independent random row and column orders uniformly and use their ranks as indices. The first $B$ indices of each type are early, the last $K$ terminal. Step through a row then a column of each rank up to $n-K$. A single step, after transposing if needed, fills one row of a rectangle of size $r\times k$ with $r=k$ or $k+1$. The last $K\times K$ rectangle will be filled by an unconstrained uniform permutation. To restore all its line sums, we leave some previously assigned entries open to swaps.
+Choose independent random row and column orders uniformly and use their ranks as indices. The first $B$ indices of each type are early, the last $K$ terminal. Step through a row then a column of each rank up to $n-K$. Ignoring preassigned marks for the moment, a step, after transposing if needed, fills one row of a rectangle of size $r\times k$ with $r=k$ or $k+1$. The last $K\times K$ rectangle will be filled by an unconstrained uniform permutation. To restore all its line sums, we leave some previously assigned entries open to swaps.
 
 \textbf{Pairs for the finish.} Join consecutive terminal rows in a path. For each of the $K-1$ edges reserve $K$ pairs, one pair in each of $K$ distinct early columns, using both endpoint rows. Use disjoint blocks of early columns for different edges. This gives $K-1$ vertical groups. Transpose the recipe on terminal columns and early rows to give $K-1$ horizontal groups. All paired cells are distinct. At most $2K$ pairs touch any one terminal line. Swapping inside a vertical pair preserves its early column sum while transferring a signed difference between terminal rows. The horizontal pairs have the transposed property.
 
@@ -162,7 +181,7 @@ For a group of oriented values $(u_i,v_i)_{1\le i\le K}$, put
 \[
  W(u,v)=\#\{z\in\{0,1\}^K:\ \textstyle\sum_i z_i(v_i-u_i)=0\}.
 \]
-A zero mark always works. An early copy is filled by a uniform triple $(u,v,z)$ satisfying this equality with $u_i,v_i\in[N]$, initially allowing repetition. Assign its actual entries in the order $(u_i,v_i)$ and record $z$ without swapping. Use independent triples on the $g=2(K-1)$ early copies. If any of the $h=2Kg$ labels repeat, fail the entire trial. Do not condition on surviving. A dynamic program over pair number and signed partial sum in $[-KN,KN]$ counts the triples and samples one by tracing back. At each step one can list all $2N^2$ possibilities. Let $Z$ denote its total for a single copy.
+Here $u_i$ is the entry at the first endpoint and $v_i$ at the second. The all-zero mark always works. An early copy is filled by a uniform triple $(u,v,z)$ satisfying this equality with $u_i,v_i\in[N]$, initially allowing repetition. Assign its actual entries in the order $(u_i,v_i)$ and record $z$ without swapping. Use independent triples on the $g=2(K-1)$ early copies. If any of the $h=2Kg$ labels repeat, fail the entire trial. Do not condition on surviving. A dynamic program over pair number and signed partial sum in $[-KN,KN]$ counts the triples and samples one by tracing back. At each step one can list all $2N^2$ possibilities. Let $Z$ denote its total for a single copy.
 
 \begin{lemma}\label{mark}
 $Z/(2^K N^{2K})\le 2^{10}/(N\sqrt K)$.
@@ -181,8 +200,8 @@ with all other invalid or initial states zero. Trace back proportionally to coun
 
 \textbf{Finish.} Permute all remaining labels uniformly on the terminal square. The deficits of terminal rows sum to zero, since all nonterminal row sums are already correct. So do the deficits of terminal columns. For each edge between terminal rows $e$ and $e+1$, the required increase of row $e$ from that edge is the sum of deficits of terminal rows $1$ through $e$. This is necessary by summing over the cut, and sufficient by differencing consecutive prefix sums. Choose a uniform mask of swaps giving this transfer on its vertical group, failing if no mask works. Use the analogous rule independently for horizontal groups. These choices use signed subset-sum tables. Perform the swaps, restore the physical locations and test all requested constraints. The order of the rows and columns matters here because the diagonals refer to the original labels.
 
-\hh{5\quad Reverse histories and the cancellation identity}
-For a fixed labeled target $s$, draw the two uniform orders. At each early copy choose an independent uniform valid zero mark for its values in $s$. For every reserved pair independently toss a fair coin and undo the swap if heads. This gives the provisional array. The provisional values along each nonterminal line have the same sum as before. Indeed a swap either acts within that line or misses it. The two possible types of swap involve distinct cells. Every early and middle subset is therefore feasible, and all terminal masks for reversing the undo operations are feasible. No counting of other targets is needed.
+\section{Reverse histories and the cancellation identity}
+For a fixed labeled target $s$, draw the two uniform orders. At each early copy choose an independent uniform valid zero mark for its values in $s$. For every reserved pair independently toss a fair coin and undo the swap if heads. This gives the provisional array. In particular a provisional square need not have correct diagonals or correct terminal sums. The provisional values along each nonterminal line have the same sum as before. Indeed a swap either acts within that line or misses it. The two possible types of swap involve distinct cells. Every early and middle subset is therefore feasible, and all terminal masks for reversing the undo operations are feasible. No counting of other targets is needed.
 
 Use orders, early marks, and the swap masks as the history $\omega$ at the output. Together with $s$ they determine every actual forward choice, including the provisional entries. The conditional ordering algorithm below uses a fixed position order and has positive rational probabilities for all permutations. Random bits internal to a choice are integrated out. The successful forward atoms $Q(s,\omega)$ and reverse atoms $R_s(\omega)$ have precisely the same support.
 
@@ -195,11 +214,17 @@ For a step let $p$ be the probability that an unconditioned uniform subset of th
  +g\log\frac{Z}{2^K N^{2K}}
  +\sum_{e=1}^g(\log W_e^1-\log W_e^0). \label{cost}
 \end{align}
-Here $(N)_h$ denotes the falling factorial. In fact the marked triples cost $Z^g$ in the inverse forward probability, the ordinary ordered subsets and terminal permutation give $(N-h)!$ times the line factors, and the masks give $\prod W_e^1$. The reverse factors after canceling the orders are $2^{-Kg}/\prod W_e^0$. This proves \eqref{cost}. The correction for distinct labels is at most $h^2/N$ in the logarithm.
+Here $(N)_h$ denotes the falling factorial. In fact the marked triples cost $Z^g$ in the inverse forward probability, the ordinary ordered subsets and terminal permutation give $(N-h)!$ times the line factors, and the masks give $\prod W_e^1$. The reverse factors after canceling the orders are $2^{-Kg}/\prod W_e^0$. This proves \eqref{cost}. In particular, to evaluate $T$ one can use the rational formula
+\[
+ T=(N-h)!\left(\frac{Z}{2^K}\right)^g
+    \prod_{\text{steps}}\frac{p}{k_0!\,q_{\rm ord}}
+    \prod_{e=1}^g\frac{W_e^1}{W_e^0},
+\]
+where the step product runs over early and middle lines, $k_0$ is the number of holes filled at that step and $q_{\rm ord}$ is the actual conditional probability of their order given the subset. In either direction we recover these numbers by replaying the provisional entries in the prescribed order. The correction for distinct labels is at most $h^2/N$ in the logarithm since $h<N/2$ and $-\log(1-t)\le2t$ on $[0,1/2]$.
 
 For each fixed $s$, the random line orders give the same marginal law for the values of an early copy and its corresponding reserved group. This uses identical shapes, without any exchangeability hypothesis on $s$. Thus the last sum in \eqref{cost} has expectation zero. In particular, groups on which many swaps preserve the sum do not require an anticoncentration estimate on the target. It is enough to bound the independent-label quantity in Lemma~\ref{mark}.
 
-\hh{6\quad The cost of selecting a subset}
+\section{The cost of selecting a subset}
 At a middle step under the reverse law write $X=(x_{ij})$ for the fixed standardized target after any transpose. Every row and column has mean zero, the grand second moment is one and the grand third moment zero. The remaining index sets $I,J$ are independent uniform subsets of sizes $r,k$. Let $A$ be the raw labels on this rectangle, of size $m=rk$. These are precisely the unused labels in the reverse construction. The next row $i$ is uniform in $I$. Write
 \[
  a_i=\av_{j\in J}x_{ij},\quad
@@ -207,7 +232,7 @@ At a middle step under the reverse law write $X=(x_{ij})$ for the fixed standard
  v=\av_{I\times J}(x_{ij}-\mu)^2,\quad
  u=\av_{I\times J}(x_{ij}-\mu)^3 .
 \]
-Here and below $\av$ is an arithmetic average. The subset sum on the target corresponds to centered standardized sum $k d_i$.
+Here and below $\av$ is an arithmetic average. This assertion about $A$ uses the fact that every reserved pair lies in an early line. The provisional rearrangement therefore leaves the unfilled rectangle untouched. The subset sum on the target corresponds to centered standardized sum $k d_i$.
 \begin{lemma}\label{subset}
 For $k\ge K$,
 \[
@@ -217,7 +242,7 @@ For $k\ge K$,
 \begin{proof}
 We give details since a constant factor per line would cost an exponential in $n$. For any fixed bounded array, its sample rectangle average differs from its full mean by a variable with tail $C\exp(-ckt^2)$ at deviation $t$. First sample the rows using the full row averages, then sample columns conditional on these rows. At either step the martingale of the sample average has increments of range $O(1/k)$ by exchanging two choices in a random order. The same bound applies to $a_i$ for a selected row. Consequently $d_i,\mu,v-1,u$ have $L^j$ norms $O_j(k^{-1/2})$ for every fixed $j$.
 
-With failure probability $O(n^{-10})$, $v\ge1/2$, $|d_i|$ is smaller than a sufficiently small constant, and for a fixed small $\rho>0$,
+Except on an event of probability $O(n^{-10})$, $v\ge1/2$, $|d_i|$ is smaller than a sufficiently small constant, and for a fixed small $\rho>0$,
 \begin{equation}\label{gap}
  \sup_{\rho/\sigma\le |t|\le\pi}\left|m^{-1}\sum_{a\in A}e^{\ii ta}\right|\le1-c_\rho .
 \end{equation}
@@ -233,7 +258,7 @@ where $s_0$ is the required raw sum. The exponent is at most
 \[
  -kd_i^2/(2v)+O(k|u||d_i|^3+k d_i^4)
 \]
-by $\log(1+x)\le x$ and expansion through degree three. The denominator is $(2\pi k)^{-1/2}(1+O(1/k))$ by Stirling since $p_0=O(1/k)$.
+by $\log(1+x)\le x$ and expansion through degree three. The denominator is $(2\pi k)^{-1/2}(1+O(1/k))$ by Stirling with remainder \cite[(1)--(2)]{rob} since $p_0=O(1/k)$.
 
 For clarity, a uniform upper bound for the joint atom is
 \begin{equation}\label{joint}
@@ -258,7 +283,7 @@ Combining gives
  \log p\le-\log(\sigma\sqrt{2\pi k})-\tfrac12\log v-\frac{k d_i^2}{2v}
  +O(1/k+|d_i u|+d_i^2+k|u||d_i|^3+kd_i^4).
 \]
-The error has expectation $O(1/k)$. In taking upper expectations on the exceptional event use only $\log p\le0$ and extend the bounded polynomial terms below to the whole space at negligible cost.
+The error on this event has expectation $O(1/k)$ by the moment bounds and H\"older's inequality. In taking upper expectations on the exceptional event use only $\log p\le0$ and extend the bounded polynomial terms below to the whole space at negligible cost.
 
 We have $\E(v-1)=-\E\mu^2=O(1/k)$ and $\E(v-1)^2=O(1/k)$, so the log variance term costs $O(1/k)$. Moreover
 \[
@@ -285,7 +310,7 @@ At an early step let $k_0$ be the actual number of holes in the line. Then $n-2B
 \end{equation}
 Indeed deleting $O(nB)$ labels changes the variance from one by $O(B/n)$ and the raw characteristic function by $O(B/n)$ uniformly. Apply the joint atom estimate \eqref{joint} with $\lambda=0$, $p_0=k_0/m_0$, and divide by the binomial size probability. The estimate is uniform in the required sum, including after the provisional swaps. All $2B$ early steps together cost only $O(B^2/n)$ beyond their main terms.
 
-\hh{7\quad Ordering without a harmonic loss}
+\section{Ordering without a harmonic loss}
 In a middle step the subset has been selected. Its standardized entries are $x_1,\ldots,x_k$ in any listing. For each perpendicular line $j$ let $b_j$ be the required mean in standardized units of its $r$ unfilled positions, computed from the provisional entries. Set $b^\circ_j=b_j-\bar b$. As a reference distribution on bijections use
 \[
  \PP_b(\pi)=\frac{\exp(\sum_j b_j x_{\pi(j)})}
@@ -303,7 +328,7 @@ Fix the order of positions. Candidate weights at the next position are $e^{b_j x
 \]
 This estimate includes arbitrarily short suffixes. Sizes zero and one can be treated directly. To evaluate the Taylor polynomial, expand moments up to order eleven. For each ordered tuple of positions, sum over injective images of its distinct indices, dividing by the corresponding falling factorial. Then take the truncated formal logarithm. All products of fields and standardized labels are rational, including after centering, with polynomial bit lengths.
 
-Approximate the exponential of each computed candidate log weight with relative error $\le k^{-3}$ by a positive rational. For instance, divide its argument by a power of two to put it in $[-1/2,1/2]$, use a Taylor polynomial with relative error at most $k^{-3}$ divided by four times that power, and undo the scaling by squaring. The original argument is polynomially bounded and the power can be taken polynomial. Rational sizes stay polynomial. Normalize the resulting rational weights exactly and sample from them. Each step incurs $O(k^{-3})$ log error after normalization. Their product has even $O(k^{-2})$ log error. Crucially, it is the \emph{actual rational} product that is used in \eqref{cost}.
+Approximate the exponential of each computed candidate log weight with relative error $\le k^{-3}$ by a positive rational. For instance, divide its argument by a power of two to put it in $[-1/2,1/2]$, use a Taylor polynomial with relative error at most $k^{-3}$ divided by four times that power, and undo the scaling by squaring. The original argument is polynomially bounded and the power can be taken polynomial. Rational sizes stay polynomial. To see this explicitly, one can take the least power of two $P\ge1$ for which the divided argument has absolute value at most $1/2$. Truncating at degree $j$ gives relative error at most $e\,2^{-j-1}/(j+1)!$ before raising to the power $P$, so $j=O(\log k)$ suffices. Raising a rational to this power multiplies its bit length by at most $P$. Normalize the resulting rational weights exactly and sample from them. Each step incurs $O(k^{-3})$ log error after normalization. Their product has even $O(k^{-2})$ log error. Crucially, it is the \emph{actual rational} product that is used in \eqref{cost}.
 \end{proof}
 
 The computations can also be organized using only partitions of integers up to eleven. For a partition $\lambda$ of $j$ with $l$ parts and multiplicities $m_d$, put $D_\lambda(x)=\sum_{i_1,\ldots,i_l\ \rm distinct}\prod_t x_{i_t}^{\lambda_t}$. Then
@@ -315,12 +340,12 @@ The computations can also be organized using only partitions of integers up to e
 \]
 Group ordered index tuples by their equality partition to see this. Each $D$ follows from ordinary power sums by separating the first index and subtracting its possible collisions with the remaining distinct indices. This is the version used in the finite ordering checks.
 
-\hh{8\quad Mean log gain at a fixed target}
+\section{Mean log gain at a fixed target}
 We return to the notation of Section 6. Let $y_j$ be the true target mean on the remaining rows of column $j$. In the reverse experiment
 \[
  b_j=y_j+\Delta_j/r .
 \]
-Only the $K$ terminal columns can have nonzero $\Delta_j$. In a transposed step the same assertion holds with rows and columns exchanged. In both cases the remaining labels and the required sum of the line being filled are unchanged, since the swaps are outside the unfilled rectangle and the removed line is nonterminal.
+More explicitly, $\Delta_j$ is the sum of the target entries minus the provisional entries on the already filled part of column $j$, in standardized units. Only the $K$ terminal columns can have nonzero $\Delta_j$. In a transposed step the same assertion holds with rows and columns exchanged. In both cases the remaining labels and the required sum of the line being filled are unchanged, since the swaps are outside the unfilled rectangle and the removed line is nonterminal.
 
 \textbf{Two conditioning facts.} First, given $I,J$, the order of the early rows, the terminal column list and the relevant fair swap bits, the next row $i$ is uniform in $I$. This conditioning determines $b$ but does not expose the terminal row list. The only swaps affecting $b$ are between terminal columns in early rows. Thus the assertion follows from independent uniform orders, and applies with the roles reversed at a column step. Marginalizing out the early marks is valid since their reverse laws are normalized separately.
 
@@ -367,10 +392,12 @@ Conditional on $J$, the product $(B_{IJ}-B_{[n],J})y_j^2$ has expectation $O(r^{
 \]
 Since $P_2(y)\le\sum y_j^2$, this bounds the quadratic cost. The cubic term has expectation $O(1/k)$ by Cauchy--Schwarz. In fact $\|P_3(y)\|_2=O(k^{-1/2})$ by sixth moments, and $\|\av_{i\in I}u_i\|_2=O(k^{-1/2})$. To see the latter, the average raw third moment has this bound by rectangle concentration and the global symmetry. Centering changes the row moment by at most a constant times $|a_i|$, whose second moment is $O(1/k)$.
 
-Finally put $e=b-y$. Averaging first over $i$, the change of the linear term is $\sum e_j(y_j-\mu)$. In absolute expectation this costs $O(K^{3/2}/k^{3/2})$ by Cauchy--Schwarz on the $K$ affected positions using \eqref{ybound}. Indeed each such position has $\|e_j\|_2=O(\sqrt K/k)$ and $\|y_j-\mu\|_2=O(1/\sqrt k)$. The change of $P_2$ is bounded by twice the absolute cross term plus $\sum e_j^2$, and $v_i$ is bounded. For the cubic term one may use the same Cauchy--Schwarz argument as for $y$, since $P_3(b)$ is fixed in the first conditioning above and satisfies the same sixth-moment estimate. This proves the lemma.
+Thus the expected linear gain with $y$ is $1-k/n+O(1/k)$ while its expected quadratic cost is at most $(1-k/n)/2+O(1/k)$.
+
+Finally put $e=b-y$. Averaging first over $i$, the change of the linear term is $\sum e_j(y_j-\mu)$. In absolute expectation this costs $O(K^{3/2}/k^{3/2})$ by Cauchy--Schwarz on the $K$ affected positions using \eqref{ybound}. Indeed, condition only on the column order for these norm bounds. Each affected position has $\|e_j\|_2=O(\sqrt K/k)$ and $\|y_j-\mu\|_2=O(1/\sqrt k)$. The change of $P_2$ is bounded by twice the absolute cross term plus $\sum e_j^2$, and $v_i$ is bounded. For the cubic term one may use the same Cauchy--Schwarz argument as for $y$, since $P_3(b)$ is fixed in the first conditioning above and satisfies the same sixth-moment estimate. This proves the lemma.
 \end{proof}
 
-\hh{9\quad Summation and exact sampling}
+\section{Summation and exact sampling}
 Use the reference line contribution
 \[
  F(k)=-\log(\sigma\sqrt{2\pi k})-(1-k/n).
@@ -382,14 +409,14 @@ By Lemmas~\ref{subset} and \ref{gain}, each middle step has expected $\log p-G$ 
 \]
 the total excess is $O(\log n)$. By \eqref{early} the early steps contribute their reference terms at the original rectangle lengths with error $O(B^2/n)$.
 
-A full alternating sequence would have lengths $n$ once and $1,\ldots,n-1$ twice. Stopping at the terminal rectangle omits $K$ once and $1,\ldots,K-1$ twice. Lemma~\ref{mark} charges $g=2K-2$ terms each at most $-\log(N\sqrt K)+O(1)$. Each is at most $F(k)+O(1)$ for any omitted length $k\le K$. The single uncharged term costs $O(\log n)$, and $g=O(\log n)$. Hence \eqref{cost} gives, uniformly in the target,
+For clarity, if $d$ rows and $d$ columns remain before a round, the two lengths are $d$ and $d-1$. A full alternating sequence (omitting the empty step) would have lengths $n$ once and $1,\ldots,n-1$ twice. Stopping at the terminal rectangle omits $K$ once and $1,\ldots,K-1$ twice. Lemma~\ref{mark} charges $g=2K-2$ terms each at most $-\log(N\sqrt K)+O(1)$. Each is at most $F(k)+O(1)$ for any omitted length $k\le K$. The single uncharged term costs $O(\log n)$, and $g=O(\log n)$. Hence \eqref{cost} gives, uniformly in the target,
 \begin{align}
  \E_{R_s}\log T
  &\le\log N!-(2n-1)\log(\sigma\sqrt{2\pi})-\log(n!)
        +\tfrac12\log n-(n-1)+O(\log n)\notag\\
  &=A_n+O(\log n).\label{goal}
 \end{align}
-The last equality uses Stirling and $\tau^2/\sigma^2=N/(N-1)$. The log estimate itself is independent of the enumeration theorem.
+Here the reference lengths sum to $n^2$ and their product is $(n!)^2/n$. The last equality uses Stirling and $\tau^2/\sigma^2=N/(N-1)$. The log estimate itself is independent of the enumeration theorem.
 
 Use an integer $H$ satisfying $\log H\ge1+\sup_s\E_{R_s}\log T$ and $H/U=n^{O(1)}$. For example, with the slack of Section 10 use
 \[
@@ -398,24 +425,31 @@ Use an integer $H$ satisfying $\log H\ge1+\sup_s\E_{R_s}\log T$ and $H/U=n^{O(1)
 \]
 where $\pi_n$ is a positive rational lower approximation to $\pi$ within $n^{-2}$, obtainable by the alternating arctangent series. Only polynomial bit length is required. Theorem~\ref{count} is used for the bound on $H/U$.
 
-The ratio $T$ may be below one. After canceling the order probabilities, reverse atoms have mass at least $2^{-2Kg}$, whereas forward atoms have mass at most one. Thus $\log(H/T)\le L$ with $L=2+\lceil\log_2 H\rceil+2Kg$. Put
+We do not need to assume $T\ge1$. After canceling the order probabilities, reverse atoms have mass at least $2^{-2Kg}$, whereas forward atoms have mass at most one. Thus $\log(H/T)\le L$ with $L=2+\lceil\log_2 H\rceil+2Kg$. Put
 \[
  f_s=\E_{R_s}\min(1,H/T).
 \]
-Since $\min(1,e^t)\ge t/L$ for $t\le L$, we get $f_s\ge 1/L$. Accept a successful forward trial provisionally with bias $\min(1,T/H)$. Its mass at $s$ is exactly
+Apply $\min(1,e^t)\ge t/L$ for $t\le L$ to $t=\log(H/T)$. Its mean is at least one under $R_s$, so $f_s\ge 1/L$. Accept a successful forward trial provisionally with bias $\min(1,T/H)$. Its mass at $s$ is exactly
 \[
  \sum_\omega Q(s,\omega)\min(1,T/H)= f_s/H.
 \]
-One fresh reverse history and a rational coin simulate an $f_s$-coin. An independent test with bias $b/f_s$, $b=1/(16L)$, makes the output mass $b/H$ at every target.
+To simulate an $f_s$-coin, draw a fresh history from $R_s$, evaluate its own ratio $T$ by Section~5, and return a coin of bias $\min(1,H/T)$. Use independent histories for every call. An independent test with bias $b/f_s$, $b=1/(16L)$, makes the output mass $b/H$ at every target.
 
-For completeness, here is the inverse test, using the multiplier change of Huber [3] as in [1, Section 6]. Start a walk at height one, multiplier $D=1$, stage $l=0$. The upper barrier is $m_l=32\cdot2^l$ and $a_l=1+2^{-l-2}$. At positive heights below the barrier, race coins of biases $Db$ and $f_s$ by repeatedly choosing a fair side and tossing that coin until it succeeds. Move down if the first side wins and up otherwise. At zero pass the test. At the upper barrier continue with probability $a_l^{-m_l}$, otherwise fail. On continuation multiply $D$ by $a_l$, keep the height and advance a stage.
+We give the inverse test explicitly. This is the final walk in Mira's proof of \cite[Lemma 6.1]{mira}, with $b,f_s$ as the two initial coin biases. The barrier uses Huber's multiplier kernel \cite[Lemma 2, $K_{2,\alpha}$]{huber} with $\alpha=a_l^{m_l}$. Start a walk at height one, multiplier $D=1$, stage $l=0$. The upper barrier is $m_l=32\cdot2^l$ and $a_l=1+2^{-l-2}$. At positive heights below the barrier, race coins of biases $Db$ and $f_s$ by repeatedly choosing a fair side and tossing that coin until it succeeds. Move down if the first side wins and up otherwise. At zero pass the test. At the upper barrier continue with probability $a_l^{-m_l}$, otherwise fail. On continuation multiply $D$ by $a_l$, keep the height and advance a stage.
 
-Indeed $D<2$, so $\rho=Db/f_s\le1/8$. The down probability is $\rho/(1+\rho)$. The value $\rho^{\rm height}$ is a bounded martingale, including at continuation decisions if failure has value zero. The upward drift is bounded below, so each stage uses $O(m_l)$ expected steps by stopping at the barrier, zero or a finite time and then taking a limit. Continuation has probability at most $e^{-6}$. Each race has expected $O(L)$ tosses and the rational multiplier has $O((l+1)^2)$ bits. Simulate continuation by up to $m_l$ independent $1/a_l$ coins. The geometric tail in $l$ absorbs $2^l$ times any polynomial in $l+1$, proving polynomial expected work and almost sure termination. Bounded convergence gives pass probability $b/f_s$.
+Indeed $D\le\exp(\sum_{l\ge0}2^{-l-2})=e^{1/2}<2$, so $\rho=Db/f_s\le1/8$. The down probability is $\rho/(1+\rho)$. The value $\rho^{\rm height}$ is a bounded martingale, including at continuation decisions if failure has value zero. In particular the expected value on reaching a barrier is preserved because $a_l^{-m_l}(a_l\rho)^{m_l}=\rho^{m_l}$. The upward drift between barriers is at least $7/9$, so each stage uses $O(m_l)$ expected steps by stopping at the barrier, zero or a finite time and then taking a limit. Continuation has probability at most $e^{-6}$. Each race has expected $O(L)$ tosses and the rational multiplier has $O((l+1)^2)$ bits. Simulate continuation by up to $m_l$ independent $1/a_l$ coins. The geometric tail in $l$ absorbs $2^l$ times any polynomial in $l+1$, proving polynomial expected work and almost sure termination. Bounded convergence gives pass probability $b/f_s$.
 
-All mask counts, subset counts, ordering probabilities and history ratios have polynomial bit length. Exact integer choices use fair bits by binary rejection. The expected work per trial is polynomial, and the probability of returning any target is $Ub/H$. Independent restarts therefore give polynomial expected total bit work and terminate almost surely. This conclusion allows correlation of work and success within each trial. It proves Theorem~\ref{sample}.
+\paragraph{Complete algorithm.}
+Use the finite case of Section~4 when applicable. Otherwise compute $H,L,b$ and repeat the following trial with independent bits.
+\begin{enumerate}
+\item Run Section~4 with the ordering rule of Section~7. Restart on any failure, including a failed diagonal test if the target is magic.
+\item At a candidate $s$ compute $T$ from its forward history. Restart unless a coin of bias $\min(1,T/H)$ succeeds.
+\item Run the inverse test for this $s$, using fresh reverse experiments. Return $s$ on success and restart on failure.
+\end{enumerate}
+All mask counts, subset counts, ordering probabilities and history ratios have polynomial bit length. For instance a subset count is bounded by $2^N$ and a marked count by $(2N^2)^K$. Products of a polynomial number of rational factors can be stored with at most the sum of their bit lengths up to constant factors. Exact integer choices use fair bits by binary rejection. The expected work per trial is polynomial, and the overall success probability of one trial is $Ub/H$. Independent restarts therefore give polynomial expected total bit work and terminate almost surely. Indeed the event of starting trial $j$ depends only on earlier trials. If $C$ is the work in one trial, the expected total work is $\sum_{j\ge1}(1-Ub/H)^{j-1}\E C=H\E C/(Ub)$. It proves Theorem~\ref{sample}.
 
-\hh{10\quad Parameter bounds}
-This section supplies deliberately loose margins for a fully specified theoretical choice. Alternatively, the existence result follows by taking sufficiently large fixed multiples of $\ell$ in $K$ and in $\log_2 H-A_n/\log 2$, by \eqref{goal}. The finite fallback is decided before computing $H$. No error tolerance is passed to the final Bernoulli test.
+\section{Parameter bounds}
+This section supplies deliberately loose margins for a fully specified theoretical choice. Alternatively, the existence result follows by taking sufficiently large fixed multiples of $\ell$ in $K$ and in $\log_2 H-A_n/\log 2$, by \eqref{goal}. The finite fallback is decided before computing $H$. The explicit bounds below concern only the uniform upper estimate on $\E\log T$. A lower bound on $U$ with an effective threshold is unnecessary, since $U$ enters only the asymptotic running time. No error tolerance is passed to the final Bernoulli test.
 
 \textbf{Rectangle and Fourier estimates.} Here $k\ge K\ge2^{200}$ and $n\ge K^{10}$. In the proof of Lemma~\ref{subset}, for entries bounded by eight, the two sampling steps and the martingale range estimate give a tail at most $4\exp(-kt^2/512)$ for a deviation $t$. The same bound works for a single line. Set $\rho=2^{-10}$. For $|t|\ge\rho/\sigma$ the full characteristic function has gap at least $2^{-26}$ from one in modulus. For $N|t|\le4$ this follows from the squared-modulus estimate of Lemma~\ref{mark}, and otherwise from $\pi/4$. A grid of mesh $2^{-34}/N$, testing real and imaginary errors at $2^{-32}$, gives \eqref{gap} with $c_\rho=2^{-28}$. Also test $|a_i|,|\mu|\le2^{-9}$ and the rectangle second moment within $1/4$ of one. A union bound over fewer than $2^{40}N$ tests gives failure probability below $n^{-10}$, since $K=2^{200}\ell$. In particular $|\lambda|\le2^{-7}$ on success. For early steps, deletion of at most $2nB+h$ labels changes any of the full averages of modulus at most eight by at most $100B/n$.
 
@@ -435,17 +469,17 @@ The last estimate uses $|u_i-\av_j x_{ij}^3|\le20|a_i|$. The absolute change in 
 
 Finally $\sum_{k=K}^n k^{-3/2}\le3/\sqrt K$, $\sum_{k=K}^n k^{-2}\le2/K$, and $\sum_{k\le n}1/k\le1+\log n$. The missing line and the constant in Lemma~\ref{mark} cost at most $32(K+\ell)$ in the comparison with the full sequence. The Stirling difference in \eqref{goal} is bounded by $32\ell$. With $B^2/n\le4K^{-6}$ these estimates give $\E\log T\le A_n+2^{520}\ell$. This is smaller than $\log H-1$. The exponent in $H$ is chosen for slack only.
 
-\hh{11\quad Audit and finite checks}
-The first three sections rederive the enumeration rather than using estimates from sampling. The checks that most affect the answer are as follows.
+\section{Audit and finite checks}
+The following points distinguish the estimates needed for the count from those needed for the sampler.
 
 \begin{itemize}
 \item The variance on the centered subspace is $\tau^2=N\sigma^2/(N-1)$. The two anchors leave $2n-2$ constraints before the diagonals. The two diagonal vectors have centered inner product zero for odd orders and $-1$ for even orders. There is no extra lattice factor for $n\ge5$. The Smith form of the matrix of cell-vector differences gives index three at order three and index two at order four for the magic constraints. These exceptions explain why the argument comparing rows off both diagonals needs a size assumption.
 \item The two exact fourth-cumulant coefficients give respectively $-3/5$ and $-2/5$ after dividing by $24$ and taking the Gaussian limit. Ignoring the dependence between different draws would lose the second term.
 \item The global exchange bound alone does not handle an isolated exceptional line. The conditional estimate on $D$ must be uniform in the exposed pairs. Its determinant loss is subexponential and the extra Gaussian precision loss can be made smaller than the exchange gain. The choice of charts depends on frequencies, never on the random labels.
-\item The earlier one-scale correction used $T\ge1$. With the marks it suffices to use a weaker bound. The lower bound $2^{-2Kg}$ in Section 9 replaces it. Approximation occurs only in the design of a proposal with exactly computable rational atoms.
+\item The inverse test uses only $T\ge 2^{-2Kg}$. This follows from the two mask factors in the reverse probability, even without a lower estimate on the number of line completions. Approximation occurs only in the design of a proposal with exactly computable rational atoms.
 \end{itemize}
 
-The script \texttt{audit\_polynomial.py} checks both cumulant coefficients symbolically, fifteen permutation examples, the Gram determinants and integral lattice indices for orders three through twelve, twelve early-copy normalizers, 16,512 mask configurations, and fifty forward/reverse likelihood identities. The latter tests use simple positive rational ordering laws to isolate the accounting. For a fixed order-six magic square, all $6!^2$ order pairs give the following counts for one group of each type with $K=2$.
+The script \texttt{audit\_polynomial.py} checks both cumulant coefficients symbolically, fifteen permutation examples, the Gram determinants and integral lattice indices for orders three through twelve, twelve early-copy normalizers, 16,512 mask configurations, and fifty forward/reverse likelihood identities. These fifty tests use simple positive rational ordering laws to isolate the accounting. In a further 25 order-eight histories the actual Section~7 rule gives 72 tilted steps and 28 uniform fallbacks. Twelve exact solutions of the finite two-barrier recurrence check the inverse coin with its specified continuation value. For a fixed order-six magic square, all $6!^2$ order pairs give the following counts for one group of each type with $K=2$.
 \begin{center}
 \begin{tabular}{lrrrr}
 \toprule
@@ -458,17 +492,30 @@ Horizontal & 474,624 & 474,624 & 43,776 & 43,776\\
 \end{center}
 The separate script \texttt{tilt\_check.py} implements the rational ordering in Section 7. All 84 tested moments through degree eleven agree with direct sums. In a five-position example all 120 rational atoms are positive, sum to one exactly, and differ in log probability from the ideal tilt by less than $3.5\cdot10^{-6}$.
 
-These checks test identities below the asymptotic cutoff. They do not certify the large-order inequalities. The source package also includes a small-order sampler using direct subset rejection [5]. The polynomial construction is a theoretical algorithm. We have tested components, without implementing the entire polynomial sampler.
+For scale, the counts up to rotation and reflection at order six are
+$94\,590\,660\,245\,399\,996\,601\,600$ for semimagic squares \cite{rip} and
+$17\,753\,889\,197\,660\,635\,632$ for magic squares \cite{mino}. The common orbit size is eight since all entries are distinct. Thus $S_6/M_6\approx5327.9$, whereas $\pi 6^5/6\approx4071.5$.
 
-\hh{References}
-{\small\setlength{\parindent}{0pt}
-[1] Mira, \href{https://hexagonmath.org/pdf/2612.02237v1}{\emph{Counting and exact uniform generation of labeled Latin squares}}, Hexagon 2612.02237v1, 2026, Sections 1, 3--4 and 6.
+The two verification scripts in \texttt{anc/magic/} use Python 3.10 or later with assertions enabled. The audit also requires SymPy. These checks test identities below the asymptotic cutoff. They do not certify the limiting estimates or implement the full polynomial sampler.
 
-[2] A. Barvinok, \href{https://arxiv.org/abs/1405.1303}{\emph{Computing the permanent of (some) complex matrices}}, arXiv:1405.1303v2, 2014, Theorem 1.3.
+\paragraph{Provenance.} OpenAI ChatGPT and Codex were used in developing the arguments, writing the manuscript, auditing the proof and references, and checking finite examples. Human review covers the statements, results and ideas. No complete human verification of the proof is claimed.
 
-[3] M. Huber, \href{https://arxiv.org/abs/1308.1562}{\emph{Nearly optimal Bernoulli factories for linear functions}}, Combin. Probab. Comput. \textbf{25} (2016), 577--591.
-
-[4] W. Trump, \href{https://www.trump.de/magic-squares/howmany.html}{\emph{How many magic squares are there?}}, tables A and B. The order-six counts are credited to A. Ripatti and H. Mino, respectively.
-
-[5] A. Berger, R. Berkowitz, P. Devlin and V. Vu, \href{https://arxiv.org/abs/2601.04384}{\emph{Anti-concentration with respect to random permutations}}, arXiv:2601.04384, 2026, discussion of Stanley's Sperner theorem.\par}
+\clearpage
+\begin{thebibliography}{99}
+\small
+\bibitem{bar} A. Barvinok, \href{https://arxiv.org/abs/1405.1303v2}{Computing the permanent of (some) complex matrices}, arXiv:1405.1303v2 (2014).
+\bibitem{bh} A. Barvinok and J. A. Hartigan, \href{https://arxiv.org/abs/0910.2497v2}{Maximum entropy Edgeworth estimates of the number of integer points in polytopes}, arXiv:0910.2497v2 (2010).
+\bibitem{cm} E. R. Canfield and B. D. McKay, \href{https://arxiv.org/abs/math/0703600v2}{Asymptotic enumeration of integer matrices with constant row and column sums}, arXiv:math/0703600v2 (2009).
+\bibitem{hoeff} W. Hoeffding, \href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\bibitem{huber} M. Huber, \href{https://arxiv.org/abs/1308.1562v2}{Nearly optimal Bernoulli factories for linear functions}, arXiv:1308.1562v2 (2014).
+\bibitem{kitajima} A. Kitajima and M. Kikuchi, \href{https://doi.org/10.1371/journal.pone.0125062}{Numerous but rare: An exploration of magic squares}, PLoS ONE \textbf{10} (2015), e0125062.
+\bibitem{mat} K. E. Mathewson, \href{https://arxiv.org/abs/2610.38386v2}{Moments of magic squares: Line-sum conditions, a permutation threshold, and random energies}, arXiv:2610.38386v2 (2026).
+\bibitem{mino} H. Mino, \href{https://magicsquare6.net/}{The number of magic squares of order 6}, enumeration results, accessed 16 December 2026.
+\bibitem{mira} Mira, \href{https://hexagonmath.org/abs/2612.02237v1}{Counting and exact uniform generation of labeled Latin squares}, Hexagon 2612.02237v1 (2026).
+\bibitem{pinn} K. Pinn and C. Wieczerkowski, \href{https://arxiv.org/abs/cond-mat/9804109v1}{Number of magic squares from parallel tempering Monte Carlo}, arXiv:cond-mat/9804109v1 (1998).
+\bibitem{quist} M. Quist, \href{https://arxiv.org/abs/1306.0616v1}{Asymptotic enumeration of magic series}, arXiv:1306.0616v1 (2013).
+\bibitem{rip} A. Ripatti, \href{https://arxiv.org/abs/1807.02983v1}{On the number of semi-magic squares of order 6}, arXiv:1807.02983v1 (2018).
+\bibitem{rob} H. Robbins, \href{https://doi.org/10.2307/2308012}{A remark on Stirling's formula}, Amer. Math. Monthly \textbf{62} (1955), 26--29.
+\bibitem{trump} W. Trump, \href{https://www.trump.de/magic-squares/estimates/asymptotic\%20approximation\%20of\%20the\%20number\%20of\%20classic\%20magic\%20squares.pdf}{Asymptotic approximation of the number of classic magic squares}, 27 January 2015, p.~1.
+\end{thebibliography}
 \end{document}
