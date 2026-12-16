@@ -1,0 +1,4 @@
+base_edges 96
+order 5 classes 144 pairs 900 edges 4816 min 26 max 106 labeled 77056
+base_edges 13204
+order 7 classes 86400 pairs 264600 edges 14432286 min 74 max 13664 labeled 1385499456

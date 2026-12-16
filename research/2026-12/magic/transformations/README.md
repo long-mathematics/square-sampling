@@ -72,4 +72,4 @@ The first pass pairs complementary row partitions and traverses matching compone
 
 The separate Python expansion checks all 7,040 labeled squares from the order-four database against both the constructive formula and direct reordering. The zero class count at order four comes from the earlier semimagic enumeration. At order five the expansion checks the stored witnesses, including the example above, against direct reordering and diagonal-set connectivity. No formal verification or polynomial exact counting algorithm is claimed.
 
-For the next computation, take one representative of each nonempty class and test which trades connect different partition pairs. Record all edges between classes before discarding representatives. A trade feasible at only one realization may be invisible at a chosen canonical square.
+[The next computation](../cross-class/README.md) connects classes by changing row or column sets and by simultaneous swaps. At order five it checks all realizations of the exceptional classes for small trades. For larger orders it distinguishes searches from a particular array from counts over a whole class.

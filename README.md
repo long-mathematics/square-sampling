@@ -6,6 +6,8 @@
 
 [Which reorderings connect magic squares?](research/2026-12/magic/transformations/README.md) gives a separate order-five enumeration. Of 90,406,952 classes admitting a magic reordering, 10,992,480 split into multiple components if each move keeps at least one diagonal. The note gives an explicit example and code for expanding a class.
 
+[Transformations between classes and exact enumeration](research/2026-12/magic/cross-class/README.md) gives the order-five connectivity calculation and its 12 exceptional classes. It includes a counter and a streaming enumerator for fixed row and column sets at orders six through eight, and a separate count of 86,400 classes at order seven.
+
 ## December 2026 research
 
 The [December research index](research/2026-12/README.md) links the manuscripts, verification programs and audit notes. Most are research drafts. **Polynomial mixing for the unrestricted Jacobson–Matthews walk remains open here.**
